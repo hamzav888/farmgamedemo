@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sunny Barn Farm — a gentle first farm game for ages 1–5. Coming soon.</title>
-<meta name="description" content="Coming soon: a gentle first farm game for ages 1–5. Try the early preview right here: tap the animals to hear their real calls, meet the narrator, watch the day turn to night and count the sleepy animals in the big red barn.">
+<title>Sunny Barn Farm — meet your new farm friends. Coming soon.</title>
+<meta name="description" content="Coming soon: Sunny Barn Farm. Twelve farm friends who moo, oink and quack back when you tap them, nine little games to play and gold stars to collect. Try the early preview right here.">
 <meta name="theme-color" content="#a9dcff">
 <link rel="canonical" href="https://farmgamedemo.vercel.app/landing-page">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sunny Barn Farm">
 <meta property="og:title" content="Sunny Barn Farm — coming soon">
-<meta property="og:description" content="A gentle first farm game for ages 1–5. Tap the animals, hear their real calls, learn their names and count them to sleep in the big red barn. Try the early preview.">
+<meta property="og:description" content="Twelve farm friends who moo, oink and quack back when you tap them, nine little games to play and gold stars to collect. Coming soon. Try the early preview.">
 <meta property="og:url" content="https://farmgamedemo.vercel.app/landing-page">
 <meta property="og:image" content="https://farmgamedemo.vercel.app/landing-page/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -94,6 +94,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn.primary:hover { background: #f05a44; }
 .btn.primary[aria-pressed="true"] { background: var(--brand-deep); }
 .btn.ghost { --edge: #e2d4c0; background: #fff; color: var(--brand-deep); }
+.btn.ghost[aria-pressed="true"] { background: var(--brand-soft); }
 .btn.sun { --edge: var(--sun-deep); background: var(--sun); color: #4a3000; }
 .btn.small { padding: 12px 18px; font-size: 15px; box-shadow: 0 4px 0 var(--edge); }
 .btn .ic { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.25); color: #fff; display: grid; place-items: center; font-size: 12px; line-height: 1; padding-left: 2px; }
@@ -197,6 +198,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hl-card .pic img { width: 62px; height: 56px; object-fit: contain; }
 .hl-card.on .pic img { animation: bounce .5s ease; }
 .hl-card h3 { font: 700 21px/1.2 var(--font-head); color: var(--ink); }
+.hl-card h3 b { color: var(--brand); }
 .hl-card p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .hl-card .tap { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font: 700 13px/1 var(--font-head); color: var(--brand-deep); background: var(--brand-soft); padding: 8px 12px; border-radius: 999px; }
 .hl-card .tap::before { content: ''; width: 0; height: 0; border-left: 8px solid var(--brand); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
@@ -283,11 +285,11 @@ html.og .hills { height: 220px; }
   <div class="container">
     <div class="hero-copy">
       <span class="eyebrow">Coming soon · Phones, tablets &amp; desktop</span>
-      <h1 id="h1">A gentle <em>first farm game</em> for ages 1–5.</h1>
-      <p class="lead">Tap the animals to hear their real calls and learn their names. Watch the day turn to night, then count the sleepy animals in the big red barn.</p>
+      <h1 id="h1">Meet your new <em>farm friends</em>!</h1>
+      <p class="lead">Tap a cow and it moos right back. Drive the tractor, catch the runaway piglets, scrub a muddy pig and collect gold stars on your very own sunny farm.</p>
       <div class="actions">
-        <button class="btn primary" id="narrate" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">▶</span><span class="lbl">Hear the narrator</span></button>
-        <button class="btn ghost" id="try" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>Try the preview</button>
+        <button class="btn primary" id="try" type="button"><span class="ic" aria-hidden="true">▶</span><span class="lbl">Play the preview</span></button>
+        <button class="btn ghost" id="narrate" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.5v-11L7 10z" fill="currentColor" stroke="none"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/></svg><span class="lbl">Hear the narrator</span></button>
       </div>
       <div class="say" id="say" hidden><span class="talk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="say-t" aria-live="polite"></span></div>
     </div>
@@ -308,25 +310,25 @@ html.og .hills { height: 220px; }
   </div>
 </section>
 
-<!-- ===== three things to tap ===== -->
+<!-- ===== three things to tap: what is in the box ===== -->
 <section class="hl" aria-labelledby="hl-h">
   <div class="container">
     <h2 class="sr" id="hl-h">What is inside</h2>
     <div class="cards">
-      <button class="hl-card c1 reveal" type="button" data-sfx="cow" aria-label="Real animal calls. Tap to hear the cow.">
+      <button class="hl-card c1 reveal" type="button" data-sfx="cow" aria-label="12 farm friends. Tap to hear the cow.">
         <span class="bub" aria-hidden="true">Moo!</span>
         <span class="pic"><img class="sp" src="/landing-page/sprites/cow.png" alt=""></span>
-        <span><h3>Real animal calls</h3><p>Twelve animals, each with its own real recording. Tap one and it says hello.</p><span class="tap" aria-hidden="true">Tap me</span></span>
+        <span><h3><b>12</b> farm friends</h3><p>Cows, pigs, ducks, a goat, a frog and a sleepy owl. Tap one and it says hello. Tap again and it does a trick!</p><span class="tap" aria-hidden="true">Tap me</span></span>
       </button>
-      <button class="hl-card c2 reveal d1" type="button" data-say="Good morning! Cock-a-doodle-doo!" aria-label="A friendly narrator. Tap to hear a line.">
-        <span class="bub" aria-hidden="true">Good morning! Cock-a-doodle-doo!</span>
-        <span class="pic"><img class="sp" src="/landing-page/sprites/rooster.png" alt=""></span>
-        <span><h3>A friendly narrator</h3><p>Names every animal, counts along and cheers in a warm, unhurried voice.</p><span class="tap" aria-hidden="true">Tap me</span></span>
+      <button class="hl-card c2 reveal d1" type="button" data-sfx="honk" aria-label="9 little games. Tap to honk the tractor.">
+        <span class="bub" aria-hidden="true">Honk honk!</span>
+        <span class="pic"><img class="sp" src="/landing-page/sprites/tractor.png" alt=""></span>
+        <span><h3><b>9</b> little games</h3><p>Drive the tractor, catch the runaway piglets, scrub a muddy pig, play in the farm band and hunt for hidden eggs.</p><span class="tap" aria-hidden="true">Tap me</span></span>
       </button>
-      <button class="hl-card c3 reveal d2" type="button" data-say="It is getting dark! Time for the animals to go to bed. Tap the barn to see them sleep!" aria-label="Day turns to night. Tap to hear the narrator.">
-        <span class="bub" aria-hidden="true">It is getting dark! Time for bed.</span>
-        <span class="pic"><img class="sp" src="/landing-page/sprites/moon.png" alt=""></span>
-        <span><h3>Day turns to night</h3><p>The animals head into the big red barn, and you count them to sleep.</p><span class="tap" aria-hidden="true">Tap me</span></span>
+      <button class="hl-card c3 reveal d2" type="button" data-sfx="cheer firework" aria-label="Gold stars to collect. Tap for a cheer.">
+        <span class="bub" aria-hidden="true">Hooray!</span>
+        <span class="pic"><img class="sp" src="/landing-page/sprites/star.png" alt=""></span>
+        <span><h3><b>Stars</b> to collect</h3><p>Finish a game and win a shiny gold star. Your stars are saved forever, and a big win sets off fireworks!</p><span class="tap" aria-hidden="true">Tap me</span></span>
       </button>
     </div>
   </div>
@@ -437,7 +439,10 @@ html.og .hills { height: 220px; }
   if (!og && wide.matches) addEventListener('load', function () { setTimeout(mount, 400); });
 
   /* ----- the game's own sound effects, from the game's own files ----- */
-  var SFX = { cow: ['cow-521c3ce1.m4a', 'cow-aaf4cd22.m4a', 'cow-f2eeb0d2.m4a'] };   /* fallback if the manifest has not arrived yet */
+  var SFX = {   /* fallback if the manifest has not arrived yet */
+    cow: ['cow-521c3ce1.m4a', 'cow-aaf4cd22.m4a', 'cow-f2eeb0d2.m4a'], honk: ['honk-5a700888.m4a', 'honk-10b62f8e.m4a'],
+    cheer: ['cheer-bb66eea7.m4a', 'cheer-a813940c.m4a', 'cheer-5e2f204e.m4a'], firework: ['firework-dec4ef0f.m4a', 'firework-64e60633.m4a', 'firework-cee2130d.m4a']
+  };
   var mf = null, mfP = null, lastTake = {};
   function manifest() { return mfP || (mfP = fetch('/sfx/manifest.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { mf = m; return m; }).catch(function () { return null; })); }
   function sfx(name, vol) {
@@ -496,7 +501,7 @@ html.og .hills { height: 220px; }
     speaking = on;
     narrate.setAttribute('aria-pressed', on ? 'true' : 'false');
     narrate.querySelector('.lbl').textContent = on ? 'Stop' : 'Hear the narrator';
-    narrate.querySelector('.ic').textContent = on ? '■' : '▶';
+    var ic = narrate.querySelector('.ic'); if (ic) ic.textContent = on ? '■' : '▶';
     if (!on) { say.hidden = true; sayT.textContent = ''; }
   }
   narrate.addEventListener('click', function () {
@@ -505,13 +510,13 @@ html.og .hills { height: 220px; }
     speak(TOUR, function (t) { sayT.textContent = '“' + t + '”'; }, function () { narrateUI(false); });
   });
 
-  /* the three cards: a real call, or a real line */
+  /* the three cards: a real sound (or two), or a real line */
   document.querySelectorAll('.hl-card').forEach(function (c) {
     var t;
     c.addEventListener('click', function () {
       var s = c.getAttribute('data-sfx'), l = c.getAttribute('data-say');
       c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); clearTimeout(t);
-      if (s) { sfx(s); t = setTimeout(function () { c.classList.remove('on'); }, 1600); }
+      if (s) { s.split(' ').forEach(function (n) { sfx(n); }); t = setTimeout(function () { c.classList.remove('on'); }, 1600); }
       if (l) speak([l], null, function () { c.classList.remove('on'); });
     });
   });
@@ -525,7 +530,7 @@ html.og .hills { height: 220px; }
     var note = b.closest('.cta-box').querySelector('.share-note');
     function tell(t) { note.textContent = t; }
     b.addEventListener('click', function () {
-      var data = { title: 'Sunny Barn Farm', text: 'A gentle first farm game for ages 1–5, coming soon.', url: pageUrl };
+      var data = { title: 'Sunny Barn Farm', text: 'Sunny Barn Farm: twelve farm friends, nine little games and gold stars to collect. Coming soon.', url: pageUrl };
       if (navigator.share) { navigator.share(data).then(function () { tell('Thank you!'); }).catch(function () { }); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(pageUrl).then(function () { tell('Link copied. Paste it to a friend.'); }, function () { tell(pageUrl); });

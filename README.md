@@ -271,14 +271,16 @@ so they can never drift from the art in the app. After changing an animal's artw
 ### The landing page
 
 `/landing-page` is a separate static page in `landing-page/`: a short coming-soon launch page in the game's own
-colours and characters. A sky hero with the smiling sun, clouds and rolling hills carries the headline, a **Hear the
-narrator** button and the game itself: the page at `/` loaded in an `<iframe>` inside a tablet frame, so visitors
+colours and characters. A sky hero with the smiling sun, clouds and rolling hills carries the headline ("Meet your
+new farm friends!", no age is mentioned yet), a **Play the preview** button, a **Hear the narrator** button and the
+game itself: the page at `/` loaded in an `<iframe>` inside a tablet frame, so visitors
 play the real, current build right there (on screens narrower than 760 px the frame shows a poster and a play button
 instead, and opens the game full-screen; a **Full screen** button does the same on larger screens, falling back to a
 fixed-position layer where the Fullscreen API is missing, as on iPhone). The narrator button plays the game's own
 voice clips from `voice/` one after another with a caption (the file names are in the page as a fallback, and
 `voice/manifest.json` wins once it has loaded, so a re-rendered voice still works). Below that, three white cards on
-the grass that each play a real call or a real line when tapped, a share call-to-action with the sleeping animals, a
+the grass with the launch points (12 farm friends, 9 little games, stars to collect) that each play one of the game's
+real sounds when tapped (the cow, the tractor horn, a cheer with fireworks), a share call-to-action with the sleeping animals, a
 fence and a wooden footer. Headings, buttons and labels use the game's Fredoka; body text is the system font; buttons
 have the chunky press-down edge. The only outbound link is the sound credits. The small pictures are the game's own
 art, rendered by `js/animals.js` / `js/scenery.js` to transparent PNGs by `tools/make-sprites.html` (open it on the
