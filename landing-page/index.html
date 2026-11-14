@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sunny Barn Farm — meet your new farm friends. Coming soon.</title>
-<meta name="description" content="Coming soon: Sunny Barn Farm. Twelve farm friends who moo, oink and quack back when you tap them, nine little games to play and gold stars to collect. Try the early preview right here.">
+<title>Sunny Barn Farm — coming soon on the App Store and Google Play</title>
+<meta name="description" content="Sunny Barn Farm is coming soon on the App Store and Google Play: twelve farm friends who moo, oink and quack back when you tap them, nine little games to play and gold stars to collect.">
 <meta name="theme-color" content="#a9dcff">
 <link rel="canonical" href="https://farmgamedemo.vercel.app/landing-page">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sunny Barn Farm">
 <meta property="og:title" content="Sunny Barn Farm — coming soon">
-<meta property="og:description" content="Twelve farm friends who moo, oink and quack back when you tap them, nine little games to play and gold stars to collect. Coming soon. Try the early preview.">
+<meta property="og:description" content="Twelve farm friends who moo, oink and quack back when you tap them, nine little games to play and gold stars to collect. Coming soon on the App Store and Google Play.">
 <meta property="og:url" content="https://farmgamedemo.vercel.app/landing-page">
 <meta property="og:image" content="https://farmgamedemo.vercel.app/landing-page/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,10 +26,10 @@
 <style>
 /* ======================================================================
    Sunny Barn Farm — launch page.
-   One short page: the headline, the real game running live in a frame
-   (the page at / in an iframe; nothing in the game knows about this page),
-   a narrator button that plays the game's own voice clips, three cards you
-   can tap, a coming-soon box and the footer. Headings, buttons and labels
+   One short page: the headline, two "coming soon" store badges, a still of
+   the farm in a tablet frame, three cards you can tap (they play the game's
+   own recordings), a share box and the footer. Nothing in the game knows
+   about this page. Headings, buttons and labels
    use the game's typeface (Fredoka); body text is the system font. The
    small pictures in /landing-page/sprites are drawn by the game's own art
    code.
@@ -47,7 +47,7 @@
   --grass: #6ab04c; --grass-deep: #4d9636; --grass-back: #9ed583; --grass-soft: #eaf6df;
   --sky: #39a3ee; --sky-deep: #1f83cc; --sky-soft: #e8f4ff; --sky-top: #a9dcff;
   --sun: #ffd23f; --sun-deep: #e2ad00; --sun-soft: #fff5cf;
-  --lav-soft: #efedff; --night-2: #0e1b44; --stage: #1c3a5c;
+  --lav-soft: #efedff;
   --r: 26px; --gut: 24px;
   --font-head: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-body: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -59,8 +59,6 @@ body {
   font: 400 17px/1.6 var(--font-body);
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
-body.has-fs { overflow: hidden; }
-body.has-fs .nav { visibility: hidden; }   /* the sticky header would otherwise sit above the full-screen layer */
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3, p { margin: 0; }
 a { color: inherit; }
@@ -90,15 +88,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--edge); }
 .btn:active { transform: translateY(3px) !important; box-shadow: 0 2px 0 var(--edge) !important; }
-.btn.primary { background: var(--brand); color: #fff; }
-.btn.primary:hover { background: #f05a44; }
-.btn.primary[aria-pressed="true"] { background: var(--brand-deep); }
-.btn.ghost { --edge: #e2d4c0; background: #fff; color: var(--brand-deep); }
-.btn.ghost[aria-pressed="true"] { background: var(--brand-soft); }
 .btn.sun { --edge: var(--sun-deep); background: var(--sun); color: #4a3000; }
-.btn.small { padding: 12px 18px; font-size: 15px; box-shadow: 0 4px 0 var(--edge); }
-.btn .ic { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.25); color: #fff; display: grid; place-items: center; font-size: 12px; line-height: 1; padding-left: 2px; }
-.btn.ghost .ic { background: var(--brand); }
 .btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- nav ---------- */
@@ -113,9 +103,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .brand img { width: 42px; height: 42px; border-radius: 12px; border: 2px solid #fff; box-shadow: 0 3px 8px rgba(43,29,18,.2); }
 .badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font: 700 14px/1 var(--font-head); background: var(--sun); color: #4a3000; box-shadow: 0 3px 0 var(--sun-deep); white-space: nowrap; }
 .badge svg { width: 16px; height: 16px; fill: #4a3000; }
-@media (max-width: 480px) { .brand { font-size: 17px; white-space: nowrap; gap: 10px; } .brand img { width: 36px; height: 36px; } .badge { padding: 8px 12px; font-size: 13px; } .nav-in { height: 64px; } }
+@media (max-width: 480px) { .store { flex: 1 1 100%; justify-content: center; min-width: 0; } .brand { font-size: 17px; white-space: nowrap; gap: 10px; } .brand img { width: 36px; height: 36px; } .badge { padding: 8px 12px; font-size: 13px; } .nav-in { height: 64px; } }
 
-/* ---------- hero: sky, sun, clouds, the headline and the game ---------- */
+/* ---------- hero: sky, sun, clouds, the headline, the store badges and the farm ---------- */
 .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--sky-top) 0%, #cfeaff 48%, #e7f5ff 100%); padding: 52px 0 0; }
 .hero .container { position: relative; z-index: 2; }
 .hero-copy { text-align: center; max-width: 820px; margin: 0 auto; }
@@ -124,13 +114,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero h1 em::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.1em; height: .18em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8 C 30 2, 60 12, 100 6 S 170 2, 197 7' fill='none' stroke='%23ffd23f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%; }
 .hero .lead { font-size: 19px; color: var(--ink-2); margin: 20px auto 0; max-width: 640px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
-/* what the narrator is saying */
-.say { position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 22px; background: #fff; border-radius: 22px; padding: 13px 20px; box-shadow: 0 14px 30px -14px rgba(31,70,110,.45); font: 600 17px/1.35 var(--font-head); color: var(--ink); max-width: 640px; text-align: left; }
-.say::before { content: ''; position: absolute; left: 50%; top: -9px; width: 18px; height: 10px; background: #fff; clip-path: polygon(50% 0, 0 100%, 100% 100%); transform: translateX(-50%); }
-.talk { display: inline-flex; align-items: center; gap: 3px; height: 24px; flex: none; }
-.talk i { width: 4px; height: 8px; border-radius: 2px; background: var(--brand); animation: talk .8s ease-in-out infinite; }
-.talk i:nth-child(2) { animation-delay: -.2s; } .talk i:nth-child(3) { animation-delay: -.4s; } .talk i:nth-child(4) { animation-delay: -.6s; }
-@keyframes talk { 0%, 100% { height: 8px; } 50% { height: 24px; } }
+/* the two store badges: not links yet, there is nothing to link to */
+.stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+.store { display: inline-flex; align-items: center; gap: 12px; min-width: 212px; padding: 11px 24px 11px 16px; border-radius: 18px; background: var(--ink); color: #fff; text-align: left; box-shadow: 0 5px 0 #120a04; }
+.store svg { width: 32px; height: 32px; flex: none; fill: #fff; }
+.store small { display: block; font: 600 11px/1 var(--font-head); letter-spacing: .09em; text-transform: uppercase; opacity: .78; }
+.store b { display: block; margin-top: 4px; font: 700 21px/1 var(--font-head); letter-spacing: .01em; }
 .sun-sprite { position: absolute; z-index: 0; right: -30px; top: -70px; width: 270px; animation: sway 9s ease-in-out infinite; pointer-events: none; }
 .cloud { position: absolute; z-index: 0; pointer-events: none; opacity: .95; }
 .cloud.c1 { left: 6%; top: 40px; width: 130px; animation: drift 38s ease-in-out infinite alternate; }
@@ -140,51 +129,28 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 @keyframes drift { from { translate: 0 0; } to { translate: 60px 6px; } }
 
-/* the game, in a tablet frame */
-.play-wrap { position: relative; max-width: 1000px; margin: 40px auto 0; padding-bottom: 64px; }
+/* a still of the farm, in a tablet frame */
+.shot-wrap { position: relative; max-width: 1000px; margin: 44px auto 0; padding-bottom: 72px; }
 .device { position: relative; border-radius: 30px; background: #fff; padding: 12px; border: 3px solid #f2f4f7; box-shadow: 0 40px 70px -28px rgba(31,70,110,.5), 0 12px 28px -14px rgba(31,70,110,.3); }
-.screen { position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--stage); }
-.screen > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.poster { object-fit: cover; transition: opacity .45s ease; }
-.screen iframe { border: 0; display: block; background: var(--stage); }
-.start { display: grid; place-content: center; justify-items: center; gap: 16px; color: #fff; background: linear-gradient(180deg, rgba(20,40,70,0) 45%, rgba(20,40,70,.5) 100%); transition: opacity .45s ease; }
-.big-play { width: 108px; height: 108px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 44px; line-height: 1; padding-left: 10px; box-shadow: 0 8px 0 var(--brand-deep), 0 26px 44px -16px rgba(0,0,0,.55); transition: transform .15s ease, box-shadow .15s ease; }
-.start:hover .big-play { transform: scale(1.06); }
-.start:active .big-play { transform: translateY(5px); box-shadow: 0 3px 0 var(--brand-deep); }
-.start-l { font: 700 19px/1 var(--font-head); background: #fff; color: var(--ink); padding: 13px 22px; border-radius: 999px; box-shadow: 0 4px 0 #e2d4c0; }
-.screen.live .poster, .screen.live .start { opacity: 0; pointer-events: none; }
-.under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 18px; }
-.note { font-size: 15px; color: var(--ink-2); background: #fff; border-radius: 999px; padding: 10px 18px; box-shadow: 0 4px 0 var(--grass-deep); }
-.note b { font: 600 16px/1.4 var(--font-head); color: var(--ink); }
-/* full screen: the frame fills the window with a slim bar on top */
-.fs-bar { display: none; }
-.device.fs { position: fixed; inset: 0; z-index: 1000; border-radius: 0; border: 0; padding: 0; background: var(--night-2); display: flex; flex-direction: column; box-shadow: none; }
-.device.fs .fs-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none; height: calc(48px + env(safe-area-inset-top, 0px)); padding: env(safe-area-inset-top, 0px) 12px 0 14px; color: #fff; font: 600 15px/1 var(--font-head); }
-.fs-bar span { display: inline-flex; align-items: center; gap: 10px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.fs-bar img { width: 26px; height: 26px; border-radius: 8px; flex: none; }
-.fs-close { flex: none; background: rgba(255,255,255,.16); color: #fff; border-radius: 999px; padding: 10px 16px; font: 600 15px/1 var(--font-head); }
-.fs-close:hover { background: rgba(255,255,255,.26); }
-.device.fs .screen { flex: 1; min-height: 0; aspect-ratio: auto; border-radius: 0; }
+.screen { position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--grass); }
+.screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 940px) {
   .hero { padding-top: 40px; }
   .sun-sprite { width: 170px; right: -56px; top: -66px; }
   .cloud.c2 { right: 10%; top: 16px; } .cloud.c3 { display: none; }
   .hills { height: 200px; }
 }
-@media (max-width: 759px) { #fsbtn { display: none; } .under { justify-content: center; text-align: center; } .note { border-radius: 22px; } }
 @media (max-width: 640px) {
   .hero h1 { font-size: 38px; }
   .hero .eyebrow { font-size: 12px; letter-spacing: .06em; }
   .hero .lead { font-size: 17px; }
   .actions .btn { flex: 1 1 100%; }
-  .say { font-size: 15px; padding: 11px 16px; gap: 10px; }
+  .stores { gap: 10px; }
   .sun-sprite { width: 150px; right: -36px; top: -44px; }
   .cloud.c1 { left: 2%; top: 20px; width: 80px; } .cloud.c2 { display: none; }
   .hills { height: 150px; }
-  .play-wrap { margin-top: 28px; padding-bottom: 44px; }
+  .shot-wrap { margin-top: 30px; padding-bottom: 48px; }
   .device { padding: 8px; border-radius: 22px; } .screen { border-radius: 14px; }
-  .big-play { width: 76px; height: 76px; font-size: 32px; padding-left: 7px; }
-  .start-l { font-size: 16px; padding: 11px 16px; }
 }
 
 /* ---------- three things to tap, on the grass ---------- */
@@ -251,8 +217,9 @@ html.og .hero .container { display: grid; grid-template-columns: 1fr 560px; gap:
 html.og .hero-copy { text-align: left; margin: 0; max-width: none; }
 html.og .hero h1 { font-size: 52px; }
 html.og .hero .lead { font-size: 18px; margin-left: 0; }
-html.og .actions, html.og .say, html.og .under, html.og .cloud.c3 { display: none; }
-html.og .play-wrap { margin: 0; padding: 0; max-width: none; }
+html.og .cloud.c3 { display: none; }
+html.og .stores { justify-content: flex-start; margin-top: 26px; }
+html.og .shot-wrap { margin: 0; padding: 0; max-width: none; }
 html.og .device { transform: rotate(-3deg); }
 html.og .hills { height: 220px; }
 </style>
@@ -272,7 +239,7 @@ html.og .hills { height: 220px; }
   </div>
 </header>
 
-<!-- ===== hero: the headline, the narrator, the game ===== -->
+<!-- ===== hero: the headline, the store badges, the farm ===== -->
 <section class="hero" aria-labelledby="h1">
   <img class="sun-sprite sp" src="/landing-page/sprites/sun.png" alt="" width="452" height="404">
   <img class="cloud c1 sp" src="/landing-page/sprites/cloud.png" alt="" width="328" height="214">
@@ -284,27 +251,20 @@ html.og .hills { height: 220px; }
   </svg>
   <div class="container">
     <div class="hero-copy">
-      <span class="eyebrow">Coming soon · Phones, tablets &amp; desktop</span>
+      <span class="eyebrow">Coming soon · App Store &amp; Google Play</span>
       <h1 id="h1">Meet your new <em>farm friends</em>!</h1>
       <p class="lead">Tap a cow and it moos right back. Drive the tractor, catch the runaway piglets, scrub a muddy pig and collect gold stars on your very own sunny farm.</p>
-      <div class="actions">
-        <button class="btn primary" id="try" type="button"><span class="ic" aria-hidden="true">▶</span><span class="lbl">Play the preview</span></button>
-        <button class="btn ghost" id="narrate" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3.5v-11L7 10z" fill="currentColor" stroke="none"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/></svg><span class="lbl">Hear the narrator</span></button>
+      <div class="stores">
+        <span class="store"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17.2 8.6c.4-2.1 1.9-3.8 3.9-4.4.2 2.2-1.3 4.2-3.9 4.4zM16 10.4c1.4 0 2.6-.9 4.4-.9 2.3 0 4 1.1 5 2.8-4.3 2.4-3.6 8.6.9 10.2-.9 2.5-2.6 5.2-4.6 5.4-1.6.1-2.1-.9-4.2-.9s-2.6 1-4.2.9c-3.4-.2-7.3-7.6-5.9-13.3.8-3.3 3.2-5.1 5.6-5.1 1.6 0 2.1.9 3 .9z"/></svg><span><small>Coming soon on the</small><b>App Store</b></span></span>
+        <span class="store"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5.2c0-1.3 1.4-2.1 2.5-1.5l17.3 10.4c1.1.7 1.1 2.3 0 3L9.5 27.4C8.4 28.1 7 27.3 7 26z"/></svg><span><small>Coming soon on</small><b>Google Play</b></span></span>
       </div>
-      <div class="say" id="say" hidden><span class="talk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="say-t" aria-live="polite"></span></div>
     </div>
 
-    <div class="play-wrap" id="play">
-      <div class="device" id="device">
-        <div class="fs-bar"><span><img src="/icons/icon-192.png" alt="" width="26" height="26">Sunny Barn Farm · early preview</span><button class="fs-close" type="button" id="close" aria-label="Close the preview">✕ Close</button></div>
-        <div class="screen" id="screen">
-          <img class="poster sp" src="/landing-page/img/farm-day.jpg" width="1600" height="1000" alt="The farm by day: a red barn, a horse, pigs, a cow, chickens, a cat and ducks on a pond, with a windmill and a smiling sun." fetchpriority="high">
-          <button class="start" type="button" id="start"><span class="big-play" aria-hidden="true">▶</span><span class="start-l">Tap to play the preview</span></button>
+    <div class="shot-wrap">
+      <div class="device">
+        <div class="screen">
+          <img class="sp" src="/landing-page/img/farm-day.jpg" width="1600" height="1000" alt="The farm by day: a red barn, a horse, pigs, a cow, chickens, a cat and ducks on a pond, with a windmill and a smiling sun." fetchpriority="high">
         </div>
-      </div>
-      <div class="under">
-        <p class="note"><b>This is the real game, in an early preview.</b> Turn your sound on, then tap the animals.</p>
-        <button class="btn ghost small" id="fsbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
       </div>
     </div>
   </div>
@@ -340,7 +300,7 @@ html.og .hills { height: 220px; }
   <div class="container">
     <div class="cta-box reveal">
       <img class="cta-moon sp" src="/landing-page/sprites/moon.png" alt="" width="522" height="522">
-      <span class="eyebrow">Launching soon</span>
+      <span class="eyebrow">App Store &amp; Google Play</span>
       <h2 id="cta-h">See you on launch day.</h2>
       <p>Know a little farmer who would love this? Pass the page along, and check back here for the date.</p>
       <div class="actions"><button class="btn sun share" type="button">Share this page</button></div>
@@ -371,8 +331,6 @@ html.og .hills { height: 220px; }
   </div>
 </footer>
 
-<audio id="voice" preload="none"></audio>
-
 <script>
 (function () {
   var og = location.search === '?og';
@@ -395,49 +353,6 @@ html.og .hills { height: 220px; }
   } else { items.forEach(function (p) { p.classList.add('in'); }); }
   setTimeout(function () { items.forEach(function (p) { p.classList.add('in'); }); }, 1800);   /* belt and braces: never leave a card invisible */
 
-  /* ----- the game itself: the page at /, in a frame ----- */
-  var device = $('device'), screen = $('screen'), start = $('start'), startL = start.querySelector('.start-l');
-  var wide = matchMedia('(min-width: 760px)'), frame = null;
-  function mount() {
-    if (frame) return frame;
-    frame = document.createElement('iframe');
-    frame.title = 'Sunny Barn Farm, early preview';
-    frame.setAttribute('allow', 'autoplay; fullscreen'); frame.setAttribute('allowfullscreen', '');
-    frame.addEventListener('load', function () { screen.classList.add('live'); });
-    frame.src = '/';
-    startL.textContent = 'Loading the farm…';
-    screen.appendChild(frame);
-    return frame;
-  }
-  function unmount() {
-    if (!frame) return;
-    frame.remove(); frame = null;
-    screen.classList.remove('live'); startL.textContent = 'Tap to play the preview';
-  }
-  function enterFs() {
-    document.body.classList.add('has-fs'); device.classList.add('fs');
-    if (device.requestFullscreen) { try { var p = device.requestFullscreen(); if (p && p.catch) p.catch(function () { }); } catch (e) { } }
-  }
-  function leaveFs() {
-    device.classList.remove('fs'); document.body.classList.remove('has-fs');
-    if (!wide.matches) unmount();   /* on a phone the frame only lives full screen */
-  }
-  function exitFs() {
-    if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) { } }
-    leaveFs();
-  }
-  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement) leaveFs(); });
-  start.addEventListener('click', function () { mount(); if (!wide.matches) enterFs(); });
-  $('try').addEventListener('click', function () {
-    mount();
-    if (wide.matches) $('play').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); else enterFs();
-  });
-  $('fsbtn').addEventListener('click', function () { mount(); enterFs(); });
-  $('close').addEventListener('click', exitFs);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && device.classList.contains('fs')) exitFs(); });
-  /* on a big enough screen the game loads by itself, right after the page */
-  if (!og && wide.matches) addEventListener('load', function () { setTimeout(mount, 400); });
-
   /* ----- the game's own sound effects, from the game's own files ----- */
   var SFX = {   /* fallback if the manifest has not arrived yet */
     cow: ['cow-521c3ce1.m4a', 'cow-aaf4cd22.m4a', 'cow-f2eeb0d2.m4a'], honk: ['honk-5a700888.m4a', 'honk-10b62f8e.m4a'],
@@ -452,77 +367,18 @@ html.og .hills { height: 220px; }
     var a = new Audio('/sfx/' + t[i]); a.volume = vol || .9; a.play().catch(function () { });
   }
 
-  /* ----- the narrator: the game's own voice clips, one after another -----
-     The file names are the ones in /voice/manifest.json today; the manifest is
-     fetched too, and wins when it has arrived, so a re-rendered voice still works. */
-  var VOICE = {
-    'Welcome to Sunny Barn Farm! Tap the animals to say hello!': '448d800b4a6cb925.m4a',
-    'Cow! This is a cow. The cow says Moo!': '448d9735cb3e2d96.m4a',
-    'Shhh... all the animals are sleeping in the barn. Tap them to count them!': '448d8369067de012.m4a',
-    'One...': '448db51e86131cd6.m4a',
-    'Two...': '448dbd731248820f.m4a',
-    'Three! There are three pigs! Great counting!': '448da1b0ec12bb52.m4a',
-    'Hooray! You counted EVERY animal in the barn! Three gold stars for you!': '448dc2083d4a596e.m4a',
-    'Good morning! Cock-a-doodle-doo!': '448d5504fd95161b.m4a',
-    'It is getting dark! Time for the animals to go to bed. Tap the barn to see them sleep!': '448d19133a445bb9.m4a'
-  };
-  var TOUR = ['Welcome to Sunny Barn Farm! Tap the animals to say hello!', 'Cow! This is a cow. The cow says Moo!', 'Shhh... all the animals are sleeping in the barn. Tap them to count them!', 'One...', 'Two...', 'Three! There are three pigs! Great counting!', 'Hooray! You counted EVERY animal in the barn! Three gold stars for you!'];
-  var lines = null, linesP = null;
-  function voices() { return linesP || (linesP = fetch('/voice/manifest.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { lines = m && m.lines || null; return lines; }).catch(function () { return null; })); }
-  var va = $('voice'), token = 0, timer = 0, current = null;
-  function stopVoice() {
-    token++; clearTimeout(timer); va.onended = va.onerror = null;
-    try { va.pause(); } catch (e) { }
-    var c = current; current = null; if (c && c.end) c.end();
-  }
-  /* plays each line in turn; onLine(text) as each starts, end() once, however it finishes */
-  function speak(list, onLine, end) {
-    stopVoice();
-    var my = ++token, i = 0; current = { end: end };
-    function file(t) { return (lines && lines[t]) || VOICE[t]; }
-    var todo = list.filter(file);
-    function finish() { if (my !== token) return; token++; var c = current; current = null; if (c && c.end) c.end(); }
-    function next() {
-      if (my !== token) return;
-      if (i >= todo.length) { finish(); return; }
-      var t = todo[i++];
-      va.src = '/voice/' + file(t);
-      if (onLine) onLine(t);
-      va.play().catch(function () { if (my === token) finish(); });
-    }
-    if (!todo.length) { finish(); return; }
-    va.onended = function () { if (my === token) timer = setTimeout(next, 420); };
-    va.onerror = function () { if (my === token) timer = setTimeout(next, 50); };
-    next();
-  }
-
-  var narrate = $('narrate'), say = $('say'), sayT = say.querySelector('.say-t'), speaking = false;
-  function narrateUI(on) {
-    speaking = on;
-    narrate.setAttribute('aria-pressed', on ? 'true' : 'false');
-    narrate.querySelector('.lbl').textContent = on ? 'Stop' : 'Hear the narrator';
-    var ic = narrate.querySelector('.ic'); if (ic) ic.textContent = on ? '■' : '▶';
-    if (!on) { say.hidden = true; sayT.textContent = ''; }
-  }
-  narrate.addEventListener('click', function () {
-    if (speaking) { stopVoice(); return; }
-    narrateUI(true); say.hidden = false;
-    speak(TOUR, function (t) { sayT.textContent = '“' + t + '”'; }, function () { narrateUI(false); });
-  });
-
-  /* the three cards: a real sound (or two), or a real line */
+  /* the three cards: each plays a real sound (or two) */
   document.querySelectorAll('.hl-card').forEach(function (c) {
     var t;
     c.addEventListener('click', function () {
-      var s = c.getAttribute('data-sfx'), l = c.getAttribute('data-say');
+      var s = c.getAttribute('data-sfx');
       c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); clearTimeout(t);
       if (s) { s.split(' ').forEach(function (n) { sfx(n); }); t = setTimeout(function () { c.classList.remove('on'); }, 1600); }
-      if (l) speak([l], null, function () { c.classList.remove('on'); });
     });
   });
 
-  /* fetch both manifests once the page is quiet, so the first tap is instant */
-  addEventListener('load', function () { setTimeout(function () { manifest(); voices(); }, 1200); });
+  /* fetch the sound manifest once the page is quiet, so the first tap is instant */
+  addEventListener('load', function () { setTimeout(manifest, 1200); });
 
   /* share: the share sheet where there is one, otherwise the link goes on the clipboard */
   var pageUrl = 'https://farmgamedemo.vercel.app/landing-page';
@@ -530,7 +386,7 @@ html.og .hills { height: 220px; }
     var note = b.closest('.cta-box').querySelector('.share-note');
     function tell(t) { note.textContent = t; }
     b.addEventListener('click', function () {
-      var data = { title: 'Sunny Barn Farm', text: 'Sunny Barn Farm: twelve farm friends, nine little games and gold stars to collect. Coming soon.', url: pageUrl };
+      var data = { title: 'Sunny Barn Farm', text: 'Sunny Barn Farm: twelve farm friends, nine little games and gold stars to collect. Coming soon on the App Store and Google Play.', url: pageUrl };
       if (navigator.share) { navigator.share(data).then(function () { tell('Thank you!'); }).catch(function () { }); return; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(pageUrl).then(function () { tell('Link copied. Paste it to a friend.'); }, function () { tell(pageUrl); });
