@@ -5,3 +5,6 @@ Start Farm Game.bat
 .tmp/
 README.md
 tools/
+# the native iOS app and CI: not part of the website
+ios/
+.github/

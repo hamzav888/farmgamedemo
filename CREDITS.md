@@ -120,7 +120,7 @@ the same licence as their source.
 
 ## Narrator
 
-Voiced with Kokoro (open-source neural TTS, Apache 2.0), voice af_heart.
+Voiced with Orpheus TTS by Canopy Labs (open-source neural TTS, Apache 2.0), voice "tara".
 
 ## Font
 
