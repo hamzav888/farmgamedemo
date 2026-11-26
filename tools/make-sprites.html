@@ -1,6 +1,7 @@
-<!-- Renders the landing page's sprites (landing-page/sprites/*.png) with the game's own drawing code.
+<!-- Renders the landing page's sprites with the game's own drawing code. The landing page lives in its own
+     repository (hamzav888/farmgame-landing, cloned next to this one as ../farmgame-landing); its sprites/ folder is the target.
      Run the dev server (python3 serve.py), open http://localhost:8080/tools/make-sprites.html, wait for the
-     title to say "done", then:  for f in .tmp/sp-*.jpg; do n=$(basename "$f" .jpg); mv "$f" "landing-page/sprites/${n#sp-}.png"; done
+     title to say "done", then:  for f in .tmp/sp-*.jpg; do n=$(basename "$f" .jpg); mv "$f" "../farmgame-landing/sprites/${n#sp-}.png"; done
      (the files are PNGs; /__snap just names everything .jpg). Each sprite is drawn at 3x and auto-cropped. -->
 <!DOCTYPE html><meta charset="utf-8"><title>sprite render</title>
 <body style="background:#888">

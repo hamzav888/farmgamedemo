@@ -79,7 +79,7 @@ Welcome to Sunny Barn Farm!
 | Field | Value |
 | --- | --- |
 | Privacy Policy URL | `https://farmgamedemo.vercel.app/privacy` |
-| Marketing URL | `https://farmgamedemo.vercel.app/landing-page` |
+| Marketing URL | Optional. The landing page now has its own repository (`hamzav888/farmgame-landing`); use its address once it is hosted. |
 | Support URL | **You decide.** Apple wants a page where people can reach you. A page with a contact email is enough; tell me the address to publish and I will add it. |
 
 ## Screenshots

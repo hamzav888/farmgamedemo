@@ -253,10 +253,9 @@ js/barn.js               barn interior scene (sleeping animals, counting, quiz, 
 js/main.js               game loop, input, day/night cycle, HUD, cards, narration
 ios/                     the iPhone and iPad app (Xcode project, store listing, screenshots): see ios/README.md
 privacy/                 the privacy policy page at /privacy
-landing-page/            the launch page at /landing-page (own HTML, a screenshot, sprites); the game never loads it
 serve.py                 tiny local web server (python3 serve.py)
 tools/make-icons.html    regenerates icons/ from the game's own art
-tools/make-sprites.html  regenerates landing-page/sprites/ (animals, barn, tractor…) from the game's own art
+tools/make-sprites.html  renders the landing page's sprites (animals, barn, tractor…) from the game's own art
 tools/make-voice.py      renders every narrator line to voice/ (Kokoro free neural voice; or say / OpenAI / ElevenLabs)
 tools/tts/               the free neural voice: Kokoro renderer + setup guide (venv and model are git-ignored)
 ```
@@ -273,20 +272,12 @@ so they can never drift from the art in the app. After changing an animal's artw
 
 ### The landing page
 
-`/landing-page` is a separate static page in `landing-page/`: a short coming-soon launch page in the game's own
-colours and characters. A sky hero with the smiling sun, clouds and rolling hills carries the headline ("Meet your
-new farm friends!", no age is mentioned yet), two **Coming soon on the App Store / Google Play** badges (plain
-badges, not links, since there is nothing to link to yet) and a still of the farm in a tablet frame
-(`landing-page/img/farm-day.jpg`). Below that, three white cards on the grass with the launch points (12 farm
-friends, 9 little games, stars to collect) that each play one of the game's real sounds from `sfx/` when tapped (the
-cow, the tractor horn, a cheer with fireworks; the file names are in the page as a fallback and `sfx/manifest.json`
-wins once it has loaded), a share call-to-action with the sleeping animals, a fence and a wooden footer. Headings,
-buttons and labels use the game's Fredoka; body text is the system font; buttons have the chunky press-down edge. The
-only outbound link is the sound credits. The small pictures are the game's own art, rendered by `js/animals.js` /
-`js/scenery.js` to transparent PNGs by `tools/make-sprites.html` (open it on the dev server; instructions are in the
-file). The share image is `landing-page/img/og.jpg`, a 1200×630 capture of `/landing-page/?og`. Nothing in the
-folder is loaded by the game and the page never loads the game; the only shared pieces are a `vercel.json` rewrite
-and cache headers scoped to `/landing-page`.
+The coming-soon launch page lives in its own repository,
+[hamzav888/farmgame-landing](https://github.com/hamzav888/farmgame-landing), as a standalone static site
+with its own copies of the font, icons, sprites and the few recordings it plays. Nothing in this
+repository serves it any more. Its small pictures are still rendered from this game's art code by
+`tools/make-sprites.html` (open it on the dev server; instructions are in the file) and then copied into
+that repository's `sprites/` folder.
 
 Handy test flags: `?start` (skip splash), `?night`, `?barn`, `?quiz`, `?card`
 — e.g. <http://localhost:8080/?start&night&barn>.

@@ -118,33 +118,6 @@
       ]
     },
     {
-      "source": "/landing-page",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache"
-        }
-      ]
-    },
-    {
-      "source": "/landing-page/index.html",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache"
-        }
-      ]
-    },
-    {
-      "source": "/landing-page/(.*)\\.(jpg|png|m4a)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
       "source": "/privacy",
       "headers": [
         {
@@ -164,10 +137,6 @@
     }
   ],
   "rewrites": [
-    {
-      "source": "/landing-page",
-      "destination": "/landing-page/index.html"
-    },
     {
       "source": "/privacy",
       "destination": "/privacy/index.html"
