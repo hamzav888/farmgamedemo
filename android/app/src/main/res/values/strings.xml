@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Barn Farm</string>
+    <string name="credits_short">Credits</string>
+    <string name="credits_title">Credits and licences</string>
+    <string name="credits_intro">Sunny Barn Farm collects no information, shows no adverts and needs no internet connection. The stars your child earns are saved on this device only.</string>
+    <string name="credits_missing">The credits could not be loaded.</string>
+</resources>

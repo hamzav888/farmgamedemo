@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+// Saves what android/tools/art.html draws: the launcher icon layers into the app's res folders and the
+// Play Store feature graphic into android/store. No npm; it drives a headless Chrome (Node 22 or newer).
+//
+//   python3 serve.py 8080 --no-open          # in another terminal, from the repository root
+//   node android/tools/make-art.mjs
+import { spawn } from 'node:child_process';
+import { writeFileSync, mkdtempSync, mkdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const android = join(here, '..');
+const url = (process.argv[2] || 'http://localhost:8080/').replace(/\/?$/, '/') + 'android/tools/art.html';
+const TARGETS = { 'res/': join(android, 'app', 'src', 'main', 'res'), 'store/': join(android, 'store'), 'preview/': process.argv[3] || tmpdir() };
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const port = 9300 + Math.floor(Math.random() * 400);
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=' + port, '--window-size=1200,900',
+   '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'sbf-art-')), 'about:blank'], { stdio: 'ignore' });
+try {
+  let page = null;
+  for (let i = 0; i < 60 && !page; i++) {
+    try { page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === 'page'); } catch (e) { }
+    if (!page) await sleep(200);
+  }
+  if (!page) throw new Error('Chrome did not start');
+  const ws = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  let id = 0; const pending = new Map();
+  ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
+  const send = (method, params = {}) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+  await send('Page.enable'); await send('Runtime.enable');
+  await send('Page.navigate', { url });
+  let art = null;
+  for (let i = 0; i < 100 && !art; i++) {
+    await sleep(200);
+    const r = await send('Runtime.evaluate', { expression: 'window.ART ? JSON.stringify(window.ART) : ""', returnByValue: true });
+    if (r.result.result.value) art = JSON.parse(r.result.result.value);
+  }
+  if (!art) throw new Error('art.html never finished drawing (is the dev server running?)');
+  for (const [label, dataUrl] of Object.entries(art)) {
+    const prefix = Object.keys(TARGETS).find(p => label.startsWith(p));
+    const file = join(TARGETS[prefix], label.slice(prefix.length) + '.png');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, Buffer.from(dataUrl.split(',')[1], 'base64'));
+    console.log(file.replace(android + '/', 'android/'));
+  }
+  ws.close();
+} finally { chrome.kill('SIGKILL'); }

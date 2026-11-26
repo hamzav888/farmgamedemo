@@ -1,0 +1,89 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The game itself lives in the repository root (one folder above android/).
+def gameDir = rootProject.file('..')
+
+// Signing for Google Play: put your upload key's details in android/keystore.properties
+// (see android/README.md). Without that file the release bundle is built unsigned.
+def keystoreFile = rootProject.file('keystore.properties')
+def keystore = new Properties()
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystore.load(it) }
+}
+
+android {
+    namespace 'com.hamzav.sunnybarnfarm'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.hamzav.sunnybarnfarm'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            upload {
+                storeFile rootProject.file(keystore['storeFile'])
+                storePassword keystore['storePassword']
+                keyAlias keystore['keyAlias']
+                keyPassword keystore['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystoreFile.exists()) {
+                signingConfig signingConfigs.upload
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            // the game and the credits, copied in by copyGame below
+            assets.srcDirs += [layout.buildDirectory.dir('generated/game-assets').get().asFile]
+        }
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+    }
+}
+
+// Copies the game from the repository root into the app's assets on every build,
+// so the app always ships the game exactly as it is in the repo.
+def copyGame = tasks.register('copyGame', Sync) {
+    into layout.buildDirectory.dir('generated/game-assets')
+    from(gameDir) {
+        include 'index.html'
+        include 'css/**', 'js/**', 'fonts/**', 'minigames/**', 'music/**', 'sfx/**', 'voice/**'
+        include 'icons/favicon-*.png', 'icons/apple-touch-icon.png'
+        exclude '**/.DS_Store'
+        into 'www'
+    }
+    from(new File(gameDir, 'CREDITS.md')) {
+        into 'about'
+    }
+    doLast {
+        if (!new File(destinationDir, 'www/index.html').exists()) {
+            throw new GradleException("The game's index.html was not found in ${gameDir}")
+        }
+    }
+}
+
+tasks.named('preBuild') {
+    dependsOn copyGame
+}

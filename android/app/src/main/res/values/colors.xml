@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the colour around the game's stage: the page's own background -->
+    <color name="backdrop">#1C3A5C</color>
+    <color name="brand">#E94F3A</color>
+</resources>

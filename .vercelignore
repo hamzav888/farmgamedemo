@@ -7,4 +7,5 @@ README.md
 tools/
 # the native iOS app and CI: not part of the website
 ios/
+android/
 .github/

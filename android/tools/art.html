@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunny Barn Farm — Android icons and Play artwork</title>
+<style>
+  @font-face { font-family: 'Fredoka'; src: url('../../fonts/fredoka.woff2') format('woff2'); font-weight: 400 700; }
+  body { font-family: system-ui, sans-serif; background: #2c3e50; color: #ecf0f1; padding: 20px; }
+  canvas { background: #1a252f; display: block; margin: 0 0 16px; max-width: 100%; }
+</style>
+</head>
+<body>
+<!-- Draws the launcher icon layers and the Play Store feature graphic with the game's own art code,
+     like tools/make-icons.html does for the web icons. android/tools/make-art.mjs opens this page
+     in a headless Chrome and saves what it draws; open it in a browser to look at the results. -->
+<script src="../../js/util.js"></script>
+<script src="../../js/animals.js"></script>
+<script src="../../js/scenery.js"></script>
+<script>
+const POSE = (t = 0) => ({ t, dir: 1, moving: false, run: false, phase: 0, sleeping: false, graze: false, peck: false,
+  happy: true, talk: 0, blink: false, inWater: false, action: null });
+
+function animal(ctx, sp, v, x, y, k, dir = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(k * dir, k);
+  drawSpecies(ctx, sp, SPECIES[sp].variants[v], POSE());
+  ctx.restore();
+}
+function barn(ctx, x, y, k) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-640, -340);
+  S.barn(ctx, 640, 340, { night: 0, doorOpen: 1 });
+  ctx.restore();
+}
+function land(ctx, W, H, horizon) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#8fd3ff'); g.addColorStop(Math.max(0, horizon - 0.01), '#bfe9ff'); g.addColorStop(horizon, '#7fc24a'); g.addColorStop(1, '#5aa832');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.beginPath();
+  ctx.moveTo(0, H * (horizon + 0.05));
+  ctx.quadraticCurveTo(W * 0.3, H * (horizon - 0.07), W * 0.62, H * (horizon + 0.03));
+  ctx.quadraticCurveTo(W * 0.85, H * (horizon + 0.09), W, H * horizon);
+  ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+  ctx.fillStyle = '#6ab04c'; ctx.fill();
+}
+
+/* ---- adaptive launcher icon: 108dp layers, of which launchers show the middle 72dp (and may cut a
+        circle of 66dp from it), so the cast is drawn inside that circle and the land fills the rest ---- */
+function iconBackground(ctx, S0) { land(ctx, S0, S0, 0.47); }
+function iconForeground(ctx, S0) {
+  const u = S0 / 108;                                   // one dp of the 108dp layer
+  // the web icon's scene at 58% of its size, centred, so the pig and the chicken stay inside a round mask
+  barn(ctx, 54 * u, 57.6 * u, u * 0.0578);
+  animal(ctx, 'pig', 0, 31.1 * u, 77 * u, u * 0.187);
+  animal(ctx, 'chicken', 1, 78.1 * u, 73.9 * u, u * 0.213, -1);
+  animal(ctx, 'cow', 0, 54.3 * u, 81.4 * u, u * 0.234);
+}
+/* ---- the old square icon for Android 7: the web icon's scene with rounded corners ---- */
+function iconLegacy(ctx, S0) {
+  const r = S0 * 0.2;
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(0, 0, S0, S0, r); ctx.clip();
+  land(ctx, S0, S0, 0.45);
+  D.circle(ctx, S0 * 0.855, S0 * 0.135, S0 * 0.078, '#ffd23f', '#e8a317', S0 * 0.012);
+  barn(ctx, S0 * 0.5, S0 * 0.605, S0 / 1280 * 1.18);
+  animal(ctx, 'pig', 0, S0 * 0.135, S0 * 0.915, S0 / 1280 * 4.35 * 0.88);
+  animal(ctx, 'chicken', 1, S0 * 0.885, S0 * 0.865, S0 / 1280 * 4.35, -1);
+  animal(ctx, 'cow', 0, S0 * 0.505, S0 * 0.985, S0 / 1280 * 4.35 * 1.1);
+  ctx.restore();
+}
+
+/* ---- Play Store feature graphic, 1024 x 500 ---- */
+function feature(ctx) {
+  const W = 1024, H = 500;
+  land(ctx, W, H, 0.60);
+  D.circle(ctx, 945, 76, 46, '#ffd23f', '#e8a317', 7);
+  barn(ctx, 760, 322, 0.56);
+  animal(ctx, 'horse', 0, 572, 356, 1.15);
+  animal(ctx, 'sheep', 0, 944, 372, 1.25, -1);
+  animal(ctx, 'duck', 0, 520, 458, 1.6);
+  animal(ctx, 'pig', 0, 640, 452, 1.55);
+  animal(ctx, 'cow', 0, 806, 462, 1.7);
+  animal(ctx, 'chicken', 1, 962, 458, 1.7, -1);
+  // the name, in the game's own lettering: red with a thick cream edge
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round';
+  const title = (text, x, y, size) => {
+    ctx.font = '700 ' + size + 'px Fredoka';
+    ctx.lineWidth = size * 0.22; ctx.strokeStyle = 'rgba(43,29,18,.16)'; ctx.strokeText(text, x, y + size * 0.07);
+    ctx.lineWidth = size * 0.2; ctx.strokeStyle = '#fffaf0'; ctx.strokeText(text, x, y);
+    ctx.fillStyle = '#e94f3a'; ctx.fillText(text, x, y);
+  };
+  title('Sunny Barn', 54, 150, 96);
+  title('Farm', 54, 252, 96);
+  ctx.font = '600 31px Fredoka'; ctx.fillStyle = '#2b1d12';
+  ctx.fillText('Meet your new farm friends!', 58, 318);
+}
+
+const OUT = {};
+function make(label, w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  OUT[label] = c.toDataURL('image/png');
+  document.body.appendChild(document.createTextNode(label + ' (' + w + ' × ' + h + ')'));
+  document.body.appendChild(c);
+}
+const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
+document.fonts.load('700 96px Fredoka').then(() => document.fonts.load('600 31px Fredoka')).then(() => {
+  make('store/feature-graphic', 1024, 500, feature);
+  make('preview/icon-as-a-circle', 432, 432, (ctx, S0) => {        // what a round launcher shows, to check the framing
+    const u = S0 / 72, layer = document.createElement('canvas'); layer.width = layer.height = 108 * u;
+    iconBackground(layer.getContext('2d'), layer.width); iconForeground(layer.getContext('2d'), layer.width);
+    ctx.beginPath(); ctx.arc(S0 / 2, S0 / 2, S0 / 2, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(layer, -18 * u, -18 * u);
+  });
+  for (const d in DENSITIES) {
+    const layer = Math.round(108 * DENSITIES[d]), legacy = Math.round(48 * DENSITIES[d]);
+    make('res/mipmap-' + d + '/ic_launcher_background', layer, layer, iconBackground);
+    make('res/mipmap-' + d + '/ic_launcher_foreground', layer, layer, iconForeground);
+    make('res/mipmap-' + d + '/ic_launcher', legacy, legacy, iconLegacy);
+  }
+  window.ART = OUT;
+});
+</script>
+</body>
+</html>
