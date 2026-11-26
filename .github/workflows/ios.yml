@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - 'ios/**'
+      - '!ios/**/*.md'
+      - '!ios/store/**'
       - '.github/workflows/ios.yml'
   workflow_dispatch:
 
@@ -72,6 +74,8 @@ jobs:
           xcrun simctl io "$UDID" screenshot shots/simulator-launch.png
           # the app must still be running: a crash at launch would have ended it
           xcrun simctl spawn "$UDID" launchctl list | grep -i sunnybarnfarm
+          # a simulator left running keeps the job from finishing
+          xcrun simctl shutdown "$UDID"
 
       - name: Keep the simulator screenshot
         if: always()
