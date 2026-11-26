@@ -72,8 +72,9 @@ deployment. Or from a terminal: `npx vercel`.)
 This is the quickest route to a "desktop version" and an "iPad version" without a
 native rewrite. For the Apple App Store there is a native iPhone and iPad app in `ios/`
 that runs this same folder from inside the app: see [ios/README.md](ios/README.md) for
-running it, TestFlight and submission. For Google Play and the Amazon Appstore the same
-folder can be wrapped with Capacitor or Google's Bubblewrap — the game itself needs no changes.
+running it, TestFlight and submission. For Google Play there is a native Android app in
+`android/` built the same way: see [android/README.md](android/README.md). The Amazon
+Appstore takes the same Android build.
 
 > Turn your sound on 🔊 and tap **▶ Let's Play!** — browsers only allow audio after a tap.
 
@@ -251,6 +252,7 @@ js/scenery.js            barn, trees, fences, pond, coop, tractor, windmill, sun
 js/farm.js               outdoor scene (day/night, night creatures, particles, mini-games)
 js/barn.js               barn interior scene (sleeping animals, counting, quiz, quiz camera)
 js/main.js               game loop, input, day/night cycle, HUD, cards, narration
+android/                 the Android app (Gradle project, Play listing, screenshots): see android/README.md
 ios/                     the iPhone and iPad app (Xcode project, store listing, screenshots): see ios/README.md
 privacy/                 the privacy policy page at /privacy
 serve.py                 tiny local web server (python3 serve.py)

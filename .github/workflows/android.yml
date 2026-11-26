@@ -32,26 +32,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # Only until the Gradle wrapper is committed: make one with the runner's own Gradle.
-      - name: Gradle wrapper (only if the repository has none yet)
-        id: wrapper
-        run: |
-          if [ ! -f android/gradlew ]; then
-            mkdir -p "$RUNNER_TEMP/wrapper" && cd "$RUNNER_TEMP/wrapper" && touch settings.gradle
-            gradle wrapper --gradle-version 8.14.3 --distribution-type bin
-            cp -R gradlew gradlew.bat gradle "$GITHUB_WORKSPACE/android/"
-            mkdir -p "$RUNNER_TEMP/wrapper-out" && cp -R gradlew gradlew.bat gradle "$RUNNER_TEMP/wrapper-out/"
-            echo "made=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Keep the generated wrapper
-        if: steps.wrapper.outputs.made == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: gradle-wrapper
-          path: ${{ runner.temp }}/wrapper-out/
-          include-hidden-files: true
-
       - name: Build the debug APK and the release bundle
         working-directory: android
         run: ./gradlew --no-daemon --stacktrace assembleDebug bundleRelease

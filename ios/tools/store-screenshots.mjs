@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// App Store screenshots, taken from the game itself at the exact pixel sizes App Store Connect asks for.
+// Store screenshots (App Store and Google Play), taken from the game itself at the exact pixel sizes App Store Connect asks for.
 // No npm: it drives a headless Chrome over the DevTools protocol (Node 22 or newer for the built-in WebSocket).
 //
 //   python3 serve.py 8080 --no-open          # in another terminal
-//   node ios/tools/store-screenshots.mjs [base url] [output folder]
+//   node ios/tools/store-screenshots.mjs [base url] [output folder]            App Store sizes
+//   node ios/tools/store-screenshots.mjs --play [base url] [output folder]     Google Play sizes
 //
 // The game's own ?start / ?night / ?barn / ?quiz / ?card / ?mini= flags put it in each state.
 import { spawn } from 'node:child_process';
@@ -12,13 +13,21 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const base = (process.argv[2] || 'http://localhost:8080/').replace(/\/?$/, '/');
-const outDir = process.argv[3] || join(dirname(fileURLToPath(import.meta.url)), '..', 'store', 'screenshots');
+// "--play" as the first argument takes the Google Play set into android/store/screenshots instead
+const play = process.argv[2] === '--play';
+const args = process.argv.slice(play ? 3 : 2);
+const base = (args[0] || 'http://localhost:8080/').replace(/\/?$/, '/');
+const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const outDir = args[1] || join(repo, play ? 'android' : 'ios', 'store', 'screenshots');
 
-// landscape, in CSS points x device scale = the pixels App Store Connect wants
-const DEVICES = [
-  { id: 'iphone-6.9', w: 956, h: 440, dsf: 3 },    // 2868 x 1320
-  { id: 'ipad-13', w: 1376, h: 1032, dsf: 2 },     // 2752 x 2064
+// landscape, in CSS points x device scale = the pixels each store wants
+const DEVICES = play ? [
+  { id: 'phone', w: 960, h: 540, dsf: 2 },          // 1920 x 1080, 16:9
+  { id: 'tablet-7', w: 960, h: 600, dsf: 2 },       // 1920 x 1200
+  { id: 'tablet-10', w: 1280, h: 800, dsf: 2 },     // 2560 x 1600
+] : [
+  { id: 'iphone-6.9', w: 956, h: 440, dsf: 3 },     // 2868 x 1320
+  { id: 'ipad-13', w: 1376, h: 1032, dsf: 2 },      // 2752 x 2064
 ];
 const SHOTS = [
   { id: '1-farm', query: '?start', wait: 6500 },
