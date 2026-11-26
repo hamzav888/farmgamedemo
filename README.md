@@ -70,9 +70,10 @@ deployment. Or from a terminal: `npx vercel`.)
   address bar; it then runs in its own window with no browser chrome.
 
 This is the quickest route to a "desktop version" and an "iPad version" without a
-native rewrite. For the app stores proper (Apple App Store, Google Play, Amazon
-Appstore / Fire tablets & Kindle Fire) the same folder can be wrapped with Capacitor
-or Google's Bubblewrap — the game itself needs no changes.
+native rewrite. For the Apple App Store there is a native iPhone and iPad app in `ios/`
+that runs this same folder from inside the app: see [ios/README.md](ios/README.md) for
+running it, TestFlight and submission. For Google Play and the Amazon Appstore the same
+folder can be wrapped with Capacitor or Google's Bubblewrap — the game itself needs no changes.
 
 > Turn your sound on 🔊 and tap **▶ Let's Play!** — browsers only allow audio after a tap.
 
@@ -250,6 +251,8 @@ js/scenery.js            barn, trees, fences, pond, coop, tractor, windmill, sun
 js/farm.js               outdoor scene (day/night, night creatures, particles, mini-games)
 js/barn.js               barn interior scene (sleeping animals, counting, quiz, quiz camera)
 js/main.js               game loop, input, day/night cycle, HUD, cards, narration
+ios/                     the iPhone and iPad app (Xcode project, store listing, screenshots): see ios/README.md
+privacy/                 the privacy policy page at /privacy
 landing-page/            the launch page at /landing-page (own HTML, a screenshot, sprites); the game never loads it
 serve.py                 tiny local web server (python3 serve.py)
 tools/make-icons.html    regenerates icons/ from the game's own art
