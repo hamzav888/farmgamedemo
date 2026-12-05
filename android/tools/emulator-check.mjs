@@ -113,6 +113,19 @@ const tapCss = async sel => {
   if (!r || !r.w) throw new Error('nothing to tap at ' + sel);
   await tapClient(r.x, r.y);
 };
+// Taps a button and waits for what it should do. A big software-drawn emulator can be slow to take a
+// touch, so this allows up to three taps, and says so (with what the page saw) when one was not enough.
+const tapUntil = async (sel, done, ms = 6000) => {
+  for (let n = 1; n <= 3; n++) {
+    await js(`if (!window.__seen) { window.__seen = []; for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'click']) document.addEventListener(t, e => window.__seen.push(t + '@' + (e.target.id || e.target.tagName) + ' ' + Math.round(e.clientX) + ',' + Math.round(e.clientY)), true); } window.__seen.length = 0;`);
+    await tapCss(sel);
+    const ok = await until(done, ms);
+    if (ok) { if (n > 1) console.log(`  (${sel} took ${n} taps)`); return ok; }
+    console.log(`  (tap ${n} on ${sel} did nothing; the page saw: ${(await js(`return window.__seen;`)).join(', ') || 'no touch at all'})`);
+    await dismissFullScreenTip();
+  }
+  return null;
+};
 const tapStage = async (x, y) => {
   const p = await js(`const r = game.canvas.getBoundingClientRect(); return { x: r.left + ${x} / game.W * r.width, y: r.top + ${y} / game.H * r.height };`);
   await tapClient(p.x, p.y);
@@ -160,10 +173,9 @@ async function play() {
   // start with a real tap on the button (and note where it is, for the release build's run afterwards)
   const start = await js(`const r = document.getElementById('btn-start').getBoundingClientRect(); return [Math.round((r.left + r.width / 2) * devicePixelRatio), Math.round((r.top + r.height / 2) * devicePixelRatio)];`);
   writeFileSync(join(shotsDir, 'start-button.txt'), start.join(' ') + '\n');
-  await tapCss('#btn-start');
-  let started = await until(() => js(`return game.started === true;`), 6000);
-  if (!started && await dismissFullScreenTip(4000)) { await tapCss('#btn-start'); started = await until(() => js(`return game.started === true;`), 6000); }
-  check(started, 'a tap on "Let\'s Play!" starts the game');
+  const fps = await js(`return await new Promise(r => { let n = 0; const t0 = performance.now(); const f = () => { n++; performance.now() - t0 < 2000 ? requestAnimationFrame(f) : r(Math.round(n / 2)); }; requestAnimationFrame(f); });`);
+  console.log(`  drawing at about ${fps} frames a second`);
+  check(await tapUntil('#btn-start', () => js(`return game.started === true;`)), 'a tap on "Let\'s Play!" starts the game');
   const audio = await until(() => js(`
     const S = Sfx._sfx, want = S.mf ? Object.values(S.mf.sounds).reduce((n, s) => n + s.takes.length, 0) : -1;
     const got = Object.values(S.buf).reduce((n, a) => n + a.filter(Boolean).length, 0);
@@ -201,15 +213,10 @@ async function play() {
 
   // the games menu and a mini-game, by touch
   await sleep(1800);
-  const menuOpen = () => until(() => js(`return !game.$hub.classList.contains('hidden') && document.querySelectorAll('#hub-grid > *').length;`), 5000);
-  await tapCss('#btn-games');
-  let menu = await menuOpen();
-  if (!menu && await dismissFullScreenTip(4000)) { await tapCss('#btn-games'); menu = await menuOpen(); }
-  check(menu, 'the games menu opens');
+  check(await tapUntil('#btn-games', () => js(`return !game.$hub.classList.contains('hidden') && document.querySelectorAll('#hub-grid > *').length;`), 5000), 'the games menu opens');
   await sleep(1200);
   shot('4-games-menu');
-  await tapCss('#hub-grid > *:nth-child(2)');
-  check(await until(() => js(`return game.sceneName === 'mini' && game.mini.game ? document.getElementById('title-pill').textContent : null;`), 8000) || await js(`return game.sceneName === 'mini';`), 'a mini-game starts from the menu');
+  check(await tapUntil('#hub-grid > *:nth-child(2)', () => js(`return game.sceneName === 'mini' && game.mini.game ? document.getElementById('title-pill').textContent : null;`), 8000), 'a mini-game starts from the menu');
   await sleep(3500);
   shot('5-mini-game');
 
