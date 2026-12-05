@@ -204,7 +204,7 @@ async function play() {
     card = await until(() => js(`return !game.$card.classList.contains('hidden') && document.getElementById('card-name').textContent;`), 1500, 100);
   }
   check(!!card, 'a tap on an animal shows its name card', card || 'no card');
-  await sleep(700);
+  await sleep(1400);          // an emulator draws only a few frames a second: let the picture catch up with the page
   shot('3-animal-card');
 
   // a star is earned and saved
@@ -214,10 +214,10 @@ async function play() {
   // the games menu and a mini-game, by touch
   await sleep(1800);
   check(await tapUntil('#btn-games', () => js(`return !game.$hub.classList.contains('hidden') && document.querySelectorAll('#hub-grid > *').length;`), 5000), 'the games menu opens');
-  await sleep(1200);
+  await sleep(5000);
   shot('4-games-menu');
   check(await tapUntil('#hub-grid > *:nth-child(2)', () => js(`return game.sceneName === 'mini' && game.mini.game ? document.getElementById('title-pill').textContent : null;`), 8000), 'a mini-game starts from the menu');
-  await sleep(3500);
+  await sleep(5000);
   shot('5-mini-game');
 
   // the back button: a step back to the farm, not out of the app
