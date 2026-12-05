@@ -41,6 +41,19 @@ const until = async (fn, ms, step = 250) => {
   }
 };
 const launch = () => adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
+// The first time any app goes full screen, Android covers it with a "Viewing full screen" tip that
+// swallows touches until "Got it" is pressed. Say it has been seen; press the button if it shows anyway.
+const seenFullScreenTip = () => adbTry('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed');
+const dismissFullScreenTip = async () => {
+  for (let i = 0; i < 3; i++) {
+    adbTry('shell', 'uiautomator', 'dump', '/sdcard/tip.xml');
+    const m = /text="got it"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i.exec(adbTry('shell', 'cat', '/sdcard/tip.xml'));
+    if (!m) return;
+    console.log('  (pressed "Got it" on Android\'s full-screen tip)');
+    adb('shell', 'input', 'tap', String((+m[1] + +m[3]) >> 1), String((+m[2] + +m[4]) >> 1));
+    await sleep(1500);
+  }
+};
 // is the game the activity on screen right now?
 const inFront = () => adbTry('shell', 'dumpsys', 'activity', 'activities').split('\n').some(l => /ResumedActivity/.test(l) && l.includes(PKG));
 
@@ -93,8 +106,10 @@ const tapStage = async (x, y) => {
 /* ---------- a device whose WebView is too old: a plain message, not a broken game ---------- */
 async function outdated() {
   adbTry('shell', 'am', 'force-stop', PKG);
+  seenFullScreenTip();
   console.log(launch());
   await sleep(6000);
+  await dismissFullScreenTip();
   shot('old-webview-notice');
   adb('shell', 'uiautomator', 'dump', '/sdcard/window.xml');
   const xml = adb('shell', 'cat', '/sdcard/window.xml');
@@ -109,9 +124,12 @@ async function outdated() {
 async function play() {
   adbTry('shell', 'am', 'force-stop', PKG);
   adb('shell', 'pm', 'clear', PKG);
+  seenFullScreenTip();
   console.log(launch());
   await connect();
   check(await gameReady(), 'the game is built inside the app');
+  await sleep(1500);
+  await dismissFullScreenTip();
 
   const info = await js(`return { ua: navigator.userAgent, w: innerWidth, h: innerHeight, dpr: devicePixelRatio, origin: location.origin, compact: document.body.classList.contains('compact'), font: document.fonts.check('700 24px Fredoka') };`);
   const screen = adb('shell', 'wm', 'size');
