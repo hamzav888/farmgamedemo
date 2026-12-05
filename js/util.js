@@ -152,3 +152,30 @@ const D = {
     ctx.restore();
   }
 };
+
+/* ---------- Buttons for small hands ----------
+   A small child presses a button and holds it. A phone only sends "click" after a quick tap,
+   so a long press did nothing at all (on Android, and on a slow device, even an ordinary press
+   could be read as a long one). Any press that ends on the button it began on now counts,
+   however long it lasted. The browser's own click for the same press, if it sends one, is
+   dropped, so nothing happens twice. Keyboard presses are untouched. */
+(function () {
+  const pressed = new Map();          // pointerId -> the button the press began on
+  let done = null;                    // the last press handled here, to drop the browser's click for it
+  const button = el => el && el.closest ? el.closest('button') : null;
+  document.addEventListener('pointerdown', e => {
+    const b = button(e.target);
+    if (b && !b.disabled) pressed.set(e.pointerId, b); else pressed.delete(e.pointerId);
+  }, true);
+  document.addEventListener('pointercancel', e => pressed.delete(e.pointerId), true);
+  document.addEventListener('pointerup', e => {
+    const b = pressed.get(e.pointerId); pressed.delete(e.pointerId);
+    if (!b || b.disabled || button(document.elementFromPoint(e.clientX, e.clientY)) !== b) return;
+    done = { b, t: performance.now() };
+    b.click();
+  }, true);
+  document.addEventListener('click', e => {
+    if (!e.isTrusted || !done || performance.now() - done.t > 1000) return;
+    if (button(e.target) === done.b && e.detail !== 0) { e.stopImmediatePropagation(); e.preventDefault(); done = null; }
+  }, true);
+})();
