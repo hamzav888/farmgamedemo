@@ -9,6 +9,20 @@ import { writeFileSync, mkdtempSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { deflateSync, crc32 } from 'node:zlib';
+
+// A PNG with no alpha channel (24-bit RGB), which is what Google Play wants for the feature graphic.
+function pngRGB(w, h, rgb) {
+  const row = w * 3 + 1, raw = Buffer.alloc(row * h);
+  for (let y = 0; y < h; y++) rgb.copy(raw, y * row + 1, y * w * 3, (y + 1) * w * 3);      // filter byte 0, then the pixels
+  const chunk = (type, data) => {
+    const body = Buffer.concat([Buffer.from(type), data]), out = Buffer.alloc(body.length + 8);
+    out.writeUInt32BE(data.length, 0); body.copy(out, 4); out.writeUInt32BE(crc32(body) >>> 0, body.length + 4);
+    return out;
+  };
+  const head = Buffer.alloc(13); head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head[8] = 8; head[9] = 2;
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', head), chunk('IDAT', deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
+}
 
 const here = dirname(fileURLToPath(import.meta.url));
 const android = join(here, '..');
@@ -45,7 +59,8 @@ try {
     const prefix = Object.keys(TARGETS).find(p => label.startsWith(p));
     const file = join(TARGETS[prefix], label.slice(prefix.length) + '.png');
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, Buffer.from(dataUrl.split(',')[1], 'base64'));
+    const rgb = /^rgb:(\d+):(\d+):/.exec(dataUrl);
+    writeFileSync(file, rgb ? pngRGB(+rgb[1], +rgb[2], Buffer.from(dataUrl.slice(rgb[0].length), 'base64')) : Buffer.from(dataUrl.split(',')[1], 'base64'));
     console.log(file.replace(android + '/', 'android/'));
   }
   ws.close();

@@ -269,6 +269,17 @@ class Game {
       this.narrate('Welcome back to the farm!');
     });
   }
+  /* One step back towards the farm: what the Android back button does (android/README.md).
+     Returns false when there is nowhere left to go back to; the app then steps aside. */
+  back() {
+    if (!this.started) return false;
+    if (!document.getElementById('splash').classList.contains('hidden')) { this.start(); return true; }   // the "how to play" page
+    if (!this.$hub.classList.contains('hidden')) { Sfx.play('pop'); this.closePicker(); return true; }
+    if (this.sceneName === 'mini') { Sfx.play('pop'); this.exitMini(); return true; }
+    if (this.sceneName === 'barn') { this.exitBarn(); return true; }
+    if (this.miniGame) { Sfx.play('pop'); this.farm.stopMiniGames(); return true; }
+    return false;
+  }
   // the learning card, from raw parts (the farm's showCard takes an Animal)
   showCardRaw(emoji, name, subHtml, ms = 3200) {
     document.getElementById('card-emoji').textContent = emoji;

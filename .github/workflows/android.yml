@@ -1,6 +1,13 @@
-# Builds the Android app (a debug APK and the release bundle for Google Play) and
-# runs it once in an emulator. It proves the project compiles and the game starts
-# inside the app; it does not sign or upload anything.
+# Builds the Android app and plays it in emulators, on every change to the app or the game.
+#
+#   build     the debug APK and the release bundle; checks what went into them; proves the
+#             signing script works (with a throwaway key) and that the signed bundle is one
+#             Google Play's own tool accepts and can turn into an installable app
+#   emulator  plays the game by touch on Android 16 (a phone and a tablet) and Android 12,
+#             then installs the release build; on Android 7 (older than the game's WebView
+#             needs) it checks for the "please update" message instead
+#
+# Nothing here signs with a real key or uploads anything.
 name: Android build
 
 on:
@@ -11,6 +18,10 @@ on:
       - '!android/**/*.md'
       - '!android/store/**'
       - '.github/workflows/android.yml'
+      - 'index.html'
+      - 'js/**'
+      - 'css/**'
+      - 'minigames/**'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +34,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -46,17 +57,86 @@ jobs:
             unzip -l "$AAB" "base/assets/$f" | grep -q "base/assets/$f"
           done
           echo "voice clips in the bundle: $(unzip -l "$AAB" | grep -c 'base/assets/www/voice/.*\.m4a')"
+          if unzip -l "$AAB" | grep -E "base/lib/|\.so$"; then echo "the app must not contain native libraries"; exit 1; fi
           AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
           "$AAPT2" dump badging "$APK" | grep -E "^(package|sdkVersion|targetSdkVersion|uses-permission|application-label:|launchable-activity)" || true
           if "$AAPT2" dump badging "$APK" | grep -q "^uses-permission"; then echo "the app must not ask for any permission"; exit 1; fi
 
-      - name: Keep the APK and the bundle
+      - name: Sign the bundle the way android/release.sh does, with a throwaway key
+        env:
+          SBF_TEST_STOREPASS: throwaway-${{ github.run_id }}
+        run: |
+          android/release.sh
+          SIGNED=$(ls android/release/*.aab)
+          jarsigner -verify -verbose -certs "$SIGNED" | grep -E "jar verified|CN=|Signed by" | sort -u | head -5
+          keytool -list -v -keystore android/upload-key.jks -storepass:env SBF_TEST_STOREPASS | grep -E "Alias|Signature algorithm|Subject Public Key|Valid from"
+          echo "SIGNED=$SIGNED" >> "$GITHUB_ENV"
+
+      - name: Check the signed bundle with Google's bundletool and make the app Play would install
+        env:
+          SBF_TEST_STOREPASS: throwaway-${{ github.run_id }}
+        run: |
+          curl -fsSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar bundletool.jar validate --bundle "$SIGNED" | head -40
+          java -jar bundletool.jar dump manifest --bundle "$SIGNED" | head -60
+          java -jar bundletool.jar build-apks --bundle "$SIGNED" --output app.apks --mode universal \
+            --ks android/upload-key.jks --ks-key-alias upload --ks-pass "pass:$SBF_TEST_STOREPASS"
+          unzip -o -q app.apks universal.apk
+          mkdir artifacts
+          mv universal.apk artifacts/release-universal.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/
+          cp android/app/build/outputs/bundle/release/app-release.aab artifacts/app-release-unsigned.aab
+          ls -la artifacts
+          # the throwaway key and everything signed with it stop here
+          rm -f android/upload-key.jks "$SIGNED"
+
+      - name: Keep the builds
         uses: actions/upload-artifact@v4
         with:
           name: android-builds
-          path: |
-            android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/bundle/release/app-release.aab
+          path: artifacts/
+          retention-days: 14
+
+  emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: android16-phone
+            api: 36
+            target: google_apis
+            profile: pixel_6
+            mode: play
+          - name: android16-tablet
+            api: 36
+            target: google_apis
+            profile: pixel_c
+            mode: play
+          - name: android12-phone
+            api: 31
+            target: google_apis
+            profile: pixel_6
+            mode: play
+          - name: android7-old-webview
+            api: 24
+            target: default
+            profile: Nexus 5X
+            mode: outdated
+    name: emulator (${{ matrix.name }})
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-builds
+          path: artifacts
 
       - name: Let the emulator use hardware acceleration
         run: |
@@ -64,31 +144,20 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Run it once in an emulator
+      - name: Play it in the emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           arch: x86_64
-          target: google_apis
-          profile: pixel_6
+          target: ${{ matrix.target }}
+          profile: ${{ matrix.profile }}
           disable-animations: true
-          script: |
-            mkdir -p shots
-            adb install android/app/build/outputs/apk/debug/app-debug.apk
-            adb shell am start -W -n com.hamzav.sunnybarnfarm/.MainActivity
-            sleep 30
-            adb exec-out screencap -p > shots/emulator-launch.png
-            adb shell wm size
-            adb shell input tap 1200 880
-            sleep 15
-            adb exec-out screencap -p > shots/emulator-playing.png
-            adb shell pidof com.hamzav.sunnybarnfarm
-            adb logcat -d -s chromium:I AndroidRuntime:E | tail -80
+          script: bash android/tools/emulator-run.sh ${{ matrix.mode }}
 
-      - name: Keep the emulator screenshots
+      - name: Keep the screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: emulator-screens
+          name: emulator-${{ matrix.name }}
           path: shots/
           if-no-files-found: warn

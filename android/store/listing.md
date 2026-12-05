@@ -28,10 +28,10 @@ Meet your new farm friends!
 
 Sunny Barn Farm is a bright, friendly farm that answers back. Tap a cow and it moos. Tap a pig and it oinks. Tap again and your new friend does a trick.
 
-12 FARM FRIENDS
+Twelve farm friends
 Cows, horses, pigs, sheep, a goat, chickens, a rooster, ducks, a dog, cats, a frog and a sleepy owl. Every one has its own real recorded call, and a warm narrator says its name.
 
-9 LITTLE GAMES
+Nine little games
 • Tractor Ride: drive the tractor, scoop up the hay and bring it to the barn
 • Runaway Piglets: catch the piglets before they get away
 • Muddy Pig Bath: scrub the muddiest pig on the farm until he shines
@@ -42,13 +42,13 @@ Cows, horses, pigs, sheep, a goat, chickens, a rooster, ducks, a dog, cats, a fr
 • Listen!: who made that sound?
 • Egg Hunt: find the eggs hiding around the farm
 
-COUNT THE SLEEPY ANIMALS
+Count the sleepy animals
 When the sun goes down the animals head into the big red barn. Tap them to count along with the narrator, then try the "How many?" quiz.
 
-STARS TO COLLECT
+Stars to collect
 Finish a game and win a shiny gold star. Your stars are saved, and a big win sets off fireworks.
 
-MADE FOR LITTLE HANDS
+Made for little hands
 • Tap or drag, nothing else to learn
 • A friendly narrator explains everything out loud
 • No wrong answers, only a gentle "let's try together"
@@ -57,6 +57,9 @@ MADE FOR LITTLE HANDS
 Turn your sound on and come and say hello!
 ```
 
+Google's listing rules, which the text above keeps to: no emoji, no words in capitals for emphasis, no
+"best", "#1", "new" or "free", no "download now", no quotes from reviews.
+
 **Graphics** (all in `android/store/`)
 
 | Slot | File | Size |
@@ -64,8 +67,12 @@ Turn your sound on and come and say hello!
 | App icon | `icon-512.png` | 512 × 512 |
 | Feature graphic | `feature-graphic.png` | 1024 × 500 |
 | Phone screenshots (2 to 8) | `screenshots/phone/` | 1920 × 1080 |
-| 7-inch tablet screenshots | `screenshots/tablet-7/` | 1920 × 1200 |
-| 10-inch tablet screenshots | `screenshots/tablet-10/` | 2560 × 1600 |
+| 7-inch tablet screenshots (optional, 4 to 8) | `screenshots/tablet-7/` | 1920 × 1200 |
+| 10-inch tablet screenshots (optional, 4 to 8) | `screenshots/tablet-10/` | 2560 × 1600 |
+
+The icon is a 32-bit PNG and the feature graphic a 24-bit PNG with no transparency, as Google requires.
+The phone screenshots are exactly 16:9 at 1920 × 1080: upload at least three, which is what Google asks
+of a game before it will consider featuring it.
 
 Suggested order: `1-farm`, `2-meet-the-cow`, `3-games`, `4-tractor-ride`, `5-barn-at-night`, `6-how-many`.
 Retake them with `node ios/tools/store-screenshots.mjs --play`; redraw the feature graphic and the launcher
@@ -84,20 +91,34 @@ icon with `node android/tools/make-art.mjs` (both need `python3 serve.py 8080 --
 
 | Declaration | Answer |
 | --- | --- |
-| Privacy policy | `https://farmgamedemo.vercel.app/privacy` |
+| Privacy policy | `https://farmgamedemo.vercel.app/privacy` (the same policy is inside the app: press and hold the app icon, then *Privacy*) |
 | Ads | No, the app does not contain ads |
-| App access | All functionality is available without special access (no login) |
+| Sign-in details (was "App access") | All functionality is available without any restrictions (no login) |
 | Content rating | Fill in the questionnaire with category **Game**, and answer **No** to every question (no violence, fear, sexuality, gambling, language, controlled substances, user interaction, sharing of location, or purchases). The result is the lowest rating (Everyone / PEGI 3). |
 | Target audience and content | **You decide** the age groups. Choosing any group under 13 puts the app under Google's Families Policy, which this app already meets: no ads, no data collected, no links out, no purchases. |
 | Data safety | "Does your app collect or share any of the required user data types?" **No.** The app has no network permission and no third-party SDKs; the stars are saved on the device only. |
-| Government apps, financial features, health | No to all |
-| News app | No |
+| Advertising ID | No, the app does not use an advertising ID |
+| Government apps | No |
+| Financial features | My app doesn't provide any financial features |
+| Health apps | No health features |
+| News and magazine app | No |
+
+**On the account, not the app** (Google asks for these when the developer account is created):
+
+| Item | Answer |
+| --- | --- |
+| Identity verification | **You do this**, with your own ID. |
+| Trader status (EU rules) | **You decide.** It is a legal self-assessment; a free app with no ads and no purchases is usually declared as *not a trader*. |
+| Package name registration | Automatic for a new app created in the Play Console. |
 
 ## Testing before production
 
-Google requires new personal developer accounts to run a **closed test with at least 12 testers for 14 days**
-before the app can be published to everyone. Internal testing (up to 100 testers you invite by email) works
-straight away and is the quickest way to get the app onto your own phone.
+Google requires personal developer accounts to run a **closed test with at least 12 testers who stay opted
+in for 14 days in a row** before the app can be published to everyone; after that you press *Apply for
+production* on the Dashboard and answer a few questions about the test. Internal testing (up to 100
+testers you invite by email) works straight away and is the quickest way to get the app onto your own phone.
+
+Apps for children get a longer review: Google says up to 7 days, sometimes more.
 
 **Release notes**
 
@@ -111,5 +132,5 @@ Welcome to Sunny Barn Farm!
 Sunny Barn Farm is a self-contained game for young children. No account or sign-in is needed.
 Everything (art, sounds, narration) is bundled in the app. It requests no permissions, makes no network requests, and contains no ads, no in-app purchases, no analytics and no third-party SDKs.
 The game is drawn with HTML5 canvas inside a WebView that loads only files from the app's own assets; any other URL is blocked.
-Credits and licences: press and hold the app icon, then choose Credits.
+The privacy policy and the credits are inside the app: press and hold the app icon and choose Privacy, or open Settings > Apps > Barn Farm > Additional settings in the app.
 ```

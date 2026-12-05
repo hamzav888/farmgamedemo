@@ -94,16 +94,22 @@ function feature(ctx) {
 }
 
 const OUT = {};
-function make(label, w, h, draw) {
+// opaque: Google Play refuses a feature graphic that has an alpha channel, and a canvas always saves
+// one, so an opaque picture is handed over as plain RGB bytes and make-art.mjs writes the PNG itself.
+function make(label, w, h, draw, opaque = false) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
-  OUT[label] = c.toDataURL('image/png');
+  if (opaque) {
+    const px = c.getContext('2d').getImageData(0, 0, w, h).data; let bin = '';
+    for (let i = 0; i < px.length; i += 4) bin += String.fromCharCode(px[i], px[i + 1], px[i + 2]);
+    OUT[label] = `rgb:${w}:${h}:` + btoa(bin);
+  } else OUT[label] = c.toDataURL('image/png');
   document.body.appendChild(document.createTextNode(label + ' (' + w + ' × ' + h + ')'));
   document.body.appendChild(c);
 }
 const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
 document.fonts.load('700 96px Fredoka').then(() => document.fonts.load('600 31px Fredoka')).then(() => {
-  make('store/feature-graphic', 1024, 500, feature);
+  make('store/feature-graphic', 1024, 500, feature, true);
   make('preview/icon-as-a-circle', 432, 432, (ctx, S0) => {        // what a round launcher shows, to check the framing
     const u = S0 / 72, layer = document.createElement('canvas'); layer.width = layer.height = 108 * u;
     iconBackground(layer.getContext('2d'), layer.width); iconForeground(layer.getContext('2d'), layer.width);

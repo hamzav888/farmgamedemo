@@ -10,10 +10,11 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Credits and licences, for grown-ups: press and hold the app icon and choose "Credits".
- * It shows the repository's CREDITS.md, which the build copies into the app, so the
- * Creative Commons recordings are credited inside the app without putting small print
- * (or anything a child could wander into) in the game itself.
+ * The privacy policy and the credits, for grown-ups: press and hold the app icon and choose
+ * "Privacy", or open it from the app's page in Settings. Google Play wants the privacy
+ * policy inside the app, and the Creative Commons recordings must be credited inside it;
+ * this does both without putting small print (or anything a child could wander into) in
+ * the game itself. The credits are the repository's CREDITS.md, which the build copies in.
  */
 public class CreditsActivity extends Activity {
 

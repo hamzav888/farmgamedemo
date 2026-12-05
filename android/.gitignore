@@ -7,6 +7,10 @@ local.properties
 *.iml
 captures/
 
+# the signed bundle that android/release.sh makes
+release/
+*.aab
+
 # your Google Play upload key: never commit these
 keystore.properties
 *.jks

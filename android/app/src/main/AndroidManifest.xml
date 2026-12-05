@@ -5,6 +5,7 @@
     <application
         android:allowBackup="true"
         android:appCategory="game"
+        android:enableOnBackInvokedCallback="true"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:isGame="true"
@@ -12,6 +13,15 @@
         android:supportsRtl="true"
         android:theme="@style/GameTheme"
         android:usesCleartextTraffic="false">
+
+        <!-- The WebView sends Google no usage statistics and makes no Safe Browsing look-ups:
+             the app has no network access anyway, and this says so outright. -->
+        <meta-data
+            android:name="android.webkit.WebView.MetricsOptOut"
+            android:value="true" />
+        <meta-data
+            android:name="android.webkit.WebView.EnableSafeBrowsing"
+            android:value="false" />
 
         <activity
             android:name=".MainActivity"
@@ -28,12 +38,19 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
-        <!-- For grown-ups: press and hold the app icon, then "Credits". -->
+        <!-- For grown-ups: the privacy policy and the credits. Press and hold the app icon and
+             choose "Privacy", or open it from the app's page in the phone's Settings
+             ("Additional settings in the app"). It only shows text. -->
         <activity
             android:name=".CreditsActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/credits_title"
-            android:theme="@style/CreditsTheme" />
+            android:theme="@style/CreditsTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
     </application>
 
 </manifest>

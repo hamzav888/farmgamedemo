@@ -7,10 +7,12 @@ what ships.
 ```
 android/
   app/                        the app: three Java files, the manifest, icons
+  release.sh                  makes the signed bundle for Google Play, in one command
   build.gradle, settings.gradle, gradlew   the Gradle project (open the android folder in Android Studio)
   store/listing.md            every field for the Play Console, ready to paste
   store/                      Play icon, feature graphic and screenshots at the required sizes
-  tools/                      draws the launcher icon and the feature graphic from the game's own art
+  tools/                      draws the launcher icon and the feature graphic from the game's own art,
+                              and plays the app in an emulator to check it (emulator-check.mjs)
 ```
 
 ## How it works
@@ -20,6 +22,11 @@ the app's assets under `https://appassets.androidplatform.net/…`, a real origi
 calls and its saved stars (`localStorage`) work exactly as on the web. Anything that is not one of the
 game's own files gets a refusal, and the app asks for **no permissions at all**, not even internet
 access, so nothing can leave the app. It is landscape only and hides the system bars.
+
+The **back button** goes one step back towards the farm (out of a mini-game, the barn or a menu); on the
+farm it puts the app aside without closing it. Leaving the app **stops the sound** at once, and coming
+back carries on. A device whose *Android System WebView* is older than version 87 (late 2020, rare,
+because Google Play updates it by itself) gets a plain "please update" message instead of a broken game.
 
 No libraries: no AndroidX, no Kotlin, no npm.
 
@@ -32,46 +39,30 @@ No libraries: no AndroidX, no Kotlin, no npm.
 
 ## What you need
 
-1. **Android Studio** (free). It brings the Android SDK and the Java it needs.
-2. **A Google Play developer account** (a one-time registration fee to Google).
+1. **Java** (free), to sign the bundle. Either `brew install openjdk@17`, or Android Studio, which brings its own.
+2. **A Google Play developer account** (a one-time registration fee to Google, and an identity check).
 
-## Run it
-
-Open the `android` folder in Android Studio, wait for the first sync, pick an emulator or plug in a
-phone, press Run.
+Android Studio is only needed if you want to run the app on your own computer or change the native code.
 
 ## Make the bundle for Google Play
 
 Google Play takes a signed `.aab` file. The signature comes from an **upload key** that you create once
 and keep safe; if it is lost, Google can reset it, but that takes a support request.
 
-**In Android Studio:** *Build > Generate Signed App Bundle or APK > Android App Bundle*, choose
-*Create new…* for the key store, fill in the passwords, pick the `release` variant. The bundle lands in
-`android/app/release/app-release.aab`.
-
-**Or from a terminal**, once, to create the key (it asks you to choose a password):
-
 ```bash
-keytool -genkeypair -v -keystore android/upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+android/release.sh
 ```
 
-Then create `android/keystore.properties` with your own values (this file and the key are in
-`.gitignore` and must never be committed):
+The script builds the bundle (on this computer if the Android SDK is installed, otherwise on GitHub, for
+free, from the commit that is on `main`), creates your upload key the first time, signs the bundle and
+checks the signature. It asks you to choose the key's password and never stores it. The result is
+`android/release/SunnyBarnFarm-1.0-1.aab`.
 
-```
-storeFile=upload-key.jks
-storePassword=<your password>
-keyAlias=upload
-keyPassword=<your password>
-```
+Keep two things safe: the key file `android/upload-key.jks` (git ignores it, so make your own copy
+somewhere) and its password.
 
-and build:
-
-```bash
-cd android && ./gradlew bundleRelease
-```
-
-The signed bundle is `android/app/build/outputs/bundle/release/app-release.aab`.
+**Or in Android Studio:** *Build > Generate Signed App Bundle or APK > Android App Bundle*, choose
+*Create new…* for the key store, fill in the passwords, pick the `release` variant.
 
 ## Put it on Google Play
 
@@ -95,15 +86,32 @@ Every upload needs a higher `versionCode` in `app/build.gradle`.
 
 ## Checks
 
-**GitHub Actions** (`.github/workflows/android.yml`) builds the debug APK and the release bundle on every
-push that touches `android/`, checks what went into them and that the app asks for no permissions, and
-runs it once in an emulator. The APK, the (unsigned) bundle and the emulator screenshots are attached to
-the run.
+**GitHub Actions** (`.github/workflows/android.yml`) runs on every push that touches the app or the game:
+
+* builds the debug APK and the release bundle, and checks what went into them (the game, 506 voice clips,
+  no permissions, no native code);
+* runs `release.sh` with a throwaway key, checks the signed bundle with Google's `bundletool` and turns
+  it into the app Google Play would install;
+* plays the game by touch (`tools/emulator-check.mjs`) on Android 16, phone and tablet, and on Android 12:
+  start, tap an animal, earn stars, open a mini-game, the barn at night, back button, home button, sound
+  stopping and resuming, no network, stars still there after closing the app; then installs the release
+  build and starts it;
+* on Android 7 with its old WebView, checks for the "please update" message.
+
+The builds and every emulator's screenshots are attached to the run. To run the same play-through on a
+phone plugged in with USB debugging: install a debug build, then `node android/tools/emulator-check.mjs play`.
+
+`.github/workflows/android-release.yml` is the build that `release.sh` starts when there is no Android SDK
+on your computer.
 
 ## Decisions worth knowing
 
-* **Credits are an app shortcut.** Press and hold the app icon and choose *Credits*. The Creative Commons
-  recordings must be credited inside the app, and this keeps small print out of the game itself.
+* **The privacy policy and the credits are an app shortcut.** Press and hold the app icon and choose
+  *Privacy* (or Settings > Apps > Barn Farm > *Additional settings in the app*). Google Play wants the
+  privacy policy inside the app and the Creative Commons recordings must be credited inside it; this
+  keeps small print out of the game itself.
+* **The WebView reports nothing to Google.** The manifest switches off its usage statistics and its
+  Safe Browsing look-ups, to match "no data collected".
 * **No internet permission.** The page's requests never reach the network, so the app cannot load
   anything from outside. If a future version needs the network, add the permission to the manifest.
 * **Landscape only.** The app is declared as a game, which is what lets it keep landscape on tablets

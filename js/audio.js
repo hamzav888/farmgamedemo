@@ -1025,5 +1025,16 @@ const MUSIC = (() => {
   return { day, night };
 })();
 
+// Out of sight, out of earshot. When the page is hidden (the home button, another app or
+// tab, the screen switching off) the whole sound engine stops at once, and it carries on
+// from where it was when the page comes back. Without this the music played on from a
+// pocket. The game loop needs no help: there are no animation frames while hidden.
+document.addEventListener('visibilitychange', () => {
+  const c = Sfx.ctx;
+  if (!c || c.state === 'closed') return;
+  const p = document.hidden ? c.suspend() : c.resume();
+  if (p && p.catch) p.catch(() => { });
+});
+
 Sfx._preloadTracks();
 Sfx._preloadSfx();

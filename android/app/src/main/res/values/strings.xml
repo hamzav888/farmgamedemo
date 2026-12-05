@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Barn Farm</string>
-    <string name="credits_short">Credits</string>
-    <string name="credits_title">Credits and licences</string>
-    <string name="credits_intro">Sunny Barn Farm collects no information, shows no adverts and needs no internet connection. The stars your child earns are saved on this device only.</string>
+    <string name="credits_short">Privacy</string>
+    <string name="credits_title">Privacy and credits</string>
+    <string name="privacy_heading">PRIVACY POLICY</string>
+    <string name="privacy_text">Sunny Barn Farm does not collect, store or share any personal information about you or your child. There are no accounts, no adverts, no purchases and no tracking, and the app cannot connect to the internet.\n\nThe stars your child earns are saved on this device only. They are never sent anywhere, and they are removed when the app is deleted.\n\nThe full policy is at farmgamedemo.vercel.app/privacy</string>
     <string name="credits_missing">The credits could not be loaded.</string>
+    <string name="webview_outdated">For a grown-up: this game needs a newer “Android System WebView”.\n\nOpen the Play Store, update Android System WebView (and Chrome), then open the game again.</string>
+    <string name="webview_missing">For a grown-up: this game needs “Android System WebView”, which is switched off or being updated on this device.\n\nOpen the Play Store, install or update Android System WebView, then open the game again.</string>
 </resources>
