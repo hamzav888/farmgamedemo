@@ -43,16 +43,31 @@ const until = async (fn, ms, step = 250) => {
 const launch = () => adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
 // The first time any app goes full screen, Android covers it with a "Viewing full screen" tip that
 // swallows touches until "Got it" is pressed. Say it has been seen; press the button if it shows anyway.
+// (Android 12 honours the setting; Android 16 shows the tip a few seconds after the app starts regardless.)
 const seenFullScreenTip = () => adbTry('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed');
-const dismissFullScreenTip = async () => {
-  for (let i = 0; i < 3; i++) {
-    adbTry('shell', 'uiautomator', 'dump', '/sdcard/tip.xml');
+const findFullScreenTip = () => {
+  for (const all of [['--windows'], []]) {          // the tip is its own window: ask for every window where that is supported
+    adbTry('shell', 'rm', '-f', '/sdcard/tip.xml');
+    adbTry('shell', 'uiautomator', 'dump', ...all, '/sdcard/tip.xml');
     const m = /text="got it"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i.exec(adbTry('shell', 'cat', '/sdcard/tip.xml'));
-    if (!m) return;
-    console.log('  (pressed "Got it" on Android\'s full-screen tip)');
-    adb('shell', 'input', 'tap', String((+m[1] + +m[3]) >> 1), String((+m[2] + +m[4]) >> 1));
-    await sleep(1500);
+    if (m) return [(+m[1] + +m[3]) >> 1, (+m[2] + +m[4]) >> 1];
   }
+  return null;
+};
+// waits up to `ms` for the tip to turn up, and presses "Got it" if it does
+const dismissFullScreenTip = async (ms = 0) => {
+  const end = Date.now() + ms;
+  do {
+    const at = findFullScreenTip();
+    if (at) {
+      console.log('  (pressed "Got it" on Android\'s full-screen tip)');
+      adb('shell', 'input', 'tap', String(at[0]), String(at[1]));
+      await sleep(1500);
+      return true;
+    }
+    if (Date.now() < end) await sleep(1000);
+  } while (Date.now() < end);
+  return false;
 };
 // is the game the activity on screen right now?
 const inFront = () => adbTry('shell', 'dumpsys', 'activity', 'activities').split('\n').some(l => /ResumedActivity/.test(l) && l.includes(PKG));
@@ -108,8 +123,8 @@ async function outdated() {
   adbTry('shell', 'am', 'force-stop', PKG);
   seenFullScreenTip();
   console.log(launch());
-  await sleep(6000);
-  await dismissFullScreenTip();
+  await sleep(3000);
+  await dismissFullScreenTip(6000);
   shot('old-webview-notice');
   adb('shell', 'uiautomator', 'dump', '/sdcard/window.xml');
   const xml = adb('shell', 'cat', '/sdcard/window.xml');
@@ -128,8 +143,7 @@ async function play() {
   console.log(launch());
   await connect();
   check(await gameReady(), 'the game is built inside the app');
-  await sleep(1500);
-  await dismissFullScreenTip();
+  if (!await dismissFullScreenTip(12000)) console.log('  (no full-screen tip: ' + (adbTry('shell', 'dumpsys', 'window', 'windows').split('\n').filter(l => /immersive/i.test(l)).slice(0, 2).join(' / ').trim() || 'none on screen') + ')');
 
   const info = await js(`return { ua: navigator.userAgent, w: innerWidth, h: innerHeight, dpr: devicePixelRatio, origin: location.origin, compact: document.body.classList.contains('compact'), font: document.fonts.check('700 24px Fredoka') };`);
   const screen = adb('shell', 'wm', 'size');
@@ -146,7 +160,9 @@ async function play() {
   const start = await js(`const r = document.getElementById('btn-start').getBoundingClientRect(); return [Math.round((r.left + r.width / 2) * devicePixelRatio), Math.round((r.top + r.height / 2) * devicePixelRatio)];`);
   writeFileSync(join(shotsDir, 'start-button.txt'), start.join(' ') + '\n');
   await tapCss('#btn-start');
-  check(await until(() => js(`return game.started === true;`), 8000), 'a tap on "Let\'s Play!" starts the game');
+  let started = await until(() => js(`return game.started === true;`), 6000);
+  if (!started && await dismissFullScreenTip(4000)) { await tapCss('#btn-start'); started = await until(() => js(`return game.started === true;`), 6000); }
+  check(started, 'a tap on "Let\'s Play!" starts the game');
   const audio = await until(() => js(`
     const S = Sfx._sfx, want = S.mf ? Object.values(S.mf.sounds).reduce((n, s) => n + s.takes.length, 0) : -1;
     const got = Object.values(S.buf).reduce((n, a) => n + a.filter(Boolean).length, 0);
@@ -169,6 +185,7 @@ async function play() {
   // tap an animal: its name card comes up
   let card = false;
   for (let i = 0; i < 5 && !card; i++) {
+    if (i === 2) await dismissFullScreenTip();
     const a = await js(`const list = game.farm.animals.filter(a => !a.hidden && !a.action); const a = list[${i} % list.length]; const b = a.bounds(); return { x: b.x + b.w / 2, y: b.y + b.h / 2, name: a.cfg.name };`);
     await tapStage(a.x, a.y);
     card = await until(() => js(`return !game.$card.classList.contains('hidden') && document.getElementById('card-name').textContent;`), 1500, 100);
@@ -183,8 +200,11 @@ async function play() {
 
   // the games menu and a mini-game, by touch
   await sleep(1800);
+  const menuOpen = () => until(() => js(`return !game.$hub.classList.contains('hidden') && document.querySelectorAll('#hub-grid > *').length;`), 5000);
   await tapCss('#btn-games');
-  check(await until(() => js(`return !game.$hub.classList.contains('hidden') && document.querySelectorAll('#hub-grid > *').length;`), 5000), 'the games menu opens');
+  let menu = await menuOpen();
+  if (!menu && await dismissFullScreenTip(4000)) { await tapCss('#btn-games'); menu = await menuOpen(); }
+  check(menu, 'the games menu opens');
   await sleep(1200);
   shot('4-games-menu');
   await tapCss('#hub-grid > *:nth-child(2)');

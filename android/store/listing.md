@@ -95,7 +95,7 @@ icon with `node android/tools/make-art.mjs` (both need `python3 serve.py 8080 --
 | Ads | No, the app does not contain ads |
 | Sign-in details (was "App access") | All functionality is available without any restrictions (no login) |
 | Content rating | Fill in the questionnaire with category **Game**, and answer **No** to every question (no violence, fear, sexuality, gambling, language, controlled substances, user interaction, sharing of location, or purchases). The result is the lowest rating (Everyone / PEGI 3). |
-| Target audience and content | **You decide** the age groups. Choosing any group under 13 puts the app under Google's Families Policy, which this app already meets: no ads, no data collected, no links out, no purchases. |
+| Target audience and content | **You decide** the age groups. The game's own start screen says "Ages 1–5", so *5 and under* is the matching answer (Google compares the two; change the badge in `index.html` if you pick something else). Any group under 13 puts the app under Google's Families Policy, which this app already meets: no ads, no data collected, no links out, no purchases. |
 | Data safety | "Does your app collect or share any of the required user data types?" **No.** The app has no network permission and no third-party SDKs; the stars are saved on the device only. |
 | Advertising ID | No, the app does not use an advertising ID |
 | Government apps | No |
