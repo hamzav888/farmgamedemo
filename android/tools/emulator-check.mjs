@@ -143,7 +143,8 @@ async function play() {
   console.log(launch());
   await connect();
   check(await gameReady(), 'the game is built inside the app');
-  if (!await dismissFullScreenTip(12000)) console.log('  (no full-screen tip: ' + (adbTry('shell', 'dumpsys', 'window', 'windows').split('\n').filter(l => /immersive/i.test(l)).slice(0, 2).join(' / ').trim() || 'none on screen') + ')');
+  await sleep(4000);
+  await dismissFullScreenTip();
 
   const info = await js(`return { ua: navigator.userAgent, w: innerWidth, h: innerHeight, dpr: devicePixelRatio, origin: location.origin, compact: document.body.classList.contains('compact'), font: document.fonts.check('700 24px Fredoka') };`);
   const screen = adb('shell', 'wm', 'size');

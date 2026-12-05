@@ -12,6 +12,23 @@ SHOTS=shots
 mkdir -p "$SHOTS"
 fail=0
 
+# The first time any app goes full screen, Android covers it with a "Viewing full screen" tip that
+# swallows touches until "Got it" is pressed. Record it as already seen, the way a used phone has it.
+# Android 12 picks the setting up at once; newer versions only read it when they start, so restart those.
+adb shell settings put secure immersive_mode_confirmations confirmed
+if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then
+  echo "Restarting the emulator so it knows the full-screen tip has been seen…"
+  adb reboot
+  adb wait-for-device
+  for _ in $(seq 1 90); do
+    [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break
+    sleep 2
+  done
+  sleep 15
+  adb shell input keyevent 82 >/dev/null 2>&1      # past the lock screen, if there is one
+  adb shell settings get secure immersive_mode_confirmations
+fi
+
 adb install -r artifacts/app-debug.apk
 node android/tools/emulator-check.mjs "$MODE" "$SHOTS" || fail=1
 
