@@ -280,16 +280,28 @@ const MA = {
    Games that happen outdoors draw this pre-rendered field so they look like the
    farm, not like a blank canvas. */
 const MiniBG = {
+  // A grass field for a game to happen on. It is drawn with room to spare all round (the
+  // bleed, see VIEW in js/util.js), so on a wide phone or a tall tablet the field simply
+  // carries on. The canvas is in world coordinates: games add their own ponds and mud to it
+  // exactly as if it were 1280x800, and draw it with D.bg().
   field(w = 1280, h = 800, o = {}) {
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const c = D.bgCanvas(), b = D.bgRect();
     const ctx = c.getContext('2d');
-    S.grass(ctx, w, h, o.seed || 7);
+    S.grassField(ctx, o.seed || 7);
     if (o.fence !== false) {
       const line = (x1, y1, x2, y2, step) => { const n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / step)); for (let i = 0; i < n; i++) S.fenceSeg(ctx, U.lerp(x1, x2, i / n), U.lerp(y1, y2, i / n), U.lerp(x1, x2, (i + 1) / n), U.lerp(y1, y2, (i + 1) / n), { end: i === n - 1 }); };
-      line(-10, 28, 1290, 28, 64);
+      const k = Math.ceil((b.x + b.w - 1290) / 64);   // whole fence panels either side, so the posts in the middle stay where they were
+      line(-10 - k * 64, 28, 1290 + k * 64, 28, 64);
     }
     (o.flowers || [[90, 740], [1190, 720], [120, 120], [1160, 130]]).forEach(([x, y]) => S.flowerPatch(ctx, x, y, 7));
-    if (o.vignette !== false) ctx.drawImage(S.makeVignette(w, h), 0, 0);
+    if (c.bleed) {   // the margins: a few flowers, bushes and trees so they are not bare
+      [[-120, 200], [-260, 520], [-90, 700], [1400, 240], [1540, 480], [1380, 720], [300, 880], [900, 890], [500, -60], [1000, -70]].forEach(([x, y]) => S.flowerPatch(ctx, x, y, 7));
+      [[-200, 330, 1.2], [-70, 500, 1.0], [-280, 740, 1.1], [1480, 350, 1.2], [1360, 540, 1.0], [1570, 770, 1.1]].forEach(([x, y, k], i) => S.tree(ctx, x, y, 0, { s: k, apples: i % 3 === 0, color: i % 2 ? '#45a049' : undefined }));
+      [[-150, 110, 0.9], [1420, 120, 0.9]].forEach(([x, y, k]) => S.pine(ctx, x, y, k));
+      [[-230, 620, 1, true], [-60, 860, 0.9, false], [1330, 860, 1, true], [1560, 590, 0.9, false], [650, 880, 0.9, true]].forEach(([x, y, k, br]) => S.bush(ctx, x, y, k, br));
+    }
+    // the soft dark edge sits where the edge of the screen is now
+    if (o.vignette !== false) { const v = VIEW.flat ? { x0: 0, y0: 0, w: 1280, h: 800 } : VIEW; ctx.drawImage(S.makeVignette(Math.ceil(v.w / 4), Math.ceil(v.h / 4)), v.x0, v.y0, v.w, v.h); }
     return c;
   }
 };
@@ -361,17 +373,25 @@ Object.assign(MA, {
     ctx.restore();
   },
   // pre-rendered night over the farm: sky, scattered stars, hills, fence line
+  // w x h is the world; the sky, stars and hills carry on into the bleed around it (see VIEW)
   nightSky(w = 1280, h = 800) {
-    const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+    const c = D.bgCanvas(), b = D.bgRect(), x = c.getContext('2d');
+    const L = b.x, R = b.x + b.w, T = b.y, B = b.y + b.h;
     const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0a1230'); g.addColorStop(0.65, '#1d2f66'); g.addColorStop(1, '#2d4a86');
-    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = g; x.fillRect(L, T, R - L, B - T);
     let r = 5; const rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
     for (let i = 0; i < 160; i++) { const sx = rnd() * w, sy = rnd() * h * 0.75, sr = 0.8 + rnd() * 1.8; D.circle(x, sx, sy, sr, `rgba(255,255,255,${0.35 + rnd() * 0.5})`); }
-    // hills + farm silhouette
+    // the same sprinkling of stars for the sky either side of the world and above it
+    const more = Math.round(160 * ((R - L) * (h * 0.75 - T) - w * h * 0.75) / (w * h * 0.75));
+    for (let i = 0; i < more; i++) {
+      let sx, sy; do { sx = L + rnd() * (R - L); sy = T + rnd() * (h * 0.75 - T); } while (sx > 0 && sx < w && sy > 0);
+      D.circle(x, sx, sy, 0.8 + rnd() * 1.8, `rgba(255,255,255,${0.35 + rnd() * 0.5})`);
+    }
+    // hills + farm silhouette; the hills roll on past both sides and the ground runs on below
     x.fillStyle = '#132047';
-    x.beginPath(); x.moveTo(0, h * 0.86); x.quadraticCurveTo(w * 0.25, h * 0.74, w * 0.5, h * 0.84); x.quadraticCurveTo(w * 0.78, h * 0.72, w, h * 0.82); x.lineTo(w, h); x.lineTo(0, h); x.closePath(); x.fill();
+    x.beginPath(); x.moveTo(L, h * 0.8); x.quadraticCurveTo(L * 0.5, h * 0.78, 0, h * 0.86); x.quadraticCurveTo(w * 0.25, h * 0.74, w * 0.5, h * 0.84); x.quadraticCurveTo(w * 0.78, h * 0.72, w, h * 0.82); x.quadraticCurveTo(w + (R - w) * 0.5, h * 0.9, R, h * 0.83); x.lineTo(R, B); x.lineTo(L, B); x.closePath(); x.fill();
     x.fillStyle = '#0c1736';
-    x.beginPath(); x.moveTo(0, h * 0.93); x.quadraticCurveTo(w * 0.3, h * 0.86, w * 0.6, h * 0.92); x.quadraticCurveTo(w * 0.85, h * 0.88, w, h * 0.95); x.lineTo(w, h); x.lineTo(0, h); x.closePath(); x.fill();
+    x.beginPath(); x.moveTo(L, h * 0.9); x.quadraticCurveTo(L * 0.5, h * 0.96, 0, h * 0.93); x.quadraticCurveTo(w * 0.3, h * 0.86, w * 0.6, h * 0.92); x.quadraticCurveTo(w * 0.85, h * 0.88, w, h * 0.95); x.quadraticCurveTo(w + (R - w) * 0.5, h * 0.99, R, h * 0.92); x.lineTo(R, B); x.lineTo(L, B); x.closePath(); x.fill();
     // a little barn and fence on the hill
     D.poly(x, [[w * 0.12, h * 0.86], [w * 0.12, h * 0.78], [w * 0.155, h * 0.74], [w * 0.19, h * 0.78], [w * 0.19, h * 0.86]], '#0c1736');
     for (let fx = w * 0.3; fx < w * 0.95; fx += 46) { D.fillRR(x, fx, h * 0.84, 7, 26, 2, '#0c1736'); }

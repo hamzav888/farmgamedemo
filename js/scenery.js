@@ -32,31 +32,37 @@ const S = {
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     let r = seed;
     const rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
+    const n = c => Math.round(c * w * h / 1024000);   // counts are per 1280x800 of field
     // broad soft patches, then smaller ones, so the field never looks like flat felt
-    for (let i = 0; i < 70; i++) {
+    for (let i = 0; i < n(70); i++) {
       D.fillEll(ctx, rnd() * w, rnd() * h, 40 + rnd() * 90, 20 + rnd() * 40, rnd() < 0.5 ? 'rgba(255,255,200,0.07)' : 'rgba(30,110,40,0.08)');
     }
-    for (let i = 0; i < 110; i++) {
+    for (let i = 0; i < n(110); i++) {
       D.fillEll(ctx, rnd() * w, rnd() * h, 14 + rnd() * 34, 8 + rnd() * 16, rnd() < 0.5 ? 'rgba(200,255,150,0.06)' : 'rgba(24,96,34,0.07)');
     }
     // grass tufts
     ctx.lineCap = 'round';
-    for (let i = 0; i < 900; i++) {
+    for (let i = 0; i < n(900); i++) {
       const x = rnd() * w, y = rnd() * h, s = 3 + rnd() * 5;
       ctx.strokeStyle = rnd() < 0.5 ? 'rgba(40,120,40,0.45)' : 'rgba(180,240,140,0.5)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - s * 0.5, y - s); ctx.moveTo(x, y); ctx.lineTo(x + s * 0.6, y - s * 1.1); ctx.moveTo(x, y); ctx.lineTo(x, y - s * 1.3); ctx.stroke();
     }
     // a finer, lighter layer on top for depth
-    for (let i = 0; i < 700; i++) {
+    for (let i = 0; i < n(700); i++) {
       const x = rnd() * w, y = rnd() * h, s = 2 + rnd() * 3;
       ctx.strokeStyle = rnd() < 0.5 ? 'rgba(150,225,120,0.38)' : 'rgba(60,140,55,0.3)'; ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (rnd() - 0.5) * s, y - s * 1.2); ctx.stroke();
     }
     // scattered tiny daisies
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < n(90); i++) {
       const x = rnd() * w, y = rnd() * h;
       D.circle(ctx, x, y, 1.6, rnd() < 0.5 ? 'rgba(255,255,255,0.5)' : 'rgba(255,240,140,0.45)');
     }
+  },
+  // grass over everything a background has to cover, bleed included (ctx is in world coordinates)
+  grassField(ctx, seed = 1) {
+    const b = D.bgRect();
+    ctx.save(); ctx.translate(b.x, b.y); S.grass(ctx, b.w, b.h, seed); ctx.restore();
   },
   path(ctx, pts, width) {
     ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -462,32 +468,35 @@ const S = {
   },
 
   /* ----- barn interior ----- */
-  barnInterior(ctx, W, H) {
+  // ex, ey: how far the wall, loft and floor carry on beyond the WxH room (the bleed, see VIEW)
+  barnInterior(ctx, W, H, ex = 0, ey = 0) {
     // back wall
-    const wallH = 300;
+    const wallH = 300, L = -ex, R = W + ex, T = -ey, B = H + ey;
     const wg = ctx.createLinearGradient(0, 0, 0, wallH); wg.addColorStop(0, '#7a4f2c'); wg.addColorStop(1, '#9a6738');
-    ctx.fillStyle = wg; ctx.fillRect(0, 0, W, wallH);
-    for (let x = 0; x < W; x += 58) { ctx.fillStyle = (x / 58) % 2 ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.04)'; ctx.fillRect(x, 0, 58, wallH); D.line(ctx, x, 0, x, wallH, 'rgba(60,35,15,0.5)', 2); }
-    // loft ledge
-    ctx.fillStyle = '#5a3a1e'; ctx.fillRect(0, 0, W, 54); D.line(ctx, 0, 54, W, 54, OL(), 4);
-    for (let x = 0; x < W; x += 60) { D.line(ctx, x, 6, x, 50, 'rgba(0,0,0,0.25)', 2); }
+    ctx.fillStyle = wg; ctx.fillRect(L, T, R - L, wallH - T);
+    for (let i = Math.floor(L / 58); i * 58 < R; i++) { const x = i * 58; ctx.fillStyle = Math.abs(i) % 2 ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.04)'; ctx.fillRect(x, 0, 58, wallH); D.line(ctx, x, 0, x, wallH, 'rgba(60,35,15,0.5)', 2); }
+    // loft ledge (and the dark of the loft above it)
+    ctx.fillStyle = '#5a3a1e'; ctx.fillRect(L, T, R - L, 54 - T); D.line(ctx, L, 54, R, 54, OL(), 4);
+    for (let y = -42; y > T; y -= 48) D.line(ctx, L, y, R, y, 'rgba(0,0,0,0.22)', 3);
+    for (let x = Math.floor(L / 60) * 60; x < R; x += 60) { D.line(ctx, x, T, x, 50, 'rgba(0,0,0,0.25)', 2); }
     // hay hanging over the loft ledge
-    for (let x = 30; x < W; x += 95) { D.fillEll(ctx, x, 54, 34 + (x % 3) * 6, 12, '#e9c46a', OL(), 2.5); ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 2; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(x + i * 6, 56); ctx.lineTo(x + i * 8, 66); ctx.stroke(); } }
+    for (let i = Math.floor((L - 30) / 95); 30 + i * 95 < R; i++) { const x = 30 + i * 95; D.fillEll(ctx, x, 54, 34 + (Math.abs(x) % 3) * 6, 12, '#e9c46a', OL(), 2.5); ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 2; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(x + i * 6, 56); ctx.lineTo(x + i * 8, 66); ctx.stroke(); } }
     // support beams
     [220, 1060].forEach(bx => { D.fillRR(ctx, bx - 12, 54, 24, wallH - 54, 3, '#6b4423', OL(), 3); D.line(ctx, bx, 60, bx, wallH, 'rgba(255,255,255,0.1)', 3); });
     // floor
     const fg = ctx.createLinearGradient(0, wallH, 0, H); fg.addColorStop(0, '#b47c48'); fg.addColorStop(1, '#a06a3c');
-    ctx.fillStyle = fg; ctx.fillRect(0, wallH, W, H - wallH);
-    for (let y = wallH; y < H; y += 44) {
-      D.line(ctx, 0, y, W, y, 'rgba(70,40,15,0.45)', 3);
-      for (let x = ((y / 44) % 2) * 120; x < W; x += 240) D.line(ctx, x, y + 2, x, y + 42, 'rgba(70,40,15,0.35)', 2);
-      for (let k = 0; k < 4; k++) D.fillEll(ctx, (y * 7 + k * 331) % W, y + 22, 4, 2, 'rgba(70,40,15,0.3)');
+    ctx.fillStyle = fg; ctx.fillRect(L, wallH, R - L, B - wallH);
+    for (let y = wallH; y < B; y += 44) {
+      D.line(ctx, L, y, R, y, 'rgba(70,40,15,0.45)', 3);
+      for (let x = ((y / 44) % 2) * 120 + Math.floor(L / 240) * 240; x < R; x += 240) D.line(ctx, x, y + 2, x, y + 42, 'rgba(70,40,15,0.35)', 2);
+      for (let k = Math.floor(L / 320); k * 320 < R; k++) D.fillEll(ctx, k * 320 + (y * 7) % 320, y + 22, 4, 2, 'rgba(70,40,15,0.3)');
     }
-    D.line(ctx, 0, wallH, W, wallH, OL(), 5);
+    D.line(ctx, L, wallH, R, wallH, OL(), 5);
     // scattered straw
     let r = 3; const rnd = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
     ctx.lineCap = 'round';
-    for (let i = 0; i < 260; i++) { const x = rnd() * W, y = wallH + 10 + rnd() * (H - wallH - 20), a = rnd() * Math.PI, l = 6 + rnd() * 10; D.line(ctx, x, y, x + Math.cos(a) * l, y + Math.sin(a) * l * 0.5, rnd() < 0.5 ? 'rgba(233,196,106,0.75)' : 'rgba(255,225,140,0.6)', 2); }
+    const straws = Math.round(260 * (R - L) * (B - wallH) / (W * (H - wallH)));
+    for (let i = 0; i < straws; i++) { const x = L + rnd() * (R - L), y = wallH + 10 + rnd() * (B - wallH - 20), a = rnd() * Math.PI, l = 6 + rnd() * 10; D.line(ctx, x, y, x + Math.cos(a) * l, y + Math.sin(a) * l * 0.5, rnd() < 0.5 ? 'rgba(233,196,106,0.75)' : 'rgba(255,225,140,0.6)', 2); }
     // wall decorations
     // horseshoes
     [[130, 130], [160, 165], [100, 165]].forEach(([hx, hy]) => { ctx.beginPath(); ctx.arc(hx, hy, 12, Math.PI * 0.85, Math.PI * 2.15); ctx.strokeStyle = '#b2bec3'; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = OL(); ctx.lineWidth = 1.5; ctx.stroke(); });
@@ -506,6 +515,25 @@ const S = {
     D.circle(ctx, 60, 200, 4, '#636e72'); D.fillEll(ctx, 60, 226, 26, 8, '#e9c46a', OL(), 2.5); D.fillRR(ctx, 46, 206, 28, 22, 6, '#e9c46a', OL(), 2.5); D.fillRR(ctx, 46, 216, 28, 5, 1, '#e74c3c');
     // corner hay pile
     S.hayPile(ctx, 60, 340, 1.4); S.hayBale(ctx, 1230, 360, 1.1); S.hayBale(ctx, 1150, 380, 1.1, true);
+    if (ex > 0) {
+      // the barn carries on either side: beams, tools on the wall, hay and sacks on the floor
+      [-150, W + 150].forEach(bx => { D.fillRR(ctx, bx - 12, 54, 24, wallH - 54, 3, '#6b4423', OL(), 3); D.line(ctx, bx, 60, bx, wallH, 'rgba(255,255,255,0.1)', 3); });
+      const horseshoe = (hx, hy) => { ctx.beginPath(); ctx.arc(hx, hy, 12, Math.PI * 0.85, Math.PI * 2.15); ctx.strokeStyle = '#b2bec3'; ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = OL(); ctx.lineWidth = 1.5; ctx.stroke(); };
+      const coil = (cx, cy) => { D.circle(ctx, cx, cy, 26, null, '#d9b06a', 9); D.circle(ctx, cx, cy, 26, null, 'rgba(0,0,0,0.25)', 2); D.circle(ctx, cx, cy, 14, null, 'rgba(0,0,0,0.15)', 2); D.line(ctx, cx, cy - 42, cx, cy - 26, '#d9b06a', 5); D.circle(ctx, cx, cy - 44, 4, '#636e72'); };
+      const sack = (x, y, k = 1) => { D.fillEll(ctx, x, y + 2, 30 * k, 8 * k, 'rgba(0,0,0,0.18)'); D.fillRR(ctx, x - 24 * k, y - 52 * k, 48 * k, 54 * k, 14 * k, '#d8c29a', OL(), 3); D.poly(ctx, [[x - 12 * k, y - 50 * k], [x + 12 * k, y - 50 * k], [x + 7 * k, y - 64 * k], [x - 7 * k, y - 64 * k]], '#d8c29a', OL(), 3); D.line(ctx, x - 11 * k, y - 50 * k, x + 11 * k, y - 50 * k, '#a0522d', 4); };
+      // left
+      coil(-70, 160); horseshoe(-240, 150); horseshoe(-210, 185);
+      D.fillRR(ctx, -300, 190, 130, 12, 3, '#6b4423', OL(), 2.5);
+      [-270, -215].forEach(bx => { D.poly(ctx, [[bx - 18, 150], [bx + 18, 150], [bx + 14, 190], [bx - 14, 190]], '#b2bec3', OL(), 2.5); ctx.beginPath(); ctx.arc(bx, 152, 16, Math.PI, 0); ctx.strokeStyle = OL(); ctx.lineWidth = 3; ctx.stroke(); });
+      S.hayPile(ctx, -90, 345, 1.3); S.hayBale(ctx, -250, 372, 1.2); S.hayBale(ctx, -225, 322, 1.05, true);
+      S.hayBale(ctx, -120, 600, 1.25, true); sack(-250, 640, 1.1); sack(-200, 668, 1); S.hayPile(ctx, -170, 760, 1.2);
+      // right
+      horseshoe(W + 80, 140); coil(W + 250, 170);
+      D.fillRR(ctx, W + 60, 200, 6, 120, 3, '#c9895a', OL(), 2); D.fillRR(ctx, W + 46, 196, 34, 9, 3, '#8d99ae', OL(), 2);   // a rake
+      for (let i = 0; i < 5; i++) D.line(ctx, W + 49 + i * 7, 205, W + 49 + i * 7, 216, '#8d99ae', 3);
+      S.hayBale(ctx, W + 110, 372, 1.25); S.hayBale(ctx, W + 235, 366, 1.1); S.hayBale(ctx, W + 170, 318, 1.05);
+      sack(W + 110, 610, 1.1); sack(W + 165, 640, 1); S.hayBale(ctx, W + 250, 690, 1.25, true); S.hayPile(ctx, W + 120, 770, 1.1);
+    }
   },
   barnWindow(ctx, x, y, w, h, night, t) {
     // sky in the window

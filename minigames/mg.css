@@ -57,9 +57,9 @@
 
 /* mini-game HUD inside the main game */
 #mini-ui { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
-#btn-mini-farm { position: absolute; left: 18px; top: 86px; pointer-events: auto; }
-#mini-actions { position: absolute; right: 18px; top: 86px; display: flex; gap: 10px; pointer-events: auto; }
-body.compact #btn-mini-farm, body.compact #mini-actions { top: 112px; }
+#btn-mini-farm { position: absolute; left: var(--pl); top: calc(86px + var(--st)); pointer-events: auto; }
+#mini-actions { position: absolute; right: var(--pr); top: calc(86px + var(--st)); display: flex; gap: 10px; pointer-events: auto; }
+body.compact #btn-mini-farm, body.compact #mini-actions { top: calc(112px + var(--st)); }
 
 .hub-box .tiny { font-size: 17px; color: #7a3e12; margin: 10px 0 0; }
 

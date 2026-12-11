@@ -22,7 +22,9 @@ const MiniHub = {
     const ctx = c.getContext('2d');
     try {
       const s = MiniHub._silent(host);
-      const g = new GameClass(s); s.game = g;
+      VIEW.flat = true;   // a preview is the 1280x800 world only: no need to paint the bleed
+      let g; try { g = new GameClass(s); } finally { VIEW.flat = false; }
+      s.game = g;
       const realPlay = Sfx.play, realPluck = Sfx.pluck, realNoise = Sfx.noise, realLoop = Sfx.loop;
       Sfx.play = () => 0; Sfx.pluck = () => { }; Sfx.noise = () => { }; Sfx.loop = () => null;   // posing must be silent too
       try {

@@ -26,8 +26,9 @@ const DEVICES = play ? [
   { id: 'tablet-7', w: 960, h: 600, dsf: 2 },       // 1920 x 1200
   { id: 'tablet-10', w: 1280, h: 800, dsf: 2 },     // 2560 x 1600
 ] : [
-  { id: 'iphone-6.9', w: 956, h: 440, dsf: 3 },     // 2868 x 1320
-  { id: 'ipad-13', w: 1376, h: 1032, dsf: 2 },      // 2752 x 2064
+  // safe: the notch and home-bar margins of the real device, so the controls sit where they do in the app
+  { id: 'iphone-6.9', w: 956, h: 440, dsf: 3, safe: { left: 62, right: 62, bottom: 21 } },     // 2868 x 1320
+  { id: 'ipad-13', w: 1376, h: 1032, dsf: 2, safe: { bottom: 20 } },                           // 2752 x 2064
 ];
 const SHOTS = [
   { id: '1-farm', query: '?start', wait: 6500 },
@@ -74,6 +75,7 @@ try {
   for (const d of DEVICES) {
     await send('Emulation.setDeviceMetricsOverride', { width: d.w, height: d.h, deviceScaleFactor: d.dsf, mobile: true, screenWidth: d.w, screenHeight: d.h });
     await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+    await send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 0, left: 0, right: 0, bottom: 0, ...(d.safe || {}) } });
     mkdirSync(join(outDir, d.id), { recursive: true });
     for (const s of SHOTS) {
       await send('Page.navigate', { url: 'about:blank' }); await sleep(150);

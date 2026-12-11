@@ -34,22 +34,37 @@ class FarmScene {
     grad.addColorStop(0, 'rgba(230,255,140,0.9)'); grad.addColorStop(1, 'rgba(220,255,120,0)');
     fgc.fillStyle = grad; fgc.fillRect(0, 0, 24, 24);
     this.fireflySprite = fg;
-    this.vignette = S.makeVignette(FARM.W, FARM.H); this.vignetteNight = S.makeVignette(FARM.W, FARM.H, 'night');
+    this.onView();
     this._buildBackground();
     this._buildProps();
     this._buildAnimals();
-    for (let i = 0; i < 4; i++) this.clouds.push({ x: U.rand(0, 1280), y: U.rand(20, 130), s: U.rand(0.7, 1.1), v: U.rand(6, 14) });
+    for (let i = 0; i < 5; i++) this.clouds.push({ x: U.rand(VIEW.x0, VIEW.x1), y: U.rand(20, 130), s: U.rand(0.7, 1.1), v: U.rand(6, 14) });
     for (let i = 0; i < 6; i++) this.butterflies.push({ x: U.rand(380, 900), y: U.rand(380, 760), a: U.rand(0, 6.28), color: U.pick(['#ff9f43', '#a29bfe', '#ff6b81', '#48dbfb', '#ffd23f']), t: U.rand(0, 10) });
     for (let i = 0; i < 28; i++) this.fireflies.push({ x: U.rand(360, 1240), y: U.rand(360, 780), a: U.rand(0, 6.28), ph: U.rand(0, 6.28), sp: U.rand(0.5, 1.5) });
   }
 
+  // The window changed shape: the sun wash and soft dark edge are made to fit what is on screen.
+  // (They are smooth gradients, so a quarter-size canvas stretched up looks the same and costs little.)
+  onView() {
+    const w = Math.ceil(VIEW.w / 4), h = Math.ceil(VIEW.h / 4);
+    if (this.vignette && this.vignette.width === w && this.vignette.height === h) return;
+    this.vignette = S.makeVignette(w, h); this.vignetteNight = S.makeVignette(w, h, 'night');
+  }
+
   _buildBackground() {
-    const c = document.createElement('canvas'); c.width = FARM.W; c.height = FARM.H;
+    // the farm, and the meadow around it that wider and taller screens show (see VIEW in js/util.js)
+    const c = D.bgCanvas();
     const ctx = c.getContext('2d');
-    S.grass(ctx, FARM.W, FARM.H, 11);
-    // dirt path from barn door to the bottom gate, plus a branch to the pond
-    S.path(ctx, [[640, 330], [640, 500], [650, 700], [640, 810]], 56);
+    S.grassField(ctx, 11);
+    // dirt path from barn door to the bottom gate and on down the lane, plus a branch to the pond
+    S.path(ctx, [[640, 330], [640, 500], [650, 700], [640, 810], [628, 880], [640, 960]], 56);
     S.path(ctx, [[646, 560], [780, 590], [905, 620]], 30);
+    // the meadow beyond the fence: wild flowers, stones, a worn patch or two
+    [[-80, 90], [-250, 250], [-120, 500], [-300, 560], [-200, 720], [-60, 860], [-290, 880],
+     [1360, 60], [1540, 230], [1400, 430], [1590, 560], [1470, 740], [1340, 880], [1580, 860],
+     [150, -50], [470, -80], [820, -60], [1120, -90], [250, 850], [480, 900], [800, 860], [1060, 900]].forEach(([x, y]) => S.flowerPatch(ctx, x, y, 7));
+    [[-150, 300, 1], [-270, 430, 0.8], [-40, 720, 0.9], [1330, 300, 0.9], [1500, 520, 1], [1420, 820, 0.8], [330, 870, 0.8], [930, 850, 1], [700, -70, 0.8]].forEach(([x, y, k]) => S.rock(ctx, x, y, k));
+    D.fillEll(ctx, -190, 610, 110, 60, 'rgba(210,180,120,0.22)'); D.fillEll(ctx, 1470, 300, 120, 64, 'rgba(210,180,120,0.2)');
     // paddock dirt patch + pigsty
     D.fillEll(ctx, 210, 445, 140, 90, 'rgba(210,180,120,0.35)');
     // garden
@@ -78,6 +93,16 @@ class FarmScene {
     P(890, 480, ctx => S.bush(ctx, 890, 480, 0.8, true));
     P(400, 780, ctx => S.bush(ctx, 400, 780, 0.9, false));
     P(20, 790, ctx => S.bush(ctx, 20, 790, 0.9, false));
+    // the meadow outside the fence (only on screens wider or taller than the farm itself)
+    const first = this.props.length;
+    [[-75, 185, 1.1, {}], [-165, 395, 1.3, { apples: true }], [-295, 300, 0.9, { color: '#45a049' }], [-95, 640, 1.0, { color: '#45a049' }], [-300, 760, 1.0, {}],
+     [1365, 160, 1.2, {}], [1455, 345, 1.0, { apples: true }], [1585, 430, 0.9, { color: '#45a049' }], [1500, 660, 1.25, {}], [1345, 600, 0.9, { color: '#45a049' }],
+     [-200, 905, 1.1, {}], [1590, 900, 1.0, {}], [-40, -30, 0.95, {}], [1330, -40, 1.0, { color: '#45a049' }]].forEach(([x, y, k, o]) => P(x, y, ctx => S.tree(ctx, x, y, t0(), { s: k, ...o })));
+    [[-235, 130, 1.0], [-250, 590, 0.9], [1535, 115, 1.0], [1385, 480, 0.85], [-150, -20, 0.9], [1480, -30, 0.95], [1420, 915, 0.9]].forEach(([x, y, k]) => P(x, y, ctx => S.pine(ctx, x, y, k)));
+    [[-185, 800, 1, true], [-60, 420, 0.9, false], [1395, 790, 1, false], [1300, 250, 0.85, true], [1570, 720, 0.9, true],
+     [330, -18, 0.9, false], [610, -30, 1, true], [905, -22, 0.9, false], [1160, -34, 1, false],
+     [130, 868, 1, true], [520, 842, 0.85, false], [770, 850, 0.9, true], [1150, 872, 1, false]].forEach(([x, y, k, b]) => P(x, y, ctx => S.bush(ctx, x, y, k, b)));
+    for (let i = first; i < this.props.length; i++) this.props[i].outer = true;   // not drawn while off screen
     // windmill (spins faster when tapped)
     P(315, 195, ctx => S.windmill(ctx, 315, 195, this.windT));
     // barn (drawn via special path in render so glow layers work) — placeholder prop for sorting
@@ -264,22 +289,22 @@ class FarmScene {
     for (const p of this.particles) { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.type !== 'heart' && p.type !== 'feather') p.vy += 300 * dt; if (p.type === 'feather') { p.x += Math.sin(p.life * 8) * 40 * dt; } }
     this.particles = this.particles.filter(p => p.life > 0);
     // clouds
-    for (const c of this.clouds) { c.x += c.v * dt; if (c.x > 1400) { c.x = -140; c.y = U.rand(20, 130); } }
+    for (const c of this.clouds) { c.x += c.v * dt; if (c.x > VIEW.x1 + 120) { c.x = VIEW.x0 - 140; c.y = U.rand(20, 130); } }
     // butterflies
     for (const b of this.butterflies) { b.t += dt; b.a += U.rand(-2, 2) * dt; b.x += Math.cos(b.a) * 40 * dt; b.y += Math.sin(b.a) * 30 * dt; if (b.x < 380 || b.x > 900) b.a = Math.PI - b.a; if (b.y < 380 || b.y > 770) b.a = -b.a; }
     // fireflies
     for (const f of this.fireflies) { f.ph += dt * f.sp; f.a += U.rand(-1.5, 1.5) * dt; f.x += Math.cos(f.a) * 18 * dt; f.y += Math.sin(f.a) * 12 * dt; if (f.x < 360 || f.x > 1240) f.a = Math.PI - f.a; if (f.y < 360 || f.y > 780) f.a = -f.a; }
     // bats
-    if (showNight && Math.random() < dt * 0.08 && this.bats.length < 2) this.bats.push({ x: -30, y: U.rand(40, 200), vy: U.rand(-10, 10), t: 0, dir: 1 });
+    if (showNight && Math.random() < dt * 0.08 && this.bats.length < 2) this.bats.push({ x: VIEW.x0 - 30, y: U.rand(40, 200), vy: U.rand(-10, 10), t: 0, dir: 1 });
     for (const b of this.bats) { b.t += dt; b.x += 90 * dt; b.y += Math.sin(b.t * 3) * 25 * dt + b.vy * dt; }
-    this.bats = this.bats.filter(b => b.x < 1320);
+    this.bats = this.bats.filter(b => b.x < VIEW.x1 + 40);
     // shooting stars (deep night only)
     if (showNight && g.dark > 0.9) {
       this.shootT -= dt;
       if (this.shootT <= 0) { this.shootT = U.rand(7, 15); this.shots.push({ x: U.rand(250, 1150), y: U.rand(35, 140), vx: -U.rand(240, 360), vy: U.rand(50, 100), t: 0 }); }
     }
     for (const s of this.shots) { s.t += dt; s.x += s.vx * dt; s.y += s.vy * dt; }
-    this.shots = this.shots.filter(s => s.t < 1.3 && s.x > -60);
+    this.shots = this.shots.filter(s => s.t < 1.3 && s.x > VIEW.x0 - 60);
     // pond ripples
     this.rippleT -= dt;
     if (this.rippleT <= 0) { this.rippleT = U.rand(0.5, 1.4); const p = FARM.pond, a = U.rand(0, 6.28), r = Math.random() * 0.8; this.ripples.push({ x: p.cx + Math.cos(a) * p.rx * r, y: p.cy + Math.sin(a) * p.ry * r, t: 0 }); }
@@ -326,7 +351,7 @@ class FarmScene {
   /* ---------- render ---------- */
   render(ctx) {
     const g = this.game, t = this.t, dark = g.dark;
-    ctx.drawImage(this.bg, 0, 0);
+    D.bg(ctx, this.bg);
     // pond ripples & shimmer
     ctx.save();
     S.pondShape(ctx, FARM.pond.cx, FARM.pond.cy, FARM.pond.rx, FARM.pond.ry, 0); ctx.clip();
@@ -339,7 +364,10 @@ class FarmScene {
     if (dark < 0.7) { ctx.save(); ctx.globalAlpha = (1 - dark) * 0.1; for (const c of this.clouds) D.fillEll(ctx, c.x + 30, c.y + 300, 70 * c.s, 30 * c.s, '#000'); ctx.restore(); }
     // fireflies drawn behind entities? no — later with glow. Entities:
     const ents = [];
-    for (const p of this.props) ents.push({ sortY: p.sortY, draw: c => p.draw(c) });
+    for (const p of this.props) {
+      if (p.outer && (p.x < VIEW.x0 - 90 || p.x > VIEW.x1 + 90 || p.y < VIEW.y0 - 10 || p.y > VIEW.y1 + 210)) continue;
+      ents.push({ sortY: p.sortY, draw: c => p.draw(c) });
+    }
     // while the listening game is running, the three candidates stay bright and
     // everyone else steps back, so there are only ever three things to choose from
     const pick = (this.listen && this.listen.state === 'ask') ? new Set(this.listen.choices.map(a => a.id)) : null;
@@ -373,7 +401,7 @@ class FarmScene {
     if (dark > 0.001) {
       ctx.save(); ctx.globalCompositeOperation = 'multiply';
       const col = dark < 0.45 ? U.mix('#ffffff', '#ffb98a', dark / 0.45) : U.mix('#ffb98a', '#4d5aa8', (dark - 0.45) / 0.55);
-      ctx.fillStyle = col; ctx.fillRect(0, 0, FARM.W, FARM.H);
+      ctx.fillStyle = col; ctx.fillRect(VIEW.x0, VIEW.y0, VIEW.w, VIEW.h);
       ctx.restore();
       // glows
       S.barnGlow(ctx, FARM.barn.cx, FARM.barn.baseY, dark);
@@ -394,8 +422,8 @@ class FarmScene {
     for (const a of this.animals) a.drawBubble(ctx);
     for (const n of this.nightAnimals) n.drawBubble(ctx);
     // warm sun wash + soft edge, over the scene but under the sky objects
-    if (dark < 0.999) { ctx.globalAlpha = 1 - dark; ctx.drawImage(this.vignette, 0, 0); }
-    if (dark > 0.001) { ctx.globalAlpha = dark; ctx.drawImage(this.vignetteNight, 0, 0); }
+    if (dark < 0.999) { ctx.globalAlpha = 1 - dark; ctx.drawImage(this.vignette, VIEW.x0, VIEW.y0, VIEW.w, VIEW.h); }
+    if (dark > 0.001) { ctx.globalAlpha = dark; ctx.drawImage(this.vignetteNight, VIEW.x0, VIEW.y0, VIEW.w, VIEW.h); }
     ctx.globalAlpha = 1;
     // sun / moon
     if (dark < 0.5) { ctx.save(); ctx.globalAlpha = 1 - dark * 2; S.sun(ctx, 440, 62, t); ctx.restore(); }

@@ -9,15 +9,21 @@ class BarnScene {
     // toddler isn't asked to count three pigs out of a barn full of animals.
     this.cam = { x: 640, y: 400, s: 1, tx: 640, ty: 400, ts: 1 };
     this.snoreT = 3; this._allDone = false;
-    this.vignette = S.makeVignette(1280, 800);
+    this.onView();
     this._buildBackground();
     this._buildAnimals();
     for (let i = 0; i < 40; i++) this.motes.push({ x: U.rand(400, 900), y: U.rand(60, 700), vx: U.rand(-6, 6), vy: U.rand(-4, 4), ph: U.rand(0, 6.28) });
   }
+  // the soft dark edge is made to fit what is on screen (see FarmScene.onView)
+  onView() {
+    const w = Math.ceil(VIEW.w / 4), h = Math.ceil(VIEW.h / 4);
+    if (!this.vignette || this.vignette.width !== w || this.vignette.height !== h) this.vignette = S.makeVignette(w, h);
+  }
   _buildBackground() {
-    const c = document.createElement('canvas'); c.width = 1280; c.height = 800;
+    // the barn carries on into the bleed either side and above and below (see VIEW in js/util.js)
+    const c = D.bgCanvas();
     const ctx = c.getContext('2d');
-    S.barnInterior(ctx, 1280, 800);
+    S.barnInterior(ctx, 1280, 800, VIEW.BX, VIEW.BY);
     // stalls along the back wall
     [40, 190, 340].forEach(x => S.stallDivider(ctx, x, 330, 440));   // horse stalls
     [400, 560, 720, 880].forEach(x => S.stallDivider(ctx, x, 330, 440)); // cow stalls
@@ -143,7 +149,7 @@ class BarnScene {
     const c = this.cam;
     ctx.save();
     ctx.translate(640, 400); ctx.scale(c.s, c.s); ctx.translate(-c.x, -c.y);
-    ctx.drawImage(this.bg, 0, 0);
+    D.bg(ctx, this.bg);
     S.barnWindow(ctx, 555, 70, 170, 150, dark, t);
     S.lantern(ctx, 1000, 220, night, t);
     // sunbeams by day
@@ -176,12 +182,12 @@ class BarnScene {
     // night tint (multiply) + lantern glow
     if (dark > 0.001) {
       ctx.save(); ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = U.mix('#ffffff', '#8b84b8', dark); ctx.fillRect(0, 0, 1280, 800); ctx.restore();
+      ctx.fillStyle = U.mix('#ffffff', '#8b84b8', dark); ctx.fillRect(-VIEW.BX, -VIEW.BY, 1280 + 2 * VIEW.BX, 800 + 2 * VIEW.BY); ctx.restore();
       if (night) {
         ctx.save(); ctx.globalCompositeOperation = 'lighter';
         const f = 1 + Math.sin(t * 9) * 0.04;
         const g = ctx.createRadialGradient(1000, 226, 10, 1000, 226, 420 * f); g.addColorStop(0, 'rgba(255,190,90,0.55)'); g.addColorStop(0.4, 'rgba(255,170,70,0.18)'); g.addColorStop(1, 'rgba(255,170,70,0)');
-        ctx.fillStyle = g; ctx.fillRect(500, 0, 780, 800);
+        ctx.fillStyle = g; ctx.fillRect(540, -230, 920, 920);
         // moonlight through window
         const m = ctx.createLinearGradient(0, 220, 0, 700); m.addColorStop(0, 'rgba(180,200,255,0.25)'); m.addColorStop(1, 'rgba(180,200,255,0)');
         D.poly(ctx, [[560, 220], [720, 220], [820, 700], [420, 700]], m);
@@ -213,7 +219,7 @@ class BarnScene {
     }
     ctx.restore();
     // drawn outside the camera transform so the edge darkening stays put when we zoom
-    ctx.drawImage(this.vignette, 0, 0);
+    ctx.drawImage(this.vignette, VIEW.x0, VIEW.y0, VIEW.w, VIEW.h);
   }
 
   /* ---------- counting ---------- */

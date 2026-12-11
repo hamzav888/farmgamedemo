@@ -109,7 +109,7 @@ class FarmBand {
   }
 
   render(ctx) {
-    const t = this.t; ctx.drawImage(this.bg, 0, 0);
+    const t = this.t; D.bg(ctx, this.bg);
     ctx.save(); ctx.translate(640, 330); ctx.scale(0.78, 0.78); S.barn(ctx, 0, 0, { night: 0, doorOpen: 0 }); ctx.restore();
     // the stage
     D.fillRR(ctx, 110, 470, 1060, 120, 22, '#a5693b', OL()); D.fillRR(ctx, 120, 480, 1040, 100, 16, '#c9895a', null);

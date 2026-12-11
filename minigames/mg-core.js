@@ -133,8 +133,7 @@ class MiniHost {
     this.started = false; this.speaking = false; this.cardTimer = null; this._pending = null;
     this._fxInit();
     try { this.stars = parseInt(localStorage.getItem('sbf_stars') || '0', 10) || 0; } catch (e) { this.stars = 0; }
-    this._setupDPR();
-    this._resize(); window.addEventListener('resize', () => this._resize());
+    this._watchLayout();                 // sizes the stage to the window and sets VIEW (StageFit, js/util.js)
     this._bindUI(); this._bindInput();
     MiniHub.buildCards(document.getElementById('hub-grid'), games, this, G => { this._ensureAudio(); Sfx.play('pop'); this.start(G); });
     this._applyUrlFlags();
@@ -145,18 +144,6 @@ class MiniHost {
   }
 
   /* ----- stage ----- */
-  _setupDPR() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    this.canvas.width = this.W * dpr; this.canvas.height = this.H * dpr;
-    this.canvas.style.width = this.W + 'px'; this.canvas.style.height = this.H + 'px';
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); this.dpr = dpr;
-  }
-  _resize() {
-    const s = Math.min(window.innerWidth / this.W, window.innerHeight / this.H);
-    this.scale = s;
-    this.stage.style.transform = `translate(${-this.W * s / 2}px, ${-this.H * s / 2}px) scale(${s})`;
-    document.body.classList.toggle('compact', s < 0.62);
-  }
   showHub() {
     this.stop();
     document.getElementById('hub').classList.remove('hidden');
@@ -198,7 +185,7 @@ class MiniHost {
   fade(cb) {
     const f = document.getElementById('fader');
     f.classList.add('on');
-    f.style.setProperty('--ix', '640px'); f.style.setProperty('--iy', '400px');
+    f.style.setProperty('--ix', 640 - VIEW.x0 + 'px'); f.style.setProperty('--iy', 400 - VIEW.y0 + 'px');
     setTimeout(() => { cb(); setTimeout(() => f.classList.remove('on'), 60); }, 380);
   }
 
@@ -266,7 +253,7 @@ class MiniHost {
 
   /* ----- input ----- */
   _bindInput() {
-    const toLocal = e => { const r = this.canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * this.W, y: (e.clientY - r.top) / r.height * this.H }; };
+    const toLocal = e => this.toLocal(e);
     const c = this.canvas;
     c.addEventListener('pointerdown', e => {
       if (!this.game) return;
@@ -300,4 +287,4 @@ class MiniHost {
     this._drawEffects(ctx);
   }
 }
-Object.assign(MiniHost.prototype, MiniFX);
+Object.assign(MiniHost.prototype, MiniFX, StageFit);

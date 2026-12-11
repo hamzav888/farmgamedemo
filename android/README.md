@@ -116,3 +116,7 @@ on your computer.
   anything from outside. If a future version needs the network, add the permission to the manifest.
 * **Landscape only.** The app is declared as a game, which is what lets it keep landscape on tablets
   and foldables under Android 16.
+* **The game fits each screen.** Its world is 1280 x 800; on a phone the picture grows sideways and on
+  a squarer tablet up and down, showing more meadow or more barn rather than bars, and the controls
+  keep clear of a camera cut-out. This lives in the web game (`StageFit` and `VIEW` in `js/util.js`);
+  the emulator check confirms there are no bars on a phone and on a tablet.

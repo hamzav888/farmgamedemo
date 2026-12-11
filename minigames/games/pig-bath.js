@@ -114,7 +114,7 @@ class PigBath {
 
   render(ctx) {
     const t = this.t, T = PigBath.TUB, Dk = PigBath.DUCK;
-    ctx.drawImage(this.bg, 0, 0);
+    D.bg(ctx, this.bg);
     ctx.save(); ctx.translate(T.x, T.y); ctx.scale(T.s, T.s); MA.tub(ctx, t); ctx.restore();
     this.pig.draw(ctx, t);
     ctx.drawImage(this.mud, 0, 0);

@@ -27,12 +27,13 @@ const U = {
     const f = v => Math.round(U.clamp(amt < 0 ? v * (1 + amt) : v + (255 - v) * amt, 0, 255));
     return `rgb(${f(r)},${f(g)},${f(b)})`;
   },
-  // A ⭐ flies from a point on the 1280x800 stage, arcs up, and lands on the star
+  // A ⭐ flies from a point in the world, arcs up, and lands on the star
   // counter; onArrive fires when it gets there (or after a timeout, so a hidden
   // tab can never strand one).
   flyStar(stage, pill, x, y, delay, onArrive) {
     if (!stage || !pill || !Element.prototype.animate) { setTimeout(onArrive, delay); return; }
-    const sr = stage.getBoundingClientRect(), pr = pill.getBoundingClientRect(), k = sr.width / 1280 || 1;
+    const sr = stage.getBoundingClientRect(), pr = pill.getBoundingClientRect(), k = sr.width / VIEW.w || 1;
+    x -= VIEW.x0; y -= VIEW.y0;   // world -> stage
     const tx = (pr.left - sr.left) / k + 24, ty = (pr.top - sr.top + pr.height / 2) / k;
     const el = document.createElement('div'); el.className = 'fly-star'; el.textContent = '⭐';
     el.style.left = x + 'px'; el.style.top = y + 'px'; stage.appendChild(el);
@@ -50,10 +51,111 @@ const U = {
   }
 };
 
+/* ---------- The view: one game, every screen shape ----------
+   The game is drawn in a 1280x800 "world". Screens are not all that shape: a phone is
+   much wider, an iPad is taller. Rather than leaving bars, the stage grows to the shape
+   of the screen and every scene paints a margin (the "bleed") around the world for the
+   extra room: more meadow outside the farm fence, more barn either side of the stalls.
+   What a child plays with never moves; there is simply more farm around it.
+   VIEW says which part of the world is on screen right now. */
+const VIEW = {
+  W: 1280, H: 800,
+  BX: 340, BY: 130,                     // the most bleed a scene paints: enough for 22:9 phones and 5:4 tablets
+  x0: 0, y0: 0, w: 1280, h: 800,        // the visible part of the world
+  flat: false,                          // true while only the 1280x800 world itself is wanted (picker previews)
+  get x1() { return this.x0 + this.w; },
+  get y1() { return this.y0 + this.h; },
+};
+
+/* Shared by the farm (js/main.js) and the stand-alone mini-game page (minigames/mg-core.js):
+   sizes the stage and canvas to the window and keeps VIEW up to date. */
+const StageFit = {
+  _layout() {
+    const iw = window.innerWidth, ih = window.innerHeight;
+    if (!(iw > 0 && ih > 0)) return;
+    const W = VIEW.W, H = VIEW.H;
+    const s = Math.min(iw / W, ih / H);
+    const vw = Math.min(Math.round(iw / s), W + 2 * VIEW.BX), vh = Math.min(Math.round(ih / s), H + 2 * VIEW.BY);
+    VIEW.x0 = -(vw - W) / 2; VIEW.y0 = -(vh - H) / 2; VIEW.w = vw; VIEW.h = vh;
+    this.scale = s;
+    const st = this.stage.style;
+    st.width = vw + 'px'; st.height = vh + 'px';
+    st.transform = `translate(${-vw * s / 2}px, ${-vh * s / 2}px) scale(${s})`;
+
+    // Sharpness to match the screen: one canvas pixel per screen pixel, no more (a phone
+    // would only throw the extra away) and no fewer than looks good, within a budget
+    // that keeps older devices smooth.
+    const dpr = window.devicePixelRatio || 1;
+    let res = Math.min(2, Math.max(0.75, s * dpr), Math.sqrt(4.6e6 / (vw * vh)));
+    res = Math.round(res * 20) / 20;
+    const cw = Math.round(vw * res), ch = Math.round(vh * res);
+    if (this.canvas.width !== cw || this.canvas.height !== ch) { this.canvas.width = cw; this.canvas.height = ch; }
+    this.canvas.style.width = vw + 'px'; this.canvas.style.height = vh + 'px';
+    this.res = this.dpr = res;
+    this.ctx.setTransform(cw / vw, 0, 0, ch / vh, -VIEW.x0 * cw / vw, -VIEW.y0 * ch / vh);
+
+    // Notches, rounded corners and the home bar: the stylesheet keeps the controls clear of
+    // them (css/style.css, #stage). It works from the browser's own safe-area values, which
+    // can arrive after the page has loaded, so nothing is measured here; it only needs to
+    // know the scale, and how much bar (if any) already stands between stage and screen edge.
+    const barX = (iw - vw * s) / 2, barY = (ih - vh * s) / 2;
+    st.setProperty('--s', String(s)); st.setProperty('--barx', barX + 'px'); st.setProperty('--bary', barY + 'px');
+    st.setProperty('--ox', -VIEW.x0 + 'px'); st.setProperty('--oy', -VIEW.y0 + 'px');
+    st.setProperty('--vw', vw + 'px'); st.setProperty('--vh', vh + 'px');
+
+    const b = document.body.classList;
+    b.toggle('compact', s < 0.62);                       // phones and small tablets: bigger buttons and text
+    b.toggle('edge', barX < 1 && barY < 1);              // the stage reaches every edge: no frame around it
+    b.toggle('wide', vw >= 1500);                        // phones held sideways: room to spread out
+    b.toggle('tall', vh >= 900);                         // iPads
+    if (this.onLayout) this.onLayout();
+  },
+  _insets() {
+    let p = StageFit._probe;
+    if (!p) {
+      p = StageFit._probe = document.createElement('div');
+      p.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;' +
+        'padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+      document.body.appendChild(p);
+    }
+    const c = getComputedStyle(p), n = v => parseFloat(v) || 0;
+    return { t: n(c.paddingTop), r: n(c.paddingRight), b: n(c.paddingBottom), l: n(c.paddingLeft) };
+  },
+  // a pointer event -> world coordinates
+  toLocal(e) {
+    const r = this.canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width * VIEW.w + VIEW.x0, y: (e.clientY - r.top) / r.height * VIEW.h + VIEW.y0 };
+  },
+  // world coordinates -> where that is in the window (for tests and tools)
+  toScreen(x, y) {
+    const r = this.canvas.getBoundingClientRect();
+    return { x: r.left + (x - VIEW.x0) / VIEW.w * r.width, y: r.top + (y - VIEW.y0) / VIEW.h * r.height };
+  },
+  _watchLayout() {
+    const go = () => this._layout();
+    window.addEventListener('resize', go);
+    window.addEventListener('orientationchange', () => setTimeout(go, 250));   // iOS reports the new size a beat late
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', go);
+    this._layout();
+  },
+};
+
 /* ---------- Canvas drawing helpers ---------- */
 const D = {
   OUTLINE: '#4a2f1a',
   LW: 3,
+  // A canvas for a pre-drawn background, with room for the bleed (see VIEW). Draw into it in
+  // world coordinates as if it were 1280x800; D.bg() puts it on screen in the right place.
+  bgCanvas() {
+    const c = document.createElement('canvas');
+    if (VIEW.flat) { c.width = VIEW.W; c.height = VIEW.H; return c; }
+    c.width = VIEW.W + 2 * VIEW.BX; c.height = VIEW.H + 2 * VIEW.BY; c.bleed = true;
+    c.getContext('2d').translate(VIEW.BX, VIEW.BY);
+    return c;
+  },
+  bg(ctx, c) { if (c.bleed) ctx.drawImage(c, -VIEW.BX, -VIEW.BY); else ctx.drawImage(c, 0, 0); },
+  // the whole area a background has to cover, in world coordinates
+  bgRect() { return VIEW.flat ? { x: 0, y: 0, w: VIEW.W, h: VIEW.H } : { x: -VIEW.BX, y: -VIEW.BY, w: VIEW.W + 2 * VIEW.BX, h: VIEW.H + 2 * VIEW.BY }; },
   rr(ctx, x, y, w, h, r) { // rounded rect path
     r = Math.min(r, w / 2, h / 2);
     ctx.beginPath();

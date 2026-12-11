@@ -13,6 +13,13 @@ to a home screen and plays fully offline.
 finger size on small screens, portrait mode shows a friendly "turn your phone" screen,
 and every animal has an extra-large touch target. Works great on desktop too.
 
+**It fits the screen it is on.** The farm is a 1280 x 800 world. A phone is wider than
+that and an iPad taller, so instead of bars the picture grows to the shape of the screen:
+more meadow outside the fence, more barn beside the stalls, the same play area in the
+middle. Controls keep clear of notches and home bars, and the canvas is drawn at one pixel
+per screen pixel, which is sharper on big screens and lighter work for small ones
+(`VIEW` and `StageFit` in `js/util.js`).
+
 ---
 
 ## 🏷️ Store listing copy

@@ -15,8 +15,7 @@ class Game {
     this.cardTimer = null; this.barnVisited = false; this.hintT = 0;
     this.miniGame = null;
     try { this.stars = parseInt(localStorage.getItem('sbf_stars') || '0', 10) || 0; } catch (e) { this.stars = 0; }
-    this._setupDPR();
-    this._resize(); window.addEventListener('resize', () => this._resize());
+    this._layout();                      // sets VIEW, which the scenes read as they are built
     this.farm = new FarmScene(this);
     this.barn = new BarnScene(this);
     this.mini = new MiniScene(this);
@@ -26,6 +25,7 @@ class Game {
     this._applyUrlFlags();
     this._drawSplashAnimals();
     this._registerSW();
+    this._watchLayout();
     requestAnimationFrame(ts => this._frame(ts));
   }
   // Optional URL flags for quick testing: ?start  ?night  ?barn  ?quiz  ?card
@@ -95,19 +95,19 @@ class Game {
     setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => { }), 800);
   }
 
-  _setupDPR() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    this.canvas.width = this.W * dpr; this.canvas.height = this.H * dpr;
-    this.canvas.style.width = this.W + 'px'; this.canvas.style.height = this.H + 'px';
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    this.dpr = dpr;
+  // the window changed shape (StageFit._layout in js/util.js has already resized the stage)
+  onLayout() {
+    for (const sc of [this.farm, this.barn]) if (sc && sc.onView) sc.onView();
+    this._fitSplash();
   }
-  _resize() {
-    const s = Math.min(window.innerWidth / this.W, window.innerHeight / this.H);
-    this.scale = s;
-    this.stage.style.transform = `translate(${-this.W * s / 2}px, ${-this.H * s / 2}px) scale(${s})`;
-    // phones/tablets shrink the stage a lot — switch to bigger buttons & text
-    document.body.classList.toggle('compact', s < 0.62);
+  // the start screen is a fixed-size card: shrink it to fit a short stage rather than let it spill
+  _fitSplash() {
+    for (const sel of ['.splash-box', '.hub-box']) {
+      const box = document.querySelector(sel); if (!box) continue;
+      box.style.zoom = '';
+      const h = box.offsetHeight, room = VIEW.h - 24 - StageFit._insets().b / this.scale;
+      if (h > room && h > 0) box.style.zoom = String(Math.max(0.6, room / h));
+    }
   }
   get scene() { return this.sceneName === 'farm' ? this.farm : this.sceneName === 'barn' ? this.barn : this.mini; }
 
@@ -115,7 +115,7 @@ class Game {
   _bindUI() {
     const $ = id => document.getElementById(id);
     $('btn-start').addEventListener('click', () => this.start());
-    $('btn-help').addEventListener('click', () => { $('splash').classList.remove('hidden'); $('btn-start').textContent = '▶ Back to the farm!'; });
+    $('btn-help').addEventListener('click', () => { $('splash').classList.remove('hidden'); $('btn-start').textContent = '▶ Back to the farm!'; this._fitSplash(); });
     $('btn-daynight').addEventListener('click', () => { Sfx.play('pop'); this.setMode(this.mode === 'day' ? 'night' : 'day', true); });
     $('btn-sound').addEventListener('click', e => { const on = !Sfx.enabled; Sfx.setEnabled(on); Voice.enabled = on; if (!on) Voice.cancel(); e.currentTarget.textContent = on ? '🔊' : '🔇'; e.currentTarget.classList.toggle('off', !on); });
     $('btn-music').addEventListener('click', e => { const on = !Sfx.musicOn; Sfx.setMusic(on); e.currentTarget.classList.toggle('off', !on); Sfx.play('pop'); });
@@ -164,7 +164,7 @@ class Game {
     setTimeout(() => this.narrate('Welcome to Sunny Barn Farm! Tap the animals to say hello!'), 400);
   }
   _bindInput() {
-    const toLocal = e => { const r = this.canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * this.W, y: (e.clientY - r.top) / r.height * this.H }; };
+    const toLocal = e => this.toLocal(e);
     this.canvas.addEventListener('pointerdown', e => {
       if (!this.started) return;
       e.preventDefault();
@@ -245,6 +245,7 @@ class Game {
     }
     document.getElementById('star-pill-hub').textContent = '⭐ ' + this.stars;
     this.$hub.classList.remove('hidden');
+    this._fitSplash();
   }
   closePicker() { this.$hub.classList.add('hidden'); }
   startMini(G) {
@@ -303,7 +304,7 @@ class Game {
   // x, y: where on the stage the iris closes — on the thing the child tapped
   fade(cb, x = 640, y = 400) {
     const f = document.getElementById('fader');
-    f.style.setProperty('--ix', x + 'px'); f.style.setProperty('--iy', y + 'px');
+    f.style.setProperty('--ix', x - VIEW.x0 + 'px'); f.style.setProperty('--iy', y - VIEW.y0 + 'px');   // world -> stage
     f.classList.add('on');
     setTimeout(() => { cb(); setTimeout(() => f.classList.remove('on'), 60); }, 380);
   }
@@ -384,10 +385,12 @@ class Game {
     }
     this.$quiz.classList.remove('hidden'); this.$hint.classList.add('hidden');
     document.getElementById('btn-quiz').textContent = '✖ Stop Quiz';
+    // one button is enough while a question is up (Stop Quiz also clears the counting), and it leaves the panel room
+    document.getElementById('btn-recount').classList.add('hidden');
   }
   markQuizAnswer(n, right) { const btns = document.querySelectorAll('.num-btn'); const b = btns[n - 1]; if (b) b.classList.add(right ? 'right' : 'wrong'); if (right) btns.forEach((x, i) => { if (i !== n - 1) x.classList.add('wrong'); }); }
   resetQuizButtons() { document.querySelectorAll('.num-btn').forEach(b => b.classList.remove('right', 'wrong')); }
-  hideQuiz() { this.$quiz.classList.add('hidden'); this.$hint.classList.remove('hidden'); document.getElementById('btn-quiz').textContent = '🧮 Quiz Me!'; }
+  hideQuiz() { this.$quiz.classList.add('hidden'); this.$hint.classList.remove('hidden'); document.getElementById('btn-quiz').textContent = '🧮 Quiz Me!'; document.getElementById('btn-recount').classList.remove('hidden'); }
 
   /* ----- main loop ----- */
   _frame(ts) {
@@ -423,6 +426,7 @@ class Game {
     ctx.restore();
   }
 }
+Object.assign(Game.prototype, StageFit);
 
 window.addEventListener('load', () => {
   // Some canvas text (the barn's name plates) is baked into pre-rendered backgrounds,

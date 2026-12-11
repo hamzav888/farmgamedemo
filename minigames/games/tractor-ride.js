@@ -139,7 +139,7 @@ class TractorRide {
 
   render(ctx) {
     const t = this.t, tr = this.tr;
-    ctx.drawImage(this.bg, 0, 0);
+    D.bg(ctx, this.bg);
     ctx.save(); ctx.translate(640, 324); ctx.scale(0.72, 0.72); S.barn(ctx, 0, 0, { night: 0, doorOpen: 1 }); ctx.restore();
     if (this.full) { const k = 0.5 + 0.5 * Math.sin(t * 5); ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createRadialGradient(640, 274, 10, 640, 274, 140); g.addColorStop(0, `rgba(255,230,120,${0.35 + k * 0.25})`); g.addColorStop(1, 'rgba(255,230,120,0)'); ctx.fillStyle = g; ctx.fillRect(500, 134, 280, 280); ctx.restore(); MA.ring(ctx, 640, 324, 90, 40, t); }
     for (const p of this.puddles) { ctx.save(); ctx.translate(p.x, p.y); MA.puddle(ctx, p.rx, p.ry, t); ctx.restore(); }

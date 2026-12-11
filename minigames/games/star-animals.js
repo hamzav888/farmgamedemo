@@ -78,7 +78,7 @@ class StarAnimals {
 
   render(ctx) {
     const t = this.t;
-    ctx.drawImage(this.bg, 0, 0);
+    D.bg(ctx, this.bg);
     ctx.save(); ctx.translate(1120, 130); if (this.moonWob > 0) ctx.rotate(Math.sin(this.moonWob * 20) * 0.15 * this.moonWob); S.moon(ctx, 0, 0, t, 44); ctx.restore();
     for (const f of this.fireflies) { const a = 0.35 + 0.35 * Math.sin(f.ph * 2); D.circle(ctx, f.x, f.y, 3, `rgba(230,255,140,${a})`); }
     // the animal, fading in once the shape is done, with a soft glow beneath

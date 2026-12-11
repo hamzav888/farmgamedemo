@@ -100,7 +100,7 @@ class VeggiePatch {
 
   render(ctx) {
     const t = this.t;
-    ctx.drawImage(this.bg, 0, 0);
+    D.bg(ctx, this.bg);
     // soil bed with rows
     D.fillRR(ctx, 150, 270, 980, 200, 18, '#8e6a3a', OL());
     for (let i = 0; i < 4; i++) D.line(ctx, 170, 300 + i * 46, 1110, 300 + i * 46, 'rgba(0,0,0,0.12)', 10);

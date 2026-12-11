@@ -127,7 +127,8 @@ const tapUntil = async (sel, done, ms = 6000) => {
   return null;
 };
 const tapStage = async (x, y) => {
-  const p = await js(`const r = game.canvas.getBoundingClientRect(); return { x: r.left + ${x} / game.W * r.width, y: r.top + ${y} / game.H * r.height };`);
+  // x, y are in the game's 1280x800 world; the stage around it is wider or taller on most screens
+  const p = await js(`return game.toScreen(${x}, ${y});`);
   await tapClient(p.x, p.y);
 };
 
@@ -166,6 +167,8 @@ async function play() {
   check(info.origin === ORIGIN, 'the page runs from the app\'s own origin', info.origin);
   check(info.w > info.h, 'landscape', `${info.w}x${info.h}`);
   check(Math.abs(info.w * info.dpr - dims[0]) <= 2 && Math.abs(info.h * info.dpr - dims[1]) <= 2, 'the game fills the whole screen, system bars hidden', `${Math.round(info.w * info.dpr)}x${Math.round(info.h * info.dpr)} of ${dims.join('x')}`);
+  const view = await js(`const r = game.stage.getBoundingClientRect(); return { view: [VIEW.x0, VIEW.y0, VIEW.w, VIEW.h], stage: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], sharpness: game.res, canvas: [game.canvas.width, game.canvas.height], hudPadding: (c => [c.paddingLeft, c.paddingRight, c.top].join(' '))(getComputedStyle(document.getElementById('hud'))) };`);
+  check(Math.abs(view.stage[2] - info.w) <= 1 && Math.abs(view.stage[3] - info.h) <= 1, 'the picture itself reaches every edge: no bars on this screen shape', JSON.stringify(view));
   check(info.font, 'the game font is loaded');
   await sleep(1500);
   shot('1-start-screen');

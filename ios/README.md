@@ -92,5 +92,10 @@ GEM_PATH="$(brew --prefix cocoapods)/libexec:$("$(brew --prefix ruby)/bin/ruby" 
 * **Credits live in the Settings app** (*Settings > Barn Farm > Credits and licences*), so the game
   itself stays free of small print and of anything a child could wander into.
 * **iPad runs full screen, landscape only.** `UIRequiresFullScreen` is set; Apple has announced it will
-  stop honouring that key in a later iPadOS, after which the game simply letterboxes in whatever
-  window it is given (it already scales to any size).
+  stop honouring that key in a later iPadOS, after which the game simply fits whatever window it is
+  given (see the next point).
+* **The game fits each screen.** Its world is 1280 x 800; on an iPhone the picture grows sideways and
+  on an iPad up and down to fill the screen, showing more meadow or more barn rather than bars, and
+  the controls keep clear of the Dynamic Island and the home bar. The canvas is drawn at one pixel per
+  screen pixel. This lives in the web game (`StageFit` and `VIEW` in `js/util.js`), so the Android app
+  and the website do the same.

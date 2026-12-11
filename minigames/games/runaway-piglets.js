@@ -97,7 +97,7 @@ class RunawayPiglets {
 
   render(ctx) {
     const t = this.t, S0 = RunawayPiglets.STY;
-    ctx.drawImage(this.bg, 0, 0);
+    D.bg(ctx, this.bg);
     ctx.save(); ctx.translate(this.puddle.x, this.puddle.y); MA.puddle(ctx, this.puddle.rx, this.puddle.ry, t); ctx.restore();
     // the sty: three fence sides, the gate on the right
     const fence = (x1, y1, x2, y2, o) => { const n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 62)); for (let i = 0; i < n; i++) S.fenceSeg(ctx, U.lerp(x1, x2, i / n), U.lerp(y1, y2, i / n), U.lerp(x1, x2, (i + 1) / n), U.lerp(y1, y2, (i + 1) / n), { ...o, end: i === n - 1 }); };

@@ -88,7 +88,7 @@ class HideSeek {
 
   render(ctx) {
     const t = this.t;
-    ctx.drawImage(this.bg, 0, 0);
+    D.bg(ctx, this.bg);
     // every spot draws its hider (if any) and then its cover, back to front
     const order = [...this.spots].sort((a, b) => (a.id === 'barn' ? 0 : a.y) - (b.id === 'barn' ? 0 : b.y));
     for (const spot of order) {
