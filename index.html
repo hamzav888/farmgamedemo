@@ -119,7 +119,19 @@
       </ul>
       <button id="btn-start">▶ Let's Play!</button>
       <p class="tiny">Turn your sound on! 🔊</p>
+      <button id="btn-privacy" type="button">Privacy Policy</button>
     </div>
+  </div>
+</div>
+
+<!-- The privacy policy, for grown-ups: opened from the small link on the start screen -->
+<div id="privacy" class="hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+  <div class="pp-panel">
+    <div class="pp-head">
+      <h2 id="privacy-title">Privacy Policy</h2>
+      <button id="btn-privacy-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="pp-body" id="privacy-body"></div>
   </div>
 </div>
 
@@ -130,6 +142,7 @@
 </div>
 
 <script src="js/util.js"></script>
+<script src="js/privacy.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/voice.js"></script>
 <script src="js/animals.js"></script>

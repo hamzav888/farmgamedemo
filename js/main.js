@@ -115,6 +115,10 @@ class Game {
   _bindUI() {
     const $ = id => document.getElementById(id);
     $('btn-start').addEventListener('click', () => this.start());
+    $('btn-privacy').addEventListener('click', () => this.openPrivacy());
+    $('btn-privacy-close').addEventListener('click', () => this.closePrivacy());
+    $('privacy').addEventListener('click', e => { if (e.target.id === 'privacy') this.closePrivacy(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') this.closePrivacy(); });
     $('btn-help').addEventListener('click', () => { $('splash').classList.remove('hidden'); $('btn-start').textContent = '▶ Back to the farm!'; this._fitSplash(); });
     $('btn-daynight').addEventListener('click', () => { Sfx.play('pop'); this.setMode(this.mode === 'day' ? 'night' : 'day', true); });
     $('btn-sound').addEventListener('click', e => { const on = !Sfx.enabled; Sfx.setEnabled(on); Voice.enabled = on; if (!on) Voice.cancel(); e.currentTarget.textContent = on ? '🔊' : '🔇'; e.currentTarget.classList.toggle('off', !on); });
@@ -273,6 +277,7 @@ class Game {
   /* One step back towards the farm: what the Android back button does (android/README.md).
      Returns false when there is nowhere left to go back to; the app then steps aside. */
   back() {
+    if (this.closePrivacy()) return true;
     if (!this.started) return false;
     if (!document.getElementById('splash').classList.contains('hidden')) { this.start(); return true; }   // the "how to play" page
     if (!this.$hub.classList.contains('hidden')) { Sfx.play('pop'); this.closePicker(); return true; }
@@ -280,6 +285,22 @@ class Game {
     if (this.sceneName === 'barn') { this.exitBarn(); return true; }
     if (this.miniGame) { Sfx.play('pop'); this.farm.stopMiniGames(); return true; }
     return false;
+  }
+  // The privacy policy (js/privacy.js), over the start screen. Grown-ups scroll it; ✕, a tap
+  // outside it, Escape or Android's back button closes it.
+  openPrivacy() {
+    const box = document.getElementById('privacy'), body = document.getElementById('privacy-body');
+    if (!body.firstChild) body.innerHTML = `<p class="pp-date">Last updated: ${PRIVACY_POLICY.updated}</p>` + PRIVACY_POLICY.html;
+    box.classList.remove('hidden');
+    body.scrollTop = 0;
+    document.getElementById('btn-privacy-close').focus({ preventScroll: true });
+  }
+  closePrivacy() {
+    const box = document.getElementById('privacy');
+    if (box.classList.contains('hidden')) return false;
+    box.classList.add('hidden');
+    document.getElementById('btn-privacy').focus({ preventScroll: true });
+    return true;
   }
   // the learning card, from raw parts (the farm's showCard takes an Animal)
   showCardRaw(emoji, name, subHtml, ms = 3200) {
