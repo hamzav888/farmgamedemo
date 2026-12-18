@@ -231,6 +231,7 @@ body.compact #btn-privacy { font-size: 20px; }
 /* ---------- Privacy policy panel (outside the stage, so it reads at normal size) ---------- */
 #privacy {
   position: fixed; inset: 0; z-index: 90;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;   /* iOS would enlarge the long paragraphs */
   display: flex; align-items: center; justify-content: center;
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   background: rgba(43, 29, 18, .55);

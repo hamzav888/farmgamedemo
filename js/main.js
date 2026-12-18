@@ -293,13 +293,11 @@ class Game {
     if (!body.firstChild) body.innerHTML = `<p class="pp-date">Last updated: ${PRIVACY_POLICY.updated}</p>` + PRIVACY_POLICY.html;
     box.classList.remove('hidden');
     body.scrollTop = 0;
-    document.getElementById('btn-privacy-close').focus({ preventScroll: true });
   }
   closePrivacy() {
     const box = document.getElementById('privacy');
     if (box.classList.contains('hidden')) return false;
     box.classList.add('hidden');
-    document.getElementById('btn-privacy').focus({ preventScroll: true });
     return true;
   }
   // the learning card, from raw parts (the farm's showCard takes an Animal)
