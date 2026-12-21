@@ -18,47 +18,72 @@ the account holder can make.
 **Short description (80 max)**
 
 ```
-Tap the animals, play nine little games and collect gold stars on the farm!
+Tap the animals to hear them moo and oink, then play nine gentle farm games.
 ```
 
 **Full description (4000 max)**
 
 ```
-Meet your new farm friends!
+A sunny little farm where every animal answers back.
 
-Sunny Barn Farm is a bright, friendly farm that answers back. Tap a cow and it moos. Tap a pig and it oinks. Tap again and your new friend does a trick.
+Tap the cow and she moos. Tap the pig and he oinks. Tap again and your farm friend does a trick. Sunny Barn Farm is a calm, cheerful first game for toddlers and preschoolers, with a warm narrator who says every name and explains every game out loud.
+
+What little ones learn
+• Animal names and the sounds they make
+• Counting, with the narrator counting along
+• Shapes and matching
+• Listening and remembering
+• Tapping and dragging with small fingers
 
 Twelve farm friends
-Cows, horses, pigs, sheep, a goat, chickens, a rooster, ducks, a dog, cats, a frog and a sleepy owl. Every one has its own real recorded call, and a warm narrator says its name.
+Cows, horses, pigs, sheep, a goat, chickens, a rooster, ducks, a dog, cats, a frog and a sleepy owl. Each one has its own real recorded call, and a warm narrator says its name.
 
 Nine little games
-• Tractor Ride: drive the tractor, scoop up the hay and bring it to the barn
-• Runaway Piglets: catch the piglets before they get away
+• Tractor Ride: drive the tractor, scoop up the hay and bring it home to the barn
+• Runaway Piglets: catch the cheeky piglets before they get away
 • Muddy Pig Bath: scrub the muddiest pig on the farm until he shines
 • Veggie Patch: match each vegetable to its shape
 • Hide & Seek: who is peeking out from behind the tree?
-• Star Animals: join the stars and see which animal appears
+• Star Animals: join the stars and watch an animal appear in the night sky
 • Farm Band: make music with the animals, then copy the rooster's tune
 • Listen!: who made that sound?
 • Egg Hunt: find the eggs hiding around the farm
 
-Count the sleepy animals
-When the sun goes down the animals head into the big red barn. Tap them to count along with the narrator, then try the "How many?" quiz.
+Day and night
+Tap the moon and the sun goes down. The animals wander into the big red barn to sleep. Tap each one to count along with the narrator, then try the "How many?" quiz.
 
-Stars to collect
-Finish a game and win a shiny gold star. Your stars are saved, and a big win sets off fireworks.
+Gold stars to collect
+Finish a game and win a shiny gold star. Stars are saved for next time, and a big win sets off fireworks.
 
 Made for little hands
 • Tap or drag, nothing else to learn
-• A friendly narrator explains everything out loud
-• No wrong answers, only a gentle "let's try together"
+• A friendly narrator explains every game out loud
+• A wrong guess gets a kind "let's count together"
 • Big buttons and big animals
 
-Turn your sound on and come and say hello!
+Turn the sound on and come and say hello!
 ```
 
-Google's listing rules, which the text above keeps to: no emoji, no words in capitals for emphasis, no
-"best", "#1", "new" or "free", no "download now", no quotes from reviews.
+**Optional extra paragraph for parents.** Every line is true of the app as it is today, and it is what
+parents look for first. Paste it above the last line of the description only if you mean to keep the app
+this way: if adverts or purchases are ever added, it has to come out in the same update.
+
+```
+For grown-ups
+• No adverts and no in-app purchases
+• No sign-up, and nothing is collected about your child
+• Everything is inside the app, so it plays without an internet connection
+```
+
+**Why this text passes Google's checks**
+
+| Google's rule | How the text keeps to it |
+| --- | --- |
+| Metadata: no emoji, no words in capitals for emphasis, no repeated or unrelated keywords | Plain sentence-case headings; each search word appears once or twice, in a real sentence |
+| Metadata: no "best", "#1", "top", "new", "free", "sale", "download now", no review quotes | None of them appear, in the title, the short description or the full one |
+| Deceptive behaviour: the listing must match the app | Every animal, game and feature named is in the build |
+| Families: the listing must match the declared audience | "Toddlers and preschoolers" matches the *5 and under* answer under Target audience; if you choose another age group, change those three words |
+| No mention of other stores or platforms | Apple and the App Store are not mentioned |
 
 **Graphics** (all in `android/store/`)
 
