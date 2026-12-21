@@ -23,7 +23,7 @@ the account holder can make.
 **Promotional text (170 max)**
 
 ```
-Learn animal names and sounds, count the sleepy animals in the barn, match shapes and train little ears, all with a warm narrator to guide the way.
+Animal names and sounds, counting and shapes on a calm, friendly farm. No adverts, no in-app purchases, and nothing collected about your child.
 ```
 
 **Description (4000 max)**
@@ -31,9 +31,18 @@ Learn animal names and sounds, count the sleepy animals in the barn, match shape
 ```
 Animal names, animal sounds, counting, shapes and listening: first learning for little ones, on a farm where every animal answers back.
 
-Sunny Barn Farm turns early learning into play. Every animal is named out loud by a warm narrator, every game practices one clear skill, and all the instructions are spoken, so children can learn on their own before they can read.
+Sunny Barn Farm turns early learning into play, and it is only the farm: no adverts, no in-app purchases, no sign-up, and nothing collected about your child. Every animal is named out loud by a warm narrator and all the instructions are spoken, so children can play and learn on their own before they can read.
 
-WHAT YOUR CHILD PRACTISES
+JUST THE FARM, NOTHING ELSE
+• No adverts: nothing interrupts play and nothing is sold to your child
+• No in-app purchases: nothing to buy, by accident or otherwise
+• No sign-up and no accounts: open it and play
+• Nothing is collected about your child, and nothing leaves the device
+• No links out of the game: little fingers cannot wander onto the web
+• Plays without an internet connection: in the car, on a plane, in the waiting room
+• Calm and kind: gentle music, soft colors and a narrator who never scolds
+
+WHAT YOUR CHILD PRACTICES
 • Animal names: twelve farm animals, each named out loud
 • Animal sounds: real recorded calls to hear and match to the right animal
 • Counting: tap the sleeping animals one by one while the narrator counts along
@@ -72,16 +81,10 @@ BUILT FOR EARLY LEARNERS
 Turn the sound on and start learning on the farm!
 ```
 
-**Optional extra paragraph for parents.** Every line is true of the app as it is today, and it is what
-parents look for first. Paste it above the last line of the description only if you mean to keep the app
-this way: if adverts or purchases are ever added, it has to come out in the same update.
-
-```
-FOR GROWN-UPS
-• No adverts and no in-app purchases
-• No sign-up, and nothing is collected about your child
-• Everything is inside the app, so it plays without an internet connection
-```
+Several lines of the description promise parents no adverts, no in-app purchases, no sign-up, nothing
+collected, no links out and play without internet. Each is true of the app as it is today. If any of them
+ever stops being true, change the description in the same update: a listing that promises what the app
+does not do is a rejection in itself.
 
 **Keywords (100 max, comma separated)**
 
