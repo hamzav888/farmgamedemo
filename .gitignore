@@ -22,3 +22,7 @@ build/
 
 # macOS Finder files
 .DS_Store
+
+# website build (build-web.mjs): what Vercel publishes, and the tool that makes it
+dist/
+node_modules/

@@ -1,8 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm install --no-audit --no-fund",
+  "buildCommand": "node build-web.mjs",
+  "outputDirectory": "dist",
   "headers": [
     {
-      "source": "/(js|css|minigames)/(.*)\\.(js|css)",
+      "source": "/(farm\\.js|hub\\.js|css/.*\\.css|minigames/.*\\.css)",
       "headers": [
         {
           "key": "Cache-Control",

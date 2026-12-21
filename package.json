@@ -1,0 +1,8 @@
+{
+  "name": "sunny-barn-farm-web",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "Build step for the website only: packs the game's scripts into one compressed file per page.",
+  "scripts": { "build": "node build-web.mjs" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
