@@ -8,11 +8,11 @@ the account holder can make.
 | Field | Value |
 | --- | --- |
 | Name (30 max) | `Sunny Barn Farm` |
-| Subtitle (30 max) | `Animal sounds & little games` |
+| Subtitle (30 max) | `Learn animals, numbers, shapes` |
 | Bundle ID | `com.hamzav.sunnybarnfarm` (change it in `ios/tools/make-project.rb` if you want another, before the first upload) |
 | SKU | `sunnybarnfarm-ios` |
 | Primary language | English (U.S.) |
-| Primary category | Games, with subcategories Family and Educational. Or Education. **You decide** |
+| Primary category | **Recommended: Education, with Games as the secondary category** (subcategories Educational and Family). The listing is written around what children learn, so Education is where parents will look for it. **You decide** |
 | Kids Category | **Recommended: tick "Made for Kids" and choose "5 and under".** The game's own start screen says "Ages 1–5", and Apple's rule 5.1.4 says an app that is *not* in the Kids Category may not use words or pictures in its name, subtitle, icon, screenshots or description that show it is mainly for children; this listing does. Once ticked it can never be unticked for this app. The game meets the Kids rules: no adverts, no purchases, no links out of the app, no data collected, and the privacy policy opens inside the app. |
 | Content rights | "Yes, it contains third-party content and I have the rights": the sound recordings are CC0 and CC BY, credited in the app (Settings > Sunny Barn Farm > Credits and licences). |
 | Copyright | `2026 AI Applications and Solutions` |
@@ -23,50 +23,53 @@ the account holder can make.
 **Promotional text (170 max)**
 
 ```
-Tap a cow and she moos right back! Meet twelve farm friends, play nine gentle games and count the sleepy animals in the big red barn.
+Learn animal names and sounds, count the sleepy animals in the barn, match shapes and train little ears, all with a warm narrator to guide the way.
 ```
 
 **Description (4000 max)**
 
 ```
-A sunny little farm where every animal answers back.
+Animal names, animal sounds, counting, shapes and listening: first learning for little ones, on a farm where every animal answers back.
 
-Tap the cow and she moos. Tap the pig and he oinks. Tap again and your farm friend does a trick. Sunny Barn Farm is a calm, cheerful first game for little ones, with a warm narrator who says every name and explains every game out loud.
+Sunny Barn Farm turns early learning into play. Every animal is named out loud by a warm narrator, every game practices one clear skill, and all the instructions are spoken, so children can learn on their own before they can read.
 
-WHAT LITTLE ONES LEARN
-• Animal names and the sounds they make
-• Counting, with the narrator counting along
-• Shapes and matching
-• Listening and remembering
-• Tapping and dragging with small fingers
+WHAT YOUR CHILD PRACTISES
+• Animal names: twelve farm animals, each named out loud
+• Animal sounds: real recorded calls to hear and match to the right animal
+• Counting: tap the sleeping animals one by one while the narrator counts along
+• Numbers: answer the "How many?" quiz by choosing the right number
+• Shapes: match each vegetable to the hole with its shape
+• Listening: hear a sound and find the animal that made it
+• Memory: hear the rooster's tune and play it back in order
+• Looking closely: find the hidden eggs and spot who is peeking out
+• Number order: join the numbered stars, one, two, three
+• Hand control: tap, drag, scrub and trace
+• Day and night: see the farm change when the sun goes down
 
-12 FARM FRIENDS
-Cows, horses, pigs, sheep, a goat, chickens, a rooster, ducks, a dog, cats, a frog and a sleepy owl. Each one has its own real recorded call, and a warm narrator says its name.
-
-9 LITTLE GAMES
-• Tractor Ride: drive the tractor, scoop up the hay and bring it home to the barn
-• Runaway Piglets: catch the cheeky piglets before they get away
-• Muddy Pig Bath: scrub the muddiest pig on the farm until he shines
-• Veggie Patch: match each vegetable to its shape
+NINE LEARNING GAMES
+• Listen!: who made that sound? Listening and animal sounds
+• Veggie Patch: shapes and matching
+• Farm Band: music, memory and putting things in order
+• Star Animals: join the numbered stars in order to draw an animal in the night sky
 • Hide & Seek: who is peeking out from behind the tree?
-• Star Animals: join the stars and watch an animal appear in the night sky
-• Farm Band: make music with the animals, then copy the rooster's tune
-• Listen!: who made that sound?
 • Egg Hunt: find the eggs hiding around the farm
+• Tractor Ride: steer the tractor and bring the hay home to the barn
+• Runaway Piglets: quick eyes and quick fingers
+• Muddy Pig Bath: scrub the muddiest pig on the farm until he shines
 
-DAY AND NIGHT
-Tap the moon and the sun goes down. The animals wander into the big red barn to sleep. Tap each one to count along with the narrator, then try the "How many?" quiz.
+COUNT IN THE BARN
+At night the animals go into the big red barn to sleep. Tap each one to count along with the narrator, then try the "How many?" quiz. A wrong guess is never a failure: the narrator says "let's count them together" and counts again with your child.
 
-GOLD STARS TO COLLECT
-Finish a game and win a shiny gold star. Stars are saved for next time, and a big win sets off fireworks.
+TWELVE ANIMALS TO LEARN
+Cow, horse, pig, sheep, goat, chicken, rooster, duck, dog, cat, frog and owl. Tap one to hear its name and its real call. Tap again and it does a trick.
 
-MADE FOR LITTLE HANDS
+BUILT FOR EARLY LEARNERS
+• Spoken instructions throughout, no reading needed
 • Tap or drag, nothing else to learn
-• A friendly narrator explains every game out loud
-• A wrong guess gets a kind "let's count together"
-• Big buttons and big animals
+• Big buttons and big animals for small fingers
+• A gold star for every finished game, saved for next time
 
-Turn the sound on and come and say hello!
+Turn the sound on and start learning on the farm!
 ```
 
 **Optional extra paragraph for parents.** Every line is true of the app as it is today, and it is what
@@ -83,11 +86,11 @@ FOR GROWN-UPS
 **Keywords (100 max, comma separated)**
 
 ```
-toddler,preschool,kids,baby,learning,counting,shapes,cow,pig,tractor,puzzle,music,educational,horse
+toddler,preschool,kids,baby,learning,counting,sounds,games,educational,puzzle,music,cow,pig,tractor
 ```
 
 Customers never see the keywords. They leave out every word already in the name and subtitle (sunny, barn,
-farm, animal, sounds, little, games), because Apple searches those anyway and repeating them wastes space.
+farm, learn, animals, numbers, shapes), because Apple searches those anyway and repeating them wastes space.
 
 **What's New**
 
@@ -101,7 +104,7 @@ Thank you for playing Sunny Barn Farm! This update makes the farm run more smoot
 
 | Apple's rule | How the text keeps to it |
 | --- | --- |
-| 2.3.1, 2.3.3: describe only what the app really does | Every animal, game and feature named is in the build |
+| 2.3.1, 2.3.3: describe only what the app really does | Every animal, game and skill named is in the build. The text says what children *practice*; it promises no results, and uses no words like "proven", "curriculum" or "teacher approved" |
 | 2.3.7: no prices, no rankings, no other apps' names, no keyword stuffing | No "free", "best" or "#1"; no trademarks; each keyword is used once |
 | 2.3.10: no mention of other platforms | Android and Google Play are not mentioned |
 | 5.1.4: words aimed at children only in the Kids Category | "Little ones", "toddler" and "preschool" are fine once "Made for Kids" is ticked, and only then |

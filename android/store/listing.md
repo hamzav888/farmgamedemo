@@ -18,50 +18,53 @@ the account holder can make.
 **Short description (80 max)**
 
 ```
-Tap the animals to hear them moo and oink, then play nine gentle farm games.
+Learn animal names and sounds, counting and shapes with nine farm games.
 ```
 
 **Full description (4000 max)**
 
 ```
-A sunny little farm where every animal answers back.
+Animal names, animal sounds, counting, shapes and listening: first learning for toddlers and preschoolers, on a farm where every animal answers back.
 
-Tap the cow and she moos. Tap the pig and he oinks. Tap again and your farm friend does a trick. Sunny Barn Farm is a calm, cheerful first game for toddlers and preschoolers, with a warm narrator who says every name and explains every game out loud.
+Sunny Barn Farm turns early learning into play. Every animal is named out loud by a warm narrator, every game practices one clear skill, and all the instructions are spoken, so children can learn on their own before they can read.
 
-What little ones learn
-• Animal names and the sounds they make
-• Counting, with the narrator counting along
-• Shapes and matching
-• Listening and remembering
-• Tapping and dragging with small fingers
+What your child practices
+• Animal names: twelve farm animals, each named out loud
+• Animal sounds: real recorded calls to hear and match to the right animal
+• Counting: tap the sleeping animals one by one while the narrator counts along
+• Numbers: answer the "How many?" quiz by choosing the right number
+• Shapes: match each vegetable to the hole with its shape
+• Listening: hear a sound and find the animal that made it
+• Memory: hear the rooster's tune and play it back in order
+• Looking closely: find the hidden eggs and spot who is peeking out
+• Number order: join the numbered stars, one, two, three
+• Hand control: tap, drag, scrub and trace
+• Day and night: see the farm change when the sun goes down
 
-Twelve farm friends
-Cows, horses, pigs, sheep, a goat, chickens, a rooster, ducks, a dog, cats, a frog and a sleepy owl. Each one has its own real recorded call, and a warm narrator says its name.
-
-Nine little games
-• Tractor Ride: drive the tractor, scoop up the hay and bring it home to the barn
-• Runaway Piglets: catch the cheeky piglets before they get away
-• Muddy Pig Bath: scrub the muddiest pig on the farm until he shines
-• Veggie Patch: match each vegetable to its shape
+Nine learning games
+• Listen!: who made that sound? Listening and animal sounds
+• Veggie Patch: shapes and matching
+• Farm Band: music, memory and putting things in order
+• Star Animals: join the numbered stars in order to draw an animal in the night sky
 • Hide & Seek: who is peeking out from behind the tree?
-• Star Animals: join the stars and watch an animal appear in the night sky
-• Farm Band: make music with the animals, then copy the rooster's tune
-• Listen!: who made that sound?
 • Egg Hunt: find the eggs hiding around the farm
+• Tractor Ride: steer the tractor and bring the hay home to the barn
+• Runaway Piglets: quick eyes and quick fingers
+• Muddy Pig Bath: scrub the muddiest pig on the farm until he shines
 
-Day and night
-Tap the moon and the sun goes down. The animals wander into the big red barn to sleep. Tap each one to count along with the narrator, then try the "How many?" quiz.
+Count in the barn
+At night the animals go into the big red barn to sleep. Tap each one to count along with the narrator, then try the "How many?" quiz. A wrong guess is never a failure: the narrator says "let's count them together" and counts again with your child.
 
-Gold stars to collect
-Finish a game and win a shiny gold star. Stars are saved for next time, and a big win sets off fireworks.
+Twelve animals to learn
+Cow, horse, pig, sheep, goat, chicken, rooster, duck, dog, cat, frog and owl. Tap one to hear its name and its real call. Tap again and it does a trick.
 
-Made for little hands
+Built for early learners
+• Spoken instructions throughout, no reading needed
 • Tap or drag, nothing else to learn
-• A friendly narrator explains every game out loud
-• A wrong guess gets a kind "let's count together"
-• Big buttons and big animals
+• Big buttons and big animals for small fingers
+• A gold star for every finished game, saved for next time
 
-Turn the sound on and come and say hello!
+Turn the sound on and start learning on the farm!
 ```
 
 **Optional extra paragraph for parents.** Every line is true of the app as it is today, and it is what
@@ -81,7 +84,7 @@ For grown-ups
 | --- | --- |
 | Metadata: no emoji, no words in capitals for emphasis, no repeated or unrelated keywords | Plain sentence-case headings; each search word appears once or twice, in a real sentence |
 | Metadata: no "best", "#1", "top", "new", "free", "sale", "download now", no review quotes | None of them appear, in the title, the short description or the full one |
-| Deceptive behaviour: the listing must match the app | Every animal, game and feature named is in the build |
+| Deceptive behaviour: the listing must match the app | Every animal, game and skill named is in the build. The text says what children *practice*; it promises no results, and uses no words like "proven", "curriculum" or "teacher approved" |
 | Families: the listing must match the declared audience | "Toddlers and preschoolers" matches the *5 and under* answer under Target audience; if you choose another age group, change those three words |
 | No mention of other stores or platforms | Apple and the App Store are not mentioned |
 
