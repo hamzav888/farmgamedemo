@@ -13,7 +13,10 @@ final class WebShell: NSObject, WKNavigationDelegate, WKUIDelegate {
     (function () {
       window.__nativeShell = 'ios';
       var style = document.createElement('style');
-      style.textContent = 'html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}';
+      // nothing in the app can be selected, the privacy policy's text included: a selection brings up
+      // the system menu (Look Up, Search Web, Share), and each of those is a way out of the app
+      style.textContent = 'html,body{overscroll-behavior:none}' +
+        '*{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important}';
       (document.head || document.documentElement).appendChild(style);
       // no pinch zoom, no long-press menu: small hands press hard and for a long time
       ['gesturestart', 'gesturechange', 'gestureend', 'contextmenu'].forEach(function (name) {

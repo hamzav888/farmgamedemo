@@ -191,7 +191,7 @@ class MiniHost {
 
   /* ----- audio ----- */
   _ensureAudio() {
-    if (this.started) { if (Sfx.ctx && Sfx.ctx.state === 'suspended') Sfx.ctx.resume(); return; }
+    if (this.started) { if (Sfx.ctx && Sfx.ctx.state !== 'running' && Sfx.ctx.state !== 'closed') Sfx.ctx.resume(); return; }
     this.started = true;
     if (window.matchMedia && matchMedia('(pointer: coarse)').matches) {
       const el = document.documentElement;
@@ -268,7 +268,7 @@ class MiniHost {
     c.addEventListener('pointercancel', up);
     c.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('gesturestart', e => e.preventDefault());
-    document.addEventListener('pointerdown', () => { if (Sfx.ctx && Sfx.ctx.state === 'suspended') Sfx.ctx.resume(); }, { passive: true });
+    document.addEventListener('pointerdown', () => { if (Sfx.ctx && Sfx.ctx.state !== 'running' && Sfx.ctx.state !== 'closed') Sfx.ctx.resume(); }, { passive: true });
   }
 
   /* ----- main loop ----- */

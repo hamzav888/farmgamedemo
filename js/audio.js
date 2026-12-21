@@ -24,7 +24,8 @@ const Sfx = {
     // A context can be closed out from under us (iOS does this after an
     // interruption), which would leave every bus node orphaned. Rebuild if so.
     if (this.ctx && this.ctx.state === 'closed') { this.ctx = null; this._plucks = {}; this._ambMode = null; this._bed = null; this.stopMusic(); }
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    // iOS calls a context stopped by a phone call, Siri or an alarm "interrupted", not "suspended"
+    if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
     this.ctx = new AC();
     const c = this.ctx;

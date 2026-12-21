@@ -195,7 +195,7 @@ class Game {
     this.canvas.addEventListener('pointerup', up);
     this.canvas.addEventListener('pointercancel', up);
     // fallback: on first interaction anywhere, resume audio
-    document.addEventListener('pointerdown', () => { if (Sfx.ctx && Sfx.ctx.state === 'suspended') Sfx.ctx.resume(); }, { passive: true });
+    document.addEventListener('pointerdown', () => { if (Sfx.ctx && Sfx.ctx.state !== 'running' && Sfx.ctx.state !== 'closed') Sfx.ctx.resume(); }, { passive: true });
     // mobile: no long-press menus or pinch zoom on the game
     this.canvas.addEventListener('contextmenu', e => e.preventDefault());
     document.addEventListener('gesturestart', e => e.preventDefault());

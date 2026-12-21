@@ -1,5 +1,6 @@
 #!/bin/sh
-# Archives the app and uploads it to App Store Connect (where it appears under TestFlight).
+# Archives the app and uploads it to App Store Connect. The same upload serves TestFlight and the
+# App Store: once Apple has processed it, pick the build for version 1.0 and send it for review.
 # Needs Xcode, an Apple Developer Program membership, and Xcode signed in to that account
 # (Xcode > Settings > Accounts). The team id is on developer.apple.com/account under Membership.
 #
@@ -22,4 +23,5 @@ xcodebuild -project "$HERE/SunnyBarnFarm.xcodeproj" -scheme SunnyBarnFarm -confi
 xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist "$HERE/ExportOptions.plist" \
   -exportPath "$OUT/export" -allowProvisioningUpdates
 
-echo "Uploaded. The build appears in App Store Connect > TestFlight after Apple finishes processing it."
+echo "Uploaded. When Apple has finished processing it (usually a few minutes), choose the build under"
+echo "Distribution > version 1.0 in App Store Connect and press Add for Review. TestFlight is optional."

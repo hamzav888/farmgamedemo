@@ -28,6 +28,7 @@ const DEVICES = play ? [
 ] : [
   // safe: the notch and home-bar margins of the real device, so the controls sit where they do in the app
   { id: 'iphone-6.9', w: 956, h: 440, dsf: 3, safe: { left: 62, right: 62, bottom: 21 } },     // 2868 x 1320
+  { id: 'iphone-6.3', w: 852, h: 393, dsf: 3, safe: { left: 59, right: 59, bottom: 21 } },     // 2556 x 1179
   { id: 'ipad-13', w: 1376, h: 1032, dsf: 2, safe: { bottom: 20 } },                           // 2752 x 2064
 ];
 const SHOTS = [

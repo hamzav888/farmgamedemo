@@ -13,9 +13,9 @@ the account holder can make.
 | SKU | `sunnybarnfarm-ios` |
 | Primary language | English (U.S.) |
 | Primary category | Games, with subcategories Family and Educational. Or Education. **You decide** |
-| Kids Category | **You decide.** If you tick "Made for Kids" you must pick an age band (5 and under, 6–8 or 9–11) and it can never be unticked for this app. The game already meets the Kids rules: no adverts, no purchases, no links out, no data collected. |
-| Content rights | "Yes, it contains third-party content and I have the rights": the sound recordings are CC0 and CC BY, credited in the app (Settings > Barn Farm > Credits and licences). |
-| Copyright | `2026 <your name or company>` |
+| Kids Category | **Recommended: tick "Made for Kids" and choose "5 and under".** The game's own start screen says "Ages 1–5", and Apple's rule 5.1.4 says an app that is *not* in the Kids Category may not use words or pictures in its name, subtitle, icon, screenshots or description that show it is mainly for children; this listing does. Once ticked it can never be unticked for this app. The game meets the Kids rules: no adverts, no purchases, no links out of the app, no data collected, and the privacy policy opens inside the app. |
+| Content rights | "Yes, it contains third-party content and I have the rights": the sound recordings are CC0 and CC BY, credited in the app (Settings > Sunny Barn Farm > Credits and licences). |
+| Copyright | `2026 AI Applications and Solutions` |
 | Price | **You decide** |
 
 ## Version 1.0
@@ -78,9 +78,9 @@ Welcome to Sunny Barn Farm!
 
 | Field | Value |
 | --- | --- |
-| Privacy Policy URL | `https://farmgamedemo.vercel.app/privacy` |
-| Marketing URL | Optional. The landing page now has its own repository (`hamzav888/farmgame-landing`); use its address once it is hosted. |
-| Support URL | **You decide.** Apple wants a page where people can reach you. A page with a contact email is enough; tell me the address to publish and I will add it. |
+| Privacy Policy URL | `https://sunnybarnfarm.io/privacy/` (the same text is at `https://farmgamedemo.vercel.app/privacy`, and inside the app on the start screen) |
+| Marketing URL | Optional: `https://sunnybarnfarm.io` |
+| Support URL | Required. Apple wants a page with a way to reach you. `https://aiapplicationsandsolutions.com` works today: it shows the contact email. |
 
 ## Screenshots
 
@@ -90,7 +90,12 @@ Upload up to ten per size; the first three matter most.
 | Slot in App Store Connect | Folder | Pixels |
 | --- | --- | --- |
 | iPhone 6.9" Display | `iphone-6.9/` | 2868 × 1320 |
+| iPhone 6.3" / 6.1" Display (medium, Dynamic Island) | `iphone-6.3/` | 2556 × 1179 |
 | iPad 13" Display | `ipad-13/` | 2752 × 2064 |
+
+App Store Connect marks which iPhone slot it requires; fill that one, and the other if it is offered.
+The iPad 13" set is required because the app runs on iPad. Screenshots for the folding iPhone Duo
+become a requirement in April 2027 for apps built with the iOS 27.1 SDK or later; they are not needed today.
 
 Suggested order: `1-farm`, `2-meet-the-cow`, `3-games`, `4-tractor-ride`, `5-barn-at-night`, `6-how-many`.
 Retake them any time with `node ios/tools/store-screenshots.mjs` while `python3 serve.py 8080 --no-open` is running.
@@ -102,8 +107,18 @@ The app has no network code, no analytics and no third-party SDKs; the stars are
 
 ## Age rating questionnaire
 
-Answer **None / No** to every question: no violence, no mature themes, no gambling, no contests,
-no unrestricted web access, no user-generated content, no messaging, no advertising.
+Answer **None / No** to every question. The questionnaire's groups, and why each is No:
+
+| Group | Answer |
+| --- | --- |
+| In-App Controls (parental controls, age assurance) | No: the app has neither, and needs neither |
+| Capabilities (unrestricted web access, user-generated content, social media, messaging and chat, shared location, advertising) | No to all: the app never goes online |
+| Mature Themes (profanity, horror, alcohol/tobacco/drugs, dating) | None |
+| Medical or Wellness | None |
+| Sexuality or Nudity | None |
+| Violence (cartoon, realistic, weapons) | None |
+| Chance-Based Activities (gambling, simulated gambling, contests, loot boxes) | None |
+
 The result is the lowest rating (4+).
 
 ## Export compliance
@@ -118,14 +133,26 @@ Sunny Barn Farm is a self-contained game for young children. No account or sign-
 • Everything (art, sounds, narration) is bundled in the app. It makes no network requests.
 • No adverts, no in-app purchases, no analytics, no third-party SDKs, no links out of the app.
 • No personal data is collected. The only thing saved is the star count, on the device.
+• The privacy policy is on the start screen ("Privacy Policy" under the Play button). It opens in a panel inside the app; it is not a link, and its text cannot be selected, so there is no way from it to Safari or a share sheet.
 • The game is drawn with HTML5 canvas inside a WKWebView that loads only local files from the app bundle through a custom URL scheme; navigation to any other URL is blocked.
-• Sound credits and licences: Settings app > Barn Farm > Credits and licences.
-• The app is landscape only. Sound follows the device's silent switch.
+• Sound credits and licences: Settings app > Sunny Barn Farm > Credits and licences.
+• The app is landscape only. Sound follows the device's silent switch, so please switch the ringer on.
 
 To try it: tap "Let's Play!", tap any animal, tap the big red barn, use the sun/moon button for night, and the game-controller button for the mini-games.
 ```
 
-## TestFlight
+## Sending it for review without TestFlight
+
+TestFlight is optional. One upload serves both: `ios/release.sh` (or Xcode's Archive > Distribute App)
+puts the build in App Store Connect. When it has finished processing, open the app's **Distribution**
+tab, version 1.0, press **Add Build**, choose the build, fill in the fields above and press
+**Add for Review**, then **Submit for Review**.
+
+Before that, App Store Connect also asks for things only the account holder can give:
+the **App Review contact** (your name, phone number and email), the price and the countries, and, to
+sell in the European Union, your **trader status** under the Digital Services Act (Business section).
+
+## TestFlight (optional)
 
 **Beta App Description**
 

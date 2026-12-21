@@ -36,7 +36,7 @@ No dependencies: no CocoaPods, no Swift packages, no npm.
 Open `ios/SunnyBarnFarm.xcodeproj`, pick an iPhone or iPad simulator, press Run.
 To run on your own device, select the target, open *Signing & Capabilities* and choose your team.
 
-## Put it on TestFlight
+## Upload it (one upload serves TestFlight and the App Store)
 
 1. In [App Store Connect](https://appstoreconnect.apple.com) choose *Apps > + > New App*: platform iOS,
    name **Sunny Barn Farm**, bundle ID `com.hamzav.sunnybarnfarm` (register it first under
@@ -44,8 +44,8 @@ To run on your own device, select the target, open *Signing & Capabilities* and 
 2. In Xcode: select the target, *Signing & Capabilities*, tick *Automatically manage signing*, choose your team.
 3. Choose the destination **Any iOS Device (arm64)**, then *Product > Archive*.
 4. In the Organizer window that opens: *Distribute App > App Store Connect > Upload*.
-5. After Apple finishes processing (usually a few minutes), the build is under *TestFlight*. Add yourself
-   as an internal tester and install it with the TestFlight app.
+5. After Apple finishes processing (usually a few minutes), the build is in App Store Connect. To try it
+   first, add yourself as an internal tester under *TestFlight*; that step is optional.
 
 Or from a terminal, once Xcode is signed in to your account:
 
@@ -89,7 +89,7 @@ GEM_PATH="$(brew --prefix cocoapods)/libexec:$("$(brew --prefix ruby)/bin/ruby" 
 
 * **Sound follows the silent switch.** The game's audio is Web Audio, which iOS treats like any other
   game sound: muted when the phone is on silent.
-* **Credits live in the Settings app** (*Settings > Barn Farm > Credits and licences*), so the game
+* **Credits live in the Settings app** (*Settings > Sunny Barn Farm > Credits and licences*), so the game
   itself stays free of small print and of anything a child could wander into.
 * **iPad runs full screen, landscape only.** `UIRequiresFullScreen` is set; Apple has announced it will
   stop honouring that key in a later iPadOS, after which the game simply fits whatever window it is
