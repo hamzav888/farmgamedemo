@@ -124,6 +124,8 @@ Thank you for playing Sunny Barn Farm! This update makes the farm run more smoot
 ## Screenshots
 
 **Use the designed set in `store-kit/`** (open `store-kit/index.html`: all text with Copy buttons, plus the images; made by `ios/tools/store-posters.mjs` and `ios/tools/make-store-page.py`).
+**Header and Search Results** (App Store version page > Product Page Information; shown on iOS 27 and later): `store-kit/apple/header-3840x1646.png` and
+`store-kit/apple/search-results-3840x2560.png`. The search image replaces the screenshots in search results.
 The plain captures below are kept as a fallback.
 
 In `ios/store/screenshots/`, taken from the game at the exact sizes App Store Connect asks for.

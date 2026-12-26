@@ -68,13 +68,16 @@ if (!process.argv.includes('--posters-only')) await Promise.all([RAWS.slice(0, 2
 
 const jobs = POSTERS.flatMap(([dir, raw, w, h]) => NAMES.map(n => ({ file: join(OUT, dir, n + '.jpg'), w, h, q: `p=${n}&raw=/.tmp/store-raw/${raw}/` })));
 jobs.push({ file: join(OUT, 'google', 'feature-graphic.jpg'), w: 1024, h: 500, q: 'p=feature' });
+jobs.push({ file: join(OUT, 'apple', 'header-3840x1646.png'), w: 3840, h: 1646, q: 'p=header' }, { file: join(OUT, 'apple', 'search-results-3840x2560.png'), w: 3840, h: 2560, q: 'p=search' });
+const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);      // --only=apple/header makes just the matching files
+if (only) jobs.splice(0, jobs.length, ...jobs.filter(j => j.file.includes(only)));
 await Promise.all([0, 1, 2].map(k => browser(async (send, ev) => {
   for (const j of jobs.filter((_, i) => i % 3 === k)) {
     await send('Emulation.setDeviceMetricsOverride', { width: j.w, height: j.h, deviceScaleFactor: 1, mobile: false });
     await send('Page.navigate', { url: `${base}ios/tools/store-posters.html?w=${j.w}&h=${j.h}&${j.q}` });
     let done; for (let i = 0; i < 100 && !done; i++) { await sleep(80); done = await ev(`location.search.includes(${JSON.stringify(j.q)}) ? window.DONE : ''`); }
     if (done !== 'ok') throw new Error(j.file + ' ' + done);
-    await sleep(80); await save(send, j.file, 'jpeg', 94);
+    await sleep(80); await save(send, j.file, ...(j.file.endsWith('.png') ? ['png'] : ['jpeg', 94]));
   }
 })));
 console.log(jobs.length, 'images in store-kit/');

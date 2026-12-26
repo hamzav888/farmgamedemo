@@ -57,6 +57,8 @@ async function draw(q) {
   const W = +q.get('w'), H = +q.get('h'), cv = document.getElementById('c'); cv.width = W; cv.height = H; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
   const c = cv.getContext('2d'); await Promise.all(['700 80px Fredoka', '600 80px Fredoka'].map(f => document.fonts.load(f)));
   if (q.get('p') === 'feature') return feature(c, W, H);
+  if (q.get('p') === 'header') return scene(c, W, H, HEADER);
+  if (q.get('p') === 'search') return scene(c, W, H, SEARCH);
   const P = POSTERS[q.get('p')], th = THEMES[P.theme], im = await img(q.get('raw') + P.raw + '.jpg'), tall = W / H < 1.45, L = P.side === 'L';
   sky(c, W, H, th, 77);
   if (tall) {
@@ -82,6 +84,30 @@ function feature(c, W, H) {   // Google Play feature graphic, 1024 x 500: nothin
   const put = [['horse', 0, 0.555, 0.83, 0.36, 1], ['sheep', 0, 0.9, 0.86, 0.24, -1], ['cow', 0, 0.71, 0.95, 0.33, 1], ['pig', 0, 0.57, 0.96, 0.2, 1], ['chicken', 1, 0.82, 0.97, 0.15, -1], ['duck', 0, 0.475, 0.95, 0.13, 1], ['cat', 0, 0.925, 0.965, 0.13, -1]];
   put.forEach(([s, v, x, y, h, d]) => animal(c, s, v, W * x, H * y, H * h, d));
   title(c, ['Sunny Barn', 'Farm'], W * 0.255, H * 0.33, H * 0.2, W * 0.42, 'center', '#c0321f'); sub(c, ['Learn animals, numbers', 'and shapes'], W * 0.255, H * 0.665, H * 0.074, W * 0.4, 'center', th.ink);
+}
+// App Store product page header and search results image (iOS 27). Apple crops the edges differently on each device,
+// so the barn, the animals and any words stay inside its "art safe area" (sx, sy, sw, sh); the rest is scenery.
+const HEADER = { sx: 1097, sy: 493, sw: 1646, sh: 661, horizon: [0.53, 0.6, 0.7], barnH: 0.8, barnY: 0.8, k: 3.0,
+  cast: [['horse', 0, 0.2, 0.87, 0.6, 1], ['sheep', 0, 0.8, 0.86, 0.45, -1], ['cow', 0, 0.44, 0.97, 0.56, 1], ['pig', 0, 0.65, 0.98, 0.36, -1], ['chicken', 1, 0.25, 0.99, 0.27, 1], ['duck', 0, 0.09, 0.98, 0.24, 1], ['cat', 0, 0.8, 0.99, 0.26, -1], ['kitten', 0, 0.91, 0.985, 0.17, -1]] };
+const SEARCH = { sx: 836, sy: 765, sw: 2168, sh: 1030, horizon: [0.5, 0.57, 0.68], barnH: 0, k: 4.0, words: 'Learn on the farm!',
+  cast: [['horse', 0, 0.16, 0.9, 0.53, 1], ['sheep', 0, 0.85, 0.88, 0.42, -1], ['cow', 0, 0.43, 0.975, 0.56, 1], ['pig', 0, 0.68, 0.985, 0.37, -1], ['chicken', 1, 0.235, 0.99, 0.27, 1], ['duck', 0, 0.07, 0.985, 0.23, 1], ['cat', 0, 0.86, 0.99, 0.27, -1]] };
+function scene(c, W, H, o) {
+  const th = THEMES.sky, at = (x, y, k, f) => { c.save(); c.translate(x, y); c.scale(k, k); f(); c.restore(); }, { sx, sy, sw, sh, k } = o, mx = sx + sw / 2;
+  sky(c, W, H, th, 9); rays(c, mx, H * 0.5, W, 'rgba(255,255,255,.1)');
+  at(W * 0.86, H * 0.17, k * 0.8, () => S.sun(c, 0, 0, 1, 40));
+  [[0.08, 0.16, 1.1], [0.27, 0.09, 0.8], [0.62, 0.1, 0.9], [0.97, 0.3, 0.9]].forEach(([x, y, z]) => S.cloud(c, W * x, H * y, k * z, 0.95));
+  hills(c, W, H, th, o.horizon);
+  const g = H * o.horizon[1];
+  at(W * 0.17, g + H * 0.06, k * 1.05, () => S.windmill(c, 0, 0, 0.6));
+  [[0.03, 0.05, 1.1], [0.1, 0.13, 1.25], [0.9, 0.06, 1.05], [0.975, 0.14, 1.3]].forEach(([x, y, z]) => at(W * x, g + H * y, k * z, () => S.tree(c, 0, 0, 1, {})));
+  if (o.barnH) { const by = sy + sh * o.barnY, bk = sh * o.barnH / 235; at(mx, by, bk, () => S.barn(c, 0, 0, {})); }
+  else at(W * 0.845, g + H * 0.075, k * 0.55, () => S.barn(c, 0, 0, {}));
+  const fy = sy + sh * 1.2; for (let x = -200; x < W + 200; x += 100 * k) at(x, fy, k, () => S.fenceSeg(c, 0, 0, 100, 0, {}));
+  [[0.05, 0.97], [0.2, 0.93], [0.36, 0.985], [0.64, 0.985], [0.8, 0.93], [0.95, 0.97]].forEach(([x, y], i) => at(W * x, H * y, k * 1.1, () => i % 3 === 1 ? S.sunflower(c, 0, 0, 1) : S.bush(c, 0, 0, 1, i % 2 === 0)));
+  [[0.13, 0.9], [0.29, 0.92], [0.5, 0.95], [0.71, 0.92], [0.88, 0.9]].forEach(([x, y]) => at(W * x, H * y, k * 1.1, () => S.flowerPatch(c, 0, 0, 7)));
+  o.cast.forEach(([s, v, x, y, h, d]) => animal(c, s, v, sx + sw * x, sy + sh * y, sh * h, d));
+  if (o.words) title(c, [o.words], mx, sy + sh * 0.215, sh * 0.215, sw * 0.95, 'center', th.ink);
+  if (new URLSearchParams(location.search).has('guide')) { c.strokeStyle = '#f0f'; c.lineWidth = 10; c.strokeRect(sx, sy, sw, sh); }
 }
 draw(new URLSearchParams(location.search)).then(() => window.DONE = 'ok', e => window.DONE = 'error ' + (e.stack || e));
 </script>
