@@ -9,7 +9,7 @@ the account holder can make.
 | --- | --- |
 | Name (30 max) | `Sunny Barn Farm` |
 | Subtitle (30 max) | `Learn animals, numbers, shapes` |
-| Bundle ID | `com.hamzav.sunnybarnfarm` (change it in `ios/tools/make-project.rb` if you want another, before the first upload) |
+| Bundle ID | `com.matrixx.sunnybarnfarm` (change it in `ios/tools/make-project.rb` if you want another, before the first upload) |
 | SKU | `sunnybarnfarm-ios` |
 | Primary language | English (U.S.) |
 | Primary category | **Recommended: Education, with Games as the secondary category** (subcategories Educational and Family). The listing is written around what children learn, so Education is where parents will look for it. **You decide** |

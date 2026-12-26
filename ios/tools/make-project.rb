@@ -13,7 +13,7 @@ require 'fileutils'
 require 'xcodeproj'
 
 APP_NAME          = 'SunnyBarnFarm'
-BUNDLE_ID         = 'com.hamzav.sunnybarnfarm'
+BUNDLE_ID         = 'com.matrixx.sunnybarnfarm'
 MARKETING_VERSION = '1.0'
 BUILD_NUMBER      = '1'
 DEPLOYMENT_TARGET = '15.0'

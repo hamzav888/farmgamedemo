@@ -39,7 +39,7 @@ To run on your own device, select the target, open *Signing & Capabilities* and 
 ## Upload it (one upload serves TestFlight and the App Store)
 
 1. In [App Store Connect](https://appstoreconnect.apple.com) choose *Apps > + > New App*: platform iOS,
-   name **Sunny Barn Farm**, bundle ID `com.hamzav.sunnybarnfarm` (register it first under
+   name **Sunny Barn Farm**, bundle ID `com.matrixx.sunnybarnfarm` (register it first under
    *Certificates, Identifiers & Profiles > Identifiers* if it is not offered), SKU `sunnybarnfarm-ios`.
 2. In Xcode: select the target, *Signing & Capabilities*, tick *Automatically manage signing*, choose your team.
 3. Choose the destination **Any iOS Device (arm64)**, then *Product > Archive*.
