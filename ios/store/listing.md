@@ -13,9 +13,9 @@ the account holder can make.
 | SKU | `sunnybarnfarm-ios` |
 | Primary language | English (U.S.) |
 | Primary category | **Recommended: Education, with Games as the secondary category** (subcategories Educational and Family). The listing is written around what children learn, so Education is where parents will look for it. **You decide** |
-| Kids Category | **Recommended: tick "Made for Kids" and choose "5 and under".** The game's own start screen says "Ages 1–5", and Apple's rule 5.1.4 says an app that is *not* in the Kids Category may not use words or pictures in its name, subtitle, icon, screenshots or description that show it is mainly for children; this listing does. Once ticked it can never be unticked for this app. The game meets the Kids rules: no adverts, no purchases, no links out of the app, no data collected, and the privacy policy opens inside the app. |
+| Kids Category | **Recommended: tick "Made for Kids" and choose "5 and under".** The game's own start screen says "Ages 1–5", and Apple's rule 5.1.4 says an app that is *not* in the Kids Category may not use words or pictures in its name, subtitle, icon, screenshots or description that show it is mainly for children; this listing does. Once ticked it can never be unticked for this app. The game meets the Kids rules: no ads, no purchases, no links out of the app, no data collected, and the privacy policy opens inside the app. |
 | Content rights | "Yes, it contains third-party content and I have the rights": the sound recordings are CC0 and CC BY, credited in the app (Settings > Sunny Barn Farm > Credits and licences). |
-| Copyright | `2026 AI Applications and Solutions` |
+| Copyright | `2026 AI Applications and Solutions Inc` |
 | Price | **You decide** |
 
 ## Version 1.0
@@ -23,7 +23,7 @@ the account holder can make.
 **Promotional text (170 max)**
 
 ```
-Animal names and sounds, counting and shapes on a calm, friendly farm. No adverts, no in-app purchases, and nothing collected about your child.
+Animal names and sounds, counting and shapes on a calm, friendly farm. No ads, no in-app purchases, and nothing collected about your child.
 ```
 
 **Description (4000 max)**
@@ -31,10 +31,10 @@ Animal names and sounds, counting and shapes on a calm, friendly farm. No advert
 ```
 Animal names, animal sounds, counting, shapes and listening: first learning for little ones, on a farm where every animal answers back.
 
-Sunny Barn Farm turns early learning into play, and it is only the farm: no adverts, no in-app purchases, no sign-up, and nothing collected about your child. Every animal is named out loud by a warm narrator and all the instructions are spoken, so children can play and learn on their own before they can read.
+Sunny Barn Farm turns early learning into play, and it is only the farm: no ads, no in-app purchases, no sign-up, and nothing collected about your child. Every animal is named out loud by a warm narrator and all the instructions are spoken, so children can play and learn on their own before they can read.
 
 JUST THE FARM, NOTHING ELSE
-• No adverts: nothing interrupts play and nothing is sold to your child
+• No ads: nothing interrupts play and nothing is sold to your child
 • No in-app purchases: nothing to buy, by accident or otherwise
 • No sign-up and no accounts: open it and play
 • Nothing is collected about your child, and nothing leaves the device
@@ -81,7 +81,7 @@ BUILT FOR EARLY LEARNERS
 Turn the sound on and start learning on the farm!
 ```
 
-Several lines of the description promise parents no adverts, no in-app purchases, no sign-up, nothing
+Several lines of the description promise parents no ads, no in-app purchases, no sign-up, nothing
 collected, no links out and play without internet. Each is true of the app as it is today. If any of them
 ever stops being true, change the description in the same update: a listing that promises what the app
 does not do is a rejection in itself.
@@ -122,6 +122,9 @@ Thank you for playing Sunny Barn Farm! This update makes the farm run more smoot
 | Support URL | Required. Apple wants a page with a way to reach you. `https://aiapplicationsandsolutions.com` works today: it shows the contact email. |
 
 ## Screenshots
+
+**Use the designed set in `store-kit/`** (open `store-kit/index.html`: all text with Copy buttons, plus the images; made by `ios/tools/store-posters.mjs` and `ios/tools/make-store-page.py`).
+The plain captures below are kept as a fallback.
 
 In `ios/store/screenshots/`, taken from the game at the exact sizes App Store Connect asks for.
 Upload up to ten per size; the first three matter most.
@@ -170,7 +173,7 @@ Already answered in the app (`ITSAppUsesNonExemptEncryption = NO`): it uses no e
 Sunny Barn Farm is a self-contained game for young children. No account or sign-in is needed.
 
 • Everything (art, sounds, narration) is bundled in the app. It makes no network requests.
-• No adverts, no in-app purchases, no analytics, no third-party SDKs, no links out of the app.
+• No ads, no in-app purchases, no analytics, no third-party SDKs, no links out of the app.
 • No personal data is collected. The only thing saved is the star count, on the device.
 • The privacy policy is on the start screen ("Privacy Policy" under the Play button). It opens in a panel inside the app; it is not a link, and its text cannot be selected, so there is no way from it to Safari or a share sheet.
 • The game is drawn with HTML5 canvas inside a WKWebView that loads only local files from the app bundle through a custom URL scheme; navigation to any other URL is blocked.

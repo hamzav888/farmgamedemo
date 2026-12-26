@@ -18,7 +18,7 @@ the account holder can make.
 **Short description (80 max)**
 
 ```
-Learn animals, counting and shapes. No adverts, no purchases, no sign-up.
+Learn animals, counting and shapes. No ads, no purchases, no sign-up.
 ```
 
 **Full description (4000 max)**
@@ -26,10 +26,10 @@ Learn animals, counting and shapes. No adverts, no purchases, no sign-up.
 ```
 Animal names, animal sounds, counting, shapes and listening: first learning for toddlers and preschoolers, on a farm where every animal answers back.
 
-Sunny Barn Farm turns early learning into play, and it is only the farm: no adverts, no in-app purchases, no sign-up, and nothing collected about your child. Every animal is named out loud by a warm narrator and all the instructions are spoken, so children can play and learn on their own before they can read.
+Sunny Barn Farm turns early learning into play, and it is only the farm: no ads, no in-app purchases, no sign-up, and nothing collected about your child. Every animal is named out loud by a warm narrator and all the instructions are spoken, so children can play and learn on their own before they can read.
 
 Just the farm, nothing else
-• No adverts: nothing interrupts play and nothing is sold to your child
+• No ads: nothing interrupts play and nothing is sold to your child
 • No in-app purchases: nothing to buy, by accident or otherwise
 • No sign-up and no accounts: open it and play
 • Nothing is collected about your child, and nothing leaves the device
@@ -76,7 +76,7 @@ Built for early learners
 Turn the sound on and start learning on the farm!
 ```
 
-Several lines of the description promise parents no adverts, no in-app purchases, no sign-up, nothing
+Several lines of the description promise parents no ads, no in-app purchases, no sign-up, nothing
 collected, no links out and play without internet. Each is true of the app as it is today. If any of them
 ever stops being true, change the description in the same update: a listing that promises what the app
 does not do is a rejection in itself.
@@ -90,6 +90,9 @@ does not do is a rejection in itself.
 | Deceptive behaviour: the listing must match the app | Every animal, game and skill named is in the build. The text says what children *practice*; it promises no results, and uses no words like "proven", "curriculum" or "teacher approved" |
 | Families: the listing must match the declared audience | "Toddlers and preschoolers" matches the *5 and under* answer under Target audience; if you choose another age group, change those three words |
 | No mention of other stores or platforms | Apple and the App Store are not mentioned |
+
+**Use the designed set in `store-kit/`** (open `store-kit/index.html`: all text with Copy buttons, plus the images; made by `ios/tools/store-posters.mjs` and `ios/tools/make-store-page.py`).
+The plain captures below are kept as a fallback.
 
 **Graphics** (all in `android/store/`)
 
